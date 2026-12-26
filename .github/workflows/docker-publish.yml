@@ -23,4 +23,6 @@ jobs:
         with:
           context: .
           push: true
-          tags: ghcr.io/jensgrapentin/sdr-weather-dashboard:latest
+          tags: |
+            ghcr.io/jensgrapentin/sdr-weather-dashboard:latest
+            ghcr.io/jensgrapentin/sdr-weather-dashboard:1.0.0
