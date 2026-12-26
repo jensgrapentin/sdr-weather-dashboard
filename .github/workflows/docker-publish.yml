@@ -9,7 +9,9 @@ jobs:
       contents: read
       packages: write
     steps:
-      - uses: actions/checkout@v4
+      - name: Download repository archive
+        run: |
+          curl -sL "https://github.com{{ github.repository }}/archive/refs/heads/main.tar.gz" | tar -xz --strip-components=1
       - uses: docker/login-action@v3
         with:
           registry: ghcr.io
