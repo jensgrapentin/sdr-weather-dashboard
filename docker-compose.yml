@@ -1,6 +1,6 @@
 services:
   sdr-weather:
-    image: ghcr.io/DEIN-GITHUB-USER/sdr-weather-dashboard:latest
+    image: ghcr.io/jensgrapentin/sdr-weather-dashboard:latest
     container_name: sdr-weather-dashboard
     restart: unless-stopped
     ports:
