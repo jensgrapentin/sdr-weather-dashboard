@@ -203,6 +203,12 @@ fD(); setInterval(()=>window.fD(),30000);window.fD();
   bftBox.append(mkEl('strong', '', isEnH ? '⛵ Beaufort Boating Guide:' : '⛵ Beaufort-Übersicht fürs Boot:'), document.createElement('br'));
   bftLines.forEach((l, i) => { bftBox.append(document.createTextNode(l)); if(i < bftLines.length-1) bftBox.append(document.createElement('br')); });
   hM.c.appendChild(bftBox);
+  const verBox = mkEl('div', 'margin-top:12px;padding-top:10px;border-top:1px solid var(--border);font-size:.82rem;color:var(--muted);display:flex;justify-content:space-between;flex-wrap:wrap;gap:6px');
+  verBox.append(
+    mkEl('span', '', '🌦️ TrueNAS SDR Weather Dashboard • Version 1.0.0'),
+    mkEl('span', '', '© 2026 Jens Grapentin • MIT License')
+  );
+  hM.c.appendChild(verBox);
 
 helpBtn.onclick = () => { hM.m.style.display='flex'; if(window._getLang && window._getLang()==='en' && typeof window.fD==='function') window.fD(); };
 

@@ -45,3 +45,13 @@ Ein modernes, vollständig lokal laufendes Wetter-Dashboard für **TrueNAS SCALE
 3. Dashboard im Browser unter `http://<TRUENAS-IP>:8074` öffnen.
 
 *(Hinweis: Im `docker-compose.yml` muss der USB-Pfad deines SDR-Sticks, z. B. `/dev/bus/usb`, durchgereicht sein.)*
+
+
+---
+
+## 👨‍💻 Version & Entwickler
+
+* **Version:** `1.0.0`
+* **Entwickler:** Jens Grapentin ([GitHub @jensgrapentin](https://github.com))
+* **Lizenz:** MIT License
+* **Quellcode & Issues:** [https://github.com](https://github.com)
