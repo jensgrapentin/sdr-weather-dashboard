@@ -1,4 +1,4 @@
-<!DOCTYPE html><html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title><span id="stTitle">Wetterstation</span></title><script src="/chart.js"></script><style>
+<!DOCTYPE html><html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Wetterstation Bargischow</title><script src="/chart.js"></script><style>
 :root{--bg:#0f172a;--card:#1e293b;--text:#f8fafc;--muted:#94a3b8;--border:#334155;--accent:#38bdf8;--btn:#1e293b;--btn-act:#0284c7;--tcol:#f97316;--dcol:#a855f7;--hcol:#38bdf8;--wcol:#34d399;--gcol:#f43f5e;--rcol:#3b82f6}
 [data-theme="light"]{--bg:#f1f5f9;--card:#fff;--text:#0f172a;--muted:#64748b;--border:#cbd5e1;--accent:#0284c7;--btn:#fff;--btn-act:#0284c7;--tcol:#ea580c;--dcol:#7e22ce;--hcol:#0284c7;--wcol:#059669;--gcol:#e11d48;--rcol:#2563eb}
 [data-theme="nord"]{--bg:#0b191e;--card:#11262e;--text:#ecfeff;--muted:#67e8f9;--border:#164e63;--accent:#22d3ee;--btn:#11262e;--btn-act:#0891b2;--tcol:#fbbf24;--dcol:#c084fc;--hcol:#22d3ee;--wcol:#34d399;--gcol:#fb7185;--rcol:#38bdf8}
@@ -6,10 +6,10 @@
 [data-theme="oled"]{--bg:#000;--card:#0a0a0a;--text:#fff;--muted:#a3a3a3;--border:#262626;--accent:#38bdf8;--btn:#0a0a0a;--btn-act:#0284c7;--tcol:#f97316;--dcol:#a855f7;--hcol:#38bdf8;--wcol:#34d399;--gcol:#f43f5e;--rcol:#3b82f6}
 body{font-family:system-ui,sans-serif;background:var(--bg);color:var(--text);margin:0;padding:20px}.container{max-width:1180px;margin:0 auto}.topbar{display:flex;justify-content:space-between;align-items:flex-start;flex-wrap:wrap;gap:12px;margin-bottom:14px}h1{font-size:1.6rem;margin:0 0 4px 0;color:var(--accent)}.sub{color:var(--muted);font-size:.9rem}.actions{display:flex;gap:8px;flex-wrap:wrap}.btn,select.btn{background:var(--btn);color:var(--text);border:1px solid var(--border);padding:8px 12px;border-radius:8px;cursor:pointer;font-weight:600;font-size:.85rem;text-decoration:none;display:inline-flex;align-items:center;gap:6px}.forecast{background:var(--card);border:1px solid var(--border);border-left:4px solid var(--accent);padding:12px 16px;border-radius:10px;margin-bottom:18px;font-weight:600;font-size:.95rem}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(135px,1fr));gap:12px;margin-bottom:22px}.card{background:var(--card);padding:15px;border-radius:14px;border:1px solid var(--border);cursor:grab;user-select:none}.dragging{opacity:.45;border:1px dashed var(--accent)!important}.label{color:var(--muted);font-size:.78rem;text-transform:uppercase;display:flex;justify-content:space-between}.val{font-size:1.65rem;font-weight:700;margin-top:5px}.unit{font-size:.92rem;color:var(--muted);font-weight:400}.minmax{font-size:.78rem;color:var(--muted);margin-top:6px;border-top:1px solid var(--border);padding-top:5px}.tabs{display:flex;gap:8px;margin-bottom:16px;flex-wrap:wrap}.tabs button{background:var(--btn);color:var(--text);border:1px solid var(--border);padding:8px 16px;border-radius:8px;cursor:pointer;font-weight:600}.tabs button.active{background:var(--btn-act);color:#fff;border-color:var(--accent)}.chart-box{background:var(--card);padding:18px;border-radius:14px;margin-bottom:18px;border:1px solid var(--border);cursor:zoom-in}.chart-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px}.chart-title{font-size:1rem;font-weight:600}.zoom-hint{font-size:.78rem;color:var(--muted)}#modal{display:none;position:fixed;inset:0;background:rgba(0,0,0,.8);z-index:999;padding:20px;align-items:center;justify-content:center}#modal.open{display:flex}.modal-card{background:var(--card);color:var(--text);border:1px solid var(--border);border-radius:16px;width:95%;max-width:1200px;max-height:90vh;padding:22px;display:flex;flex-direction:column}.modal-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px}.modal-body{position:relative;height:68vh;width:100%}
 .drag-grip, .label span:last-child{touch-action:none;padding:4px 10px;font-size:1.15rem;cursor:grab}.drag-grip,.label span:last-child{touch-action:none;padding:6px 12px;margin:-6px -8px;font-size:1.2rem;display:inline-block}</style></head><body><div class="container">
-<div class="topbar"><div><h1><span id="stTitle">Wetterstation</span></h1><div class="sub" id="sub"><span id="stSensor">SDR</span> • Lade...</div></div><div class="actions"><select class="btn" id="themeSel" onchange="setTheme(this.value)"><option value="auto">🌗 Auto (Tag/Nacht)</option><option value="dark">🌙 Dunkel</option><option value="light">☀️ Hell</option><option value="nord">🌌 Nordlicht</option><option value="sunset">🌅 Sonnenuntergang</option><option value="oled">🖤 OLED Schwarz</option></select><a class="btn" href="/csv">📥 CSV</a><button class="btn" id="refBtn" onclick="manualRefresh()">🔄 Aktualisieren</button></div></div>
+<div class="topbar"><div><h1>Wetterstation Bargischow</h1><div class="sub" id="sub">Bresser 6-in-1 • Lade...</div></div><div class="actions"><select class="btn" id="themeSel" onchange="setTheme(this.value)"><option value="auto">🌗 Auto (Tag/Nacht)</option><option value="dark">🌙 Dunkel</option><option value="light">☀️ Hell</option><option value="nord">🌌 Nordlicht</option><option value="sunset">🌅 Sonnenuntergang</option><option value="oled">🖤 OLED Schwarz</option></select><a class="btn" href="/csv" style="display:none">📥 CSV</a><button class="btn" id="refBtn" onclick="manualRefresh()">🔄 Aktualisieren</button></div></div>
 <div class="forecast" id="forecast">⛅ Berechne lokale Wetter-Tendenz...</div>
 <div class="grid" id="cardGrid"><div class="card" draggable="true" data-id="w_temp"><div class="label"><span>Temperatur</span><span>⠿</span></div><div class="val" id="temp">--</div><div class="minmax" id="mmTemp">Min -- • Max --</div></div><div class="card" draggable="true" data-id="w_feels"><div class="label"><span>Gefühlt / Taup.</span><span>⠿</span></div><div class="val" id="feels">--</div><div class="minmax" id="mmDew">Taupunkt --</div></div><div class="card" draggable="true" data-id="w_hum"><div class="label"><span>Luftfeuchte</span><span>⠿</span></div><div class="val" id="hum">--</div><div class="minmax" id="mmHum">Min -- • Max --</div></div><div class="card" draggable="true" data-id="w_wind"><div class="label"><span>Wind / Böen</span><span>⠿</span></div><div class="val" id="wind">--</div><div class="minmax" id="mmWind">Böen Max --</div></div><div class="card" draggable="true" data-id="w_dir"><div class="label"><span>Windrichtung</span><span>⠿</span></div><div class="val" id="wdir">--</div><div class="minmax" id="wdirTxt">Kompass --</div></div><div class="card" draggable="true" data-id="w_rain"><div class="label"><span>Regen gesamt</span><span>⠿</span></div><div class="val" id="rain">--</div><div class="minmax" id="mmRain">Zeitraum --</div></div><div class="card" draggable="true" data-id="w_batt"><div class="label"><span>Batterie</span><span>⠿</span></div><div class="val" id="batt">--</div><div class="minmax">Auto-Backup aktiv</div></div></div>
-<div class="tabs"><button class="active" onclick="loadRange('24h',this)">24 Stunden</button><button onclick="loadRange('7d',this)">7 Tage</button><button onclick="loadRange('14d',this)">14 Tage</button><button onclick="loadRange('30d',this)">30 Tage</button><button onclick="loadRange('1y',this)">1 Jahr</button></div>
+<div class="tabs"><button class="active" onclick="loadRange('24h',this)">24 Stunden</button><button onclick="loadRange('7d',this)">7 Tage</button><button onclick="loadRange('14d',this)">14 Tage</button><button onclick="loadRange('30d',this)">30 Tage</button><button onclick="loadRange('1y',this)">1 Jahr</button><button onclick="loadRange('all',this)">Gesamt</button></div>
 <div id="chartGrid"><div class="chart-box" draggable="true" data-id="c_temp" onclick="openZoom('temp','Temperatur, Taupunkt & Luftfeuchte')"><div class="chart-head"><span class="chart-title"><span class="drag-grip" onclick="event.stopPropagation()">⠿</span> Temperatur (°C), Taupunkt (°C) & Luftfeuchte (%)</span><span class="zoom-hint">🔍 Zoom</span></div><canvas id="cTemp" height="90"></canvas></div><div class="chart-box" draggable="true" data-id="c_wind" onclick="openZoom('wind','Wind & Böen (m/s)')"><div class="chart-head"><span class="chart-title"><span class="drag-grip" onclick="event.stopPropagation()">⠿</span> Wind & Böen (m/s)</span><span class="zoom-hint">🔍 Zoom</span></div><canvas id="cWind" height="80"></canvas></div><div class="chart-box" draggable="true" data-id="c_rain" onclick="openZoom('rain','Niederschlag (mm)')"><div class="chart-head"><span class="chart-title"><span class="drag-grip" onclick="event.stopPropagation()">⠿</span> Niederschlag (mm)</span><span class="zoom-hint">🔍 Zoom</span></div><canvas id="cRain" height="75"></canvas></div></div></div>
 <div id="modal" onclick="if(event.target===this)closeZoom()"><div class="modal-card"><div class="modal-head"><h2 id="modalTitle" style="margin:0;font-size:1.2rem">Detailansicht</h2><button class="btn" onclick="closeZoom()">✕ Schließen</button></div><div class="modal-body"><canvas id="cZoom"></canvas></div></div></div>
 <script>
@@ -87,13 +87,13 @@ async function manualRefresh(){
   const btn=document.getElementById('refBtn');
   if(btn){btn.innerText='⏳ Messe...'; btn.disabled=true;}
   await fetch('/refresh');
-  await fD();
+  await window.fD();
   if(btn){btn.innerText='🔄 Aktualisieren'; btn.disabled=false;}
 }
 async function fD(){
   const d=await(await fetch('/api?range='+cur)).json();
-  document.getElementById('sub').innerText='<span id="stSensor">SDR</span> • Update: '+d.latest.ts;
-  document.getElementById('forecast').innerText=d.forecast;
+  document.getElementById('sub').innerText='Bresser 6-in-1 • Update: '+d.latest.ts;
+  (document.getElementById('forecastText')||document.getElementById('forecast')).innerText=d.forecast;
   document.getElementById('temp').innerHTML=d.latest.temp+' <span class="unit">°C</span>';
   document.getElementById('mmTemp').innerText='Min '+d.stats.tMin+'° • Max '+d.stats.tMax+'°';
   document.getElementById('feels').innerHTML=d.latest.feels+' <span class="unit">°C</span>';
@@ -104,8 +104,8 @@ async function fD(){
   document.getElementById('mmWind').innerText='Böen Max '+d.stats.gMax+' m/s';
   document.getElementById('wdir').innerHTML=d.latest.wdir+' <span class="unit">°</span>';
   document.getElementById('wdirTxt').innerText='Richtung: '+degToDir(d.latest.wdir);
-  document.getElementById('rain').innerHTML=d.latest.rain+' <span class="unit">mm</span>';
-  document.getElementById('mmRain').innerText='Zeitraum: +'+d.stats.rSum+' mm';
+  document.getElementById('rain').innerHTML=d.latest.rain+' <span class="unit">mm (l/m²)</span>';
+  document.getElementById('mmRain').innerText='Zeitraum: +'+d.stats.rSum+' mm (l/m²)';
   document.getElementById('batt').innerText=d.latest.batt;
   Array.of(cT,cW,cR).forEach(c=>c.data.labels=d.labels);
   cT.data.datasets.at(0).data=d.temp; cT.data.datasets.at(1).data=d.dew; cT.data.datasets.at(2).data=d.hum;
@@ -130,5 +130,1687 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape')closeZoom();});
 enableDnD('cardGrid','order_cards'); enableDnD('chartGrid','order_charts');
 setTheme(localStorage.getItem('wetter_theme')||'auto');
 setInterval(()=>setTheme(localStorage.getItem('wetter_theme')||'auto'),60000);
-fD(); setInterval(fD,30000);
-</script></body></html>
+fD(); setInterval(()=>window.fD(),30000);window.fD();
+</script><script>
+(function(){
+  const act = document.querySelector('.actions');
+  const oldTheme = document.getElementById('themeSel');
+  if(!act || document.getElementById('settingsBtn')) return;
+  if(oldTheme) oldTheme.style.display = 'none';
+
+  const mkEl = (tag, css, txt) => {
+    const e = document.createElement(tag);
+    if(css) e.style.cssText = css;
+    if(txt) e.innerText = txt;
+    return e;
+  };
+
+  const helpBtn = mkEl('button', '', '❓'); helpBtn.className = 'btn';
+  const setBtn = mkEl('button', '', '⚙️ Einstellungen'); setBtn.className = 'btn'; setBtn.id = 'settingsBtn';
+  act.insertBefore(setBtn, act.firstChild);
+  act.insertBefore(helpBtn, act.firstChild);
+
+  const mkModal = (maxW) => {
+    const m = mkEl('div', 'display:none;position:fixed;inset:0;background:rgba(0,0,0,.82);z-index:1005;padding:16px;align-items:center;justify-content:center');
+    m.onclick = e => { if(e.target===m) m.style.display='none'; };
+    const c = mkEl('div', 'max-width:'+maxW+';height:auto;max-height:88vh;overflow-y:auto');
+    c.className = 'modal-card';
+    m.appendChild(c); document.body.appendChild(m);
+    return {m, c};
+  };
+
+  // Hilfe-Modal
+  const hM = mkModal('650px');
+  const hHead = mkEl('div'); hHead.className = 'modal-head';
+  const hCls = mkEl('button', '', '✕ Schließen'); hCls.className = 'btn'; hCls.onclick = () => hM.m.style.display='none';
+  hHead.append(mkEl('h2', 'margin:0;font-size:1.15rem', '📖 Einheiten, Abkürzungen & Beaufort-Skala'), hCls); hM.c.appendChild(hHead);
+  const isEnH = (localStorage.getItem('wetter_lang') === 'en');
+  if(isEnH) hM.c.querySelector('h2').innerText = '📖 Units, Abbreviations & Beaufort Scale';
+  const rows = isEnH ? [
+    ['RH ', '(Relative Humidity): Air saturation with water vapor in %. Above ~85%, the risk of rain or fog increases.'],
+    ['Dew Point: ', 'Temperature at which dew or fog forms. Spread below 1 °C to air temperature = high risk of fog.'],
+    ['Feels Like Temperature: ', 'Accounts for wind chill and humidity (heat index).'],
+    ['Wind Units: ', '1 m/s = 3.6 km/h = 1.94 kn (knots). Bft = Beaufort wind force scale (0 to 12).'],
+    ['Precipitation (mm / l/m²): ', '1 millimeter of rainfall equals exactly 1 liter of water per square meter (1 mm = 1 l/m²).'],
+    ['UV Index (UVI): ', 'Measure of sunburn-causing UV radiation: 0–2 Low (no protection needed), 3–5 Moderate (protection advised), 6–7 High (protection required, especially on water due to reflection), 8–10 Very High, 11+ Extreme.']
+  ] : [
+    ['rF ', '(Relative Luftfeuchtigkeit): Sättigung der Luft mit Wasserdampf in %. Ab ~85 % steigt das Regen-/Nebelrisiko.'],
+    ['Taupunkt: ', 'Temperatur, ab der Tau/Nebel entsteht. Abstand unter 1 °C zur Lufttemperatur = hohe Nebelneigung.'],
+    ['Gefühlte Temperatur: ', 'Berücksichtigt Windkühle (Windchill) und Schwüle (Hitzeindex).'],
+    ['Wind-Einheiten: ', '1 m/s = 3,6 km/h = 1,94 kn (Knoten). Bft = Beaufort-Windstärke (0 bis 12).'],
+    ['Niederschlag (mm / l/m²): ', '1 Millimeter Regenhöhe entspricht exakt 1 Liter Wasser pro Quadratmeter (1 mm = 1 l/m²).'],
+    ['UV-Index (UVI): ', 'Maß für die sonnenbrandwirksame UV-Strahlung: 0–2 Niedrig (kein Schutz nötig), 3–5 Mäßig (Sonnenschutz ratsam), 6–7 Hoch (Schutz erforderlich, besonders auf dem Wasser durch Reflexion), 8–10 Sehr hoch, 11+ Extrem.']
+  ];
+  rows.forEach(([b, t]) => { const p = mkEl('p', 'margin:8px 0;font-size:.92rem;line-height:1.45'); p.append(mkEl('strong', '', b), document.createTextNode(t)); hM.c.appendChild(p); });
+  const bftBox = mkEl('div', 'margin-top:12px;padding:10px;border-radius:10px;background:rgba(128,128,128,.08);font-size:.86rem;line-height:1.5');
+  const bftLines = isEnH ? [
+    '0 Bft (<1 kn): Calm, mirror-like water',
+    '1–2 Bft (1–6 kn): Light air / breeze, small wavelets',
+    '3 Bft (7–10 kn): Gentle breeze, scattered whitecaps',
+    '4 Bft (11–16 kn): Moderate breeze, ideal sailing conditions',
+    '5 Bft (17–21 kn): Fresh breeze, moderate waves with spray',
+    '6 Bft (22–27 kn): Strong breeze (small craft warning)',
+    '7+ Bft (≥28 kn): Near gale to storm – seek harbor!'
+  ] : [
+    '0 Bft (<1 kn): Windstille, spiegelglatt',
+    '1-2 Bft (1-6 kn): Leiser Zug / leichte Brise, kleine Wellen',
+    '3 Bft (7-10 kn): Schwache Brise, erste Schaumköpfe',
+    '4 Bft (11-16 kn): Mäßige Brise, ideales Segelwetter',
+    '5 Bft (17-21 kn): Frische Brise, mäßige Wellen mit Gischt',
+    '6 Bft (22-27 kn): Starker Wind (Warnung für Kleinfahrzeuge)',
+    '7+ Bft (≥28 kn): Steifer Wind bis Sturm – Hafen aufsuchen!'
+  ];
+  bftBox.append(mkEl('strong', '', isEnH ? '⛵ Beaufort Boating Guide:' : '⛵ Beaufort-Übersicht fürs Boot:'), document.createElement('br'));
+  bftLines.forEach((l, i) => { bftBox.append(document.createTextNode(l)); if(i < bftLines.length-1) bftBox.append(document.createElement('br')); });
+  hM.c.appendChild(bftBox);
+
+helpBtn.onclick = () => { hM.m.style.display='flex'; if(window._getLang && window._getLang()==='en' && typeof window.fD==='function') window.fD(); };
+
+  // Einheiten-System
+  let unitMode = localStorage.getItem('wetter_unit') || 'metric';
+  const toBft = ms => {const l=[0.3,1.6,3.4,5.5,8.0,10.8,13.9,17.2,20.8,24.5,28.5,32.7];for(let i=0;i<l.length;i++)if(ms<l[i])return i;return 12;};
+  const toBftEx = ms => {if(typeof ms!=='number')return ms;const l=[0,0.3,1.6,3.4,5.5,8.0,10.8,13.9,17.2,20.8,24.5,28.5,32.7,37];for(let i=0;i<12;i++)if(ms<l[i+1])return +(i+(ms-l[i])/(l[i+1]-l[i])).toFixed(1);return 12;};
+  const bftN = ['Windstille','Leiser Zug','Leichte Brise','Schwache Brise','Mäßige Brise','Frische Brise','Starker Wind','Steifer Wind','Stürmischer Wind','Sturm','Schwerer Sturm','Orkanartiger Sturm','Orkan'];
+  const cKn = v => typeof v==='number' ? +(v*1.94384).toFixed(1) : v;
+  const cTf = v => typeof v==='number' ? (unitMode==='imperial' ? +(v*9/5+32).toFixed(1) : v) : v;
+  const cWf = v => typeof v==='number' ? (unitMode==='nautical' ? toBftEx(v) : unitMode==='kmh' ? +(v*3.6).toFixed(1) : unitMode==='imperial' ? +(v*2.23694).toFixed(1) : v) : v;
+  const cRf = v => typeof v==='number' ? (unitMode==='imperial' ? +(v/25.4).toFixed(2) : v) : v;
+  const conv = (el, rx, fn, u) => { if(el) el.innerHTML = el.innerHTML.replace(rx, (_, n) => fn(parseFloat(n)) + ' ' + u); };
+
+  function applyUnits(){
+    const ut = unitMode==='imperial'?'°F':'°C', uw = unitMode==='nautical'?'Bft':unitMode==='kmh'?'km/h':unitMode==='imperial'?'mph':'m/s', ur = unitMode==='imperial'?'in':'mm';
+    if(unitMode !== 'metric'){
+      conv(document.getElementById('temp'), /(-?\d+(?:\.\d+)?)\s*°C/g, cTf, ut);
+      conv(document.getElementById('feels'), /(-?\d+(?:\.\d+)?)\s*°C/g, cTf, ut);
+      conv(document.getElementById('mmDew'), /(-?\d+(?:\.\d+)?)\s*°C/g, cTf, ut);
+      const mmT = document.getElementById('mmTemp');
+      if(mmT) mmT.innerText = mmT.innerText.replace(/(-?\d+(?:\.\d+)?)°/g, (_, n) => cTf(parseFloat(n)) + '°');
+      conv(document.getElementById('rain'), /(-?\d+(?:\.\d+)?)\s*mm/g, cRf, ur);
+      conv(document.getElementById('mmRain'), /(-?\d+(?:\.\d+)?)\s*mm/g, cRf, ur);
+    }
+    const wEl = document.getElementById('wind'), mmW = document.getElementById('mmWind');
+    if(wEl && wEl.dataset.rw){
+      const rw = parseFloat(wEl.dataset.rw), rg = parseFloat(wEl.dataset.rg), rm = parseFloat(wEl.dataset.rm || rg);
+      if(unitMode==='nautical'){
+        const b = toBft(rw);
+        wEl.innerHTML = b + ' <span class="unit">Bft</span> <span class="unit" style="white-space:nowrap">(' + cKn(rw) + '/' + cKn(rg) + ' kn)</span>';
+        if(mmW) mmW.innerText = bftN[b] + ' • Böen Max ' + toBft(rm) + ' Bft (' + cKn(rm) + ' kn)';
+      } else {
+        wEl.innerHTML = cWf(rw) + ' <span class="unit" style="white-space:nowrap">/ ' + cWf(rg) + ' ' + uw + '</span>';
+        if(mmW) mmW.innerText = 'Böen Max ' + cWf(rm) + ' ' + uw;
+      }
+    }
+    if(typeof cT !== 'undefined'){
+      const isEnL = (window._getLang && window._getLang()==='en'); cT.data.datasets[0].label='Temp ('+ut+')'; cT.data.datasets[1].label=(isEnL?'Dew Point (':'Taupunkt (')+ut+')'; if(cT.data.datasets[2]) cT.data.datasets[2].label=(isEnL?'Humidity (%)':'Feuchte (%)');
+      cW.data.datasets[0].label='Wind ('+uw+')'; cW.data.datasets[1].label=(isEnL?'Gusts (':'Böen (')+uw+')';
+      cR.data.datasets[0].label=(isEnL?'Precipitation (':'Niederschlag (')+ur+')';
+      const ts = document.querySelectorAll('#chartGrid .chart-title');
+      if(ts[0]) ts[0].lastChild.textContent = ' Temperatur ('+ut+'), Taupunkt ('+ut+') & Luftfeuchte (%)';
+      if(ts[1]) ts[1].lastChild.textContent = ' Wind & Böen ('+uw+')';
+      if(ts[2]) ts[2].lastChild.textContent = ' Niederschlag ('+ur+')';
+      if(cT.data.datasets[0]._raw){
+        cT.data.datasets[0].data=cT.data.datasets[0]._raw.map(cTf); cT.data.datasets[1].data=cT.data.datasets[1]._raw.map(cTf);
+        cW.data.datasets[0].data=cW.data.datasets[0]._raw.map(cWf); cW.data.datasets[1].data=cW.data.datasets[1]._raw.map(cWf);
+        cR.data.datasets[0].data=cR.data.datasets[0]._raw.map(cRf);
+        cT.update(); cW.update(); cR.update();
+      }
+    }
+  }
+
+  const origFD = window.fD;
+  window.fD = async function(){
+    await origFD();
+    const wEl = document.getElementById('wind'), mmW = document.getElementById('mmWind');
+    if(wEl){ const m = wEl.innerText.match(/([\d.]+)\s*\/\s*([\d.]+)/); if(m){ wEl.dataset.rw=m[1]; wEl.dataset.rg=m[2]; } }
+    if(mmW){ const m2 = mmW.innerText.match(/([\d.]+)/); if(m2 && wEl) wEl.dataset.rm=m2[1]; }
+    if(typeof cT !== 'undefined'){
+      cT.data.datasets[0]._raw=[...cT.data.datasets[0].data]; cT.data.datasets[1]._raw=[...cT.data.datasets[1].data];
+      cW.data.datasets[0]._raw=[...cW.data.datasets[0].data]; cW.data.datasets[1]._raw=[...cW.data.datasets[1].data];
+      cR.data.datasets[0]._raw=[...cR.data.datasets[0].data];
+    }
+    applyUnits();
+  };
+
+  const origZoom = window.openZoom;
+  window.openZoom = async function(t, ti){
+    const ut = unitMode==='imperial'?'°F':'°C', uw = unitMode==='nautical'?'Bft':unitMode==='kmh'?'km/h':unitMode==='imperial'?'mph':'m/s', ur = unitMode==='imperial'?'in':'mm';
+    await origZoom(t, ti.replace(/\(m\/s\)/g,'('+uw+')').replace(/\(°C\)/g,'('+ut+')').replace(/\(mm\)/g,'('+ur+')'));
+    if(typeof zC !== 'undefined' && zC){
+      if(t==='temp'){ zC.data.datasets[0].label='Temp ('+ut+')'; zC.data.datasets[1].label='Taupunkt ('+ut+')'; zC.data.datasets[0].data=zC.data.datasets[0].data.map(cTf); zC.data.datasets[1].data=zC.data.datasets[1].data.map(cTf); }
+      if(t==='wind'){ zC.data.datasets[0].label='Wind ('+uw+')'; zC.data.datasets[1].label='Böen ('+uw+')'; zC.data.datasets[0].data=zC.data.datasets[0].data.map(cWf); zC.data.datasets[1].data=zC.data.datasets[1].data.map(cWf); }
+      if(t==='rain'){ const isEnZ = (window._getLang && window._getLang()==='en'); zC.data.datasets[0].label=(isEnZ?'Precipitation (':'Niederschlag (')+ur+')'; zC.data.datasets[0].data=zC.data.datasets[0].data.map(cRf); }
+      zC.update();
+    }
+  };
+  window._wetterUI = {mkEl, mkModal, setBtn, hM, getUnit:()=>unitMode, setUnit:u=>{unitMode=u;localStorage.setItem('wetter_unit',u);window.fD();}};
+})();
+</script><script>
+(function(){
+  const U = window._wetterUI; if(!U) return;
+  const sM = U.mkModal('740px');
+  const sHead = U.mkEl('div'); sHead.className = 'modal-head';
+  const sCls = U.mkEl('button', '', '✕ Schließen'); sCls.className = 'btn'; sCls.onclick = () => sM.m.style.display='none';
+  sHead.append(U.mkEl('h2', 'margin:0;font-size:1.15rem', '⚙️ Einstellungen'), sCls);
+  const tBar = U.mkEl('div', 'display:flex;gap:8px;flex-wrap:wrap;border-bottom:1px solid var(--border);padding-bottom:12px;margin-bottom:14px');
+  const tBody = U.mkEl('div');
+  sM.c.append(sHead, tBar, tBody);
+
+  let hiddenW = JSON.parse(localStorage.getItem('wetter_hidden_widgets') || '[]');
+  const isEnW = (window._getLang && window._getLang() === 'en');
+    const wItems = [
+      ['w_temp', isEnW ? '🌡️ Temperature' : '🌡️ Temperatur'],
+      ['w_feels', isEnW ? '🤔 Feels Like / Dew Point' : '🤔 Gefühlt / Taupunkt'],
+      ['w_hum', isEnW ? '💧 Humidity' : '💧 Luftfeuchte'],
+      ['w_wind', isEnW ? '💨 Wind / Gusts' : '💨 Wind / Böen'],
+      ['w_dir', isEnW ? '🧭 Wind Direction' : '🧭 Windrichtung'],
+      ['w_rain', isEnW ? '🌧️ Total Rain' : '🌧️ Regen gesamt'],
+      ['w_batt', isEnW ? '🔋 Battery' : '🔋 Batterie'],
+      ['c_temp', isEnW ? '📈 Chart: Temp & Humidity' : '📈 Diagramm: Temp & Feuchte'],
+      ['c_wind', isEnW ? '📊 Chart: Wind & Gusts' : '📊 Diagramm: Wind & Böen'],
+      ['c_rain', isEnW ? '📉 Chart: Precipitation' : '📉 Diagramm: Niederschlag'],
+      ['w_uvi', isEnW ? '☀️ UV Index' : '☀️ UV-Index'],
+      ['c_rose', isEnW ? '🧭 Wind Rose (Compass)' : '🧭 Windrose (Kompass)'],
+      ['c_uvi', isEnW ? '☀️ Chart: UV Index' : '☀️ Diagramm: UV-Index']
+    ];
+  const applyW = () => wItems.forEach(([id]) => { const e = document.querySelector('[data-id="'+id+'"]'); if(e) e.style.display = hiddenW.includes(id)?'none':''; });
+  applyW();
+
+  function tabGen(){
+    tBody.innerHTML = '';
+    const lSec = U.mkEl('div', 'margin-bottom:14px');
+    lSec.id = 'langPickerBox';
+    lSec.appendChild(U.mkEl('div', 'font-weight:700;margin-bottom:8px;color:var(--accent)', '🌍 Sprache / Language'));
+    const lg = U.mkEl('div', 'display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:8px');
+    const curL = (window._getLang ? window._getLang() : (localStorage.getItem('wetter_lang')||'de'));
+    [['de','🇩🇪 Deutsch'],['en','🇬🇧 English']].forEach(([code, lbl]) => {
+      const b = U.mkEl('button', 'justify-content:center', lbl); b.className = 'btn';
+      if(curL === code){ b.style.background='var(--btn-act)'; b.style.color='#fff'; b.style.borderColor='var(--accent)'; }
+      b.onclick = () => { if(window._setLang) window._setLang(code); };
+      lg.appendChild(b);
+    });
+    lSec.appendChild(lg);
+    tBody.appendChild(lSec);
+    const mkGrid = (title, items, cur, onPick) => {
+      const sec = U.mkEl('div', 'margin-bottom:16px');
+      sec.appendChild(U.mkEl('div', 'font-weight:700;margin-bottom:8px;color:var(--accent)', title));
+      const g = U.mkEl('div', 'display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:8px');
+      items.forEach(([v, l]) => {
+        const b = U.mkEl('button', 'justify-content:center', l); b.className = 'btn';
+        if(cur===v){ b.style.background='var(--btn-act)'; b.style.color='#fff'; b.style.borderColor='var(--accent)'; }
+        b.onclick = () => { onPick(v); tabGen(); }; g.appendChild(b);
+      });
+      sec.appendChild(g); return sec;
+    };
+    tBody.append(
+      mkGrid('📐 Einheiten-System', [['metric','📏 Metrisch (m/s • °C)'],['nautical','⛵ Maritim (Bft / kn)'],['kmh','🚗 Standard (km/h • °C)'],['imperial','🇺🇸 Imperial (mph • °F)']], U.getUnit(), U.setUnit),
+      mkGrid('🎨 Farbschema (Theme)', [['auto','🌗 Auto (Tag/Nacht)'],['dark','🌙 Dunkel'],['light','☀️ Hell'],['nord','🌌 Nordlicht'],['sunset','🌅 Sonnenuntergang'],['oled','🖤 OLED Schwarz']], localStorage.getItem('wetter_theme')||'auto', v => { if(typeof setTheme==='function') setTheme(v); })
+    );
+
+    const p = window._stProfile || {};
+    const stCard = U.mkEl('div', 'margin-top:4px;padding:14px;border:1px solid var(--border);border-radius:10px;background:rgba(128,128,128,.06);display:grid;gap:10px');
+    stCard.appendChild(U.mkEl('div', 'font-weight:700;color:var(--accent)', '🏠 Station, Standort & Export-Dateiname'));
+
+    const mkField = (lbl, val, ph, type='text') => {
+      const box = U.mkEl('div');
+      box.appendChild(U.mkEl('div', 'font-size:.8rem;color:var(--muted);margin-bottom:4px', lbl));
+      const inp = document.createElement('input');
+      inp.type = type; inp.value = val ?? ''; inp.placeholder = ph;
+      inp.style.cssText = 'width:100%;box-sizing:border-box;padding:8px 10px;border-radius:8px;border:1px solid var(--border);background:var(--bg);color:var(--text)';
+      box.appendChild(inp);
+      return {box, inp};
+    };
+
+    const row1 = U.mkEl('div', 'display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px');
+    const fName = mkField('Stationsname (Titel)', p.station_name, 'Wetterstation Bargischow');
+    const fSens = mkField('Sensor-Bezeichnung', p.sensor_label, 'Bresser 6-in-1');
+    row1.append(fName.box, fSens.box);
+
+    const row2 = U.mkEl('div', 'display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px');
+    const fLat = mkField('Breitengrad (Auto Tag/Nacht)', p.lat, '53.81', 'number'); fLat.inp.step = '0.01';
+    const fLon = mkField('Längengrad (Auto Tag/Nacht)', p.lon, '13.76', 'number'); fLon.inp.step = '0.01';
+    const fPfx = mkField('Dateiname für CSV & Backup', p.file_prefix, 'wetter_bargischow');
+    row2.append(fLat.box, fLon.box, fPfx.box);
+
+    const mapTools = U.mkEl('div', 'display:flex;gap:8px;flex-wrap:wrap;align-items:center');
+    const toggleMapBtn = U.mkEl('button', '', '🗺️ Standort auf Karte wählen');
+    toggleMapBtn.className = 'btn';
+    const gpsBtn = U.mkEl('button', '', '📍 Aktuellen Standort übernehmen');
+    gpsBtn.className = 'btn';
+    mapTools.append(toggleMapBtn, gpsBtn);
+
+    const mapWrap = U.mkEl('div', 'display:none;height:260px;width:100%;border-radius:10px;overflow:hidden;border:1px solid var(--border);margin-top:4px');
+    let leafletMap = null, leafletMarker = null;
+
+    const updateCoords = (latVal, lonVal) => {
+      const la = Number(latVal).toFixed(4), lo = Number(lonVal).toFixed(4);
+      fLat.inp.value = la;
+      fLon.inp.value = lo;
+      if(leafletMarker) leafletMarker.setLatLng([la, lo]);
+      if(leafletMap) leafletMap.setView([la, lo], Math.max(leafletMap.getZoom(), 11));
+    };
+
+    toggleMapBtn.onclick = () => {
+      const open = mapWrap.style.display === 'none';
+      mapWrap.style.display = open ? 'block' : 'none';
+      toggleMapBtn.innerText = open ? '🗺️ Karte ausblenden' : '🗺️ Standort auf Karte wählen';
+      if(open){
+        if(typeof L === 'undefined'){
+          sInfo.innerText = '⏳ Lade Karte...';
+          const css = document.createElement('link'); css.rel='stylesheet'; css.href='https://unpkg.com/leaflet@1.9.4/dist/leaflet.css';
+          const scr = document.createElement('script'); scr.src='https://unpkg.com/leaflet@1.9.4/dist/leaflet.js';
+          scr.onload = () => { sInfo.innerText = ''; mapWrap.style.display = 'none'; toggleMapBtn.click(); };
+          scr.onerror = () => { mapWrap.style.display = 'none'; toggleMapBtn.innerText = '🗺️ Standort auf Karte wählen'; sInfo.innerText = '⚠️ Keine Internetverbindung für Karte (Koordinaten bitte manuell eingeben)'; };
+          document.head.append(css, scr);
+          return;
+        }
+        setTimeout(() => {
+          const curLa = parseFloat(fLat.inp.value) || 53.81;
+          const curLo = parseFloat(fLon.inp.value) || 13.76;
+          if(!leafletMap){
+            leafletMap = L.map(mapWrap).setView([curLa, curLo], 11);
+            L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+              attribution: '&copy; OpenStreetMap'
+            }).addTo(leafletMap);
+            leafletMarker = L.marker([curLa, curLo], {draggable: true}).addTo(leafletMap);
+            leafletMarker.on('dragend', () => {
+              const pos = leafletMarker.getLatLng();
+              updateCoords(pos.lat, pos.lng);
+            });
+            leafletMap.on('click', e => updateCoords(e.latlng.lat, e.latlng.lng));
+          } else {
+            leafletMap.invalidateSize();
+            updateCoords(curLa, curLo);
+          }
+        }, 60);
+      }
+    };
+
+    gpsBtn.onclick = () => {
+      if(!navigator.geolocation){ sInfo.innerText = '⚠️ Browser unterstützt kein GPS'; return; }
+      sInfo.innerText = '⏳ Ermittle Standort...';
+      navigator.geolocation.getCurrentPosition(pos => {
+        updateCoords(pos.coords.latitude, pos.coords.longitude);
+        sInfo.innerText = '📍 Koordinaten übernommen (noch speichern!)';
+      }, err => {
+        sInfo.innerText = '⚠️ Standort-Zugriff nicht erlaubt';
+      });
+    };
+
+    // Dateiname automatisch aus Stationsname vorschlagen, falls noch Standard
+    fName.inp.oninput = () => {
+      const slug = fName.inp.value.trim().toLowerCase().replace(/ä/g,'ae').replace(/ö/g,'oe').replace(/ü/g,'ue').replace(/ß/g,'ss').replace(/[^a-z0-9]+/g,'_').replace(/^_|_$/g,'');
+      if(slug) fPfx.inp.value = slug;
+    };
+
+    const saveRow = U.mkEl('div', 'display:flex;align-items:center;gap:10px;flex-wrap:wrap');
+    const sBtn = U.mkEl('button', 'background:var(--btn-act);color:#fff;border-color:var(--accent)', '💾 Stationsdaten speichern');
+    sBtn.className = 'btn';
+    const sInfo = U.mkEl('div', 'display:none;padding:8px 12px;border-radius:8px;background:rgba(34,197,94,0.16);border:1px solid #22c55e;color:#4ade80;font-size:.88rem;font-weight:600;width:100%');
+
+    sBtn.onclick = async () => {
+      const payload = {
+        station_name: fName.inp.value.trim() || 'Wetterstation',
+        sensor_label: fSens.inp.value.trim() || 'SDR',
+        lat: parseFloat(fLat.inp.value) || 53.81,
+        lon: parseFloat(fLon.inp.value) || 13.76,
+        file_prefix: fPfx.inp.value.trim() || 'wetter_export'
+      };
+      const res = await(await fetch('/api/profile', { method: 'POST', headers: {'Content-Type':'application/json'}, body: JSON.stringify(payload) })).json();
+      if(res.ok && window._applyStationProfile) window._applyStationProfile(res.profile);
+      sInfo.style.display = 'block'; sInfo.innerText = '✅ Stationsdaten & Standort erfolgreich gespeichert!'; setTimeout(() => { sInfo.style.display = 'none'; }, 4000);
+    };
+    saveRow.append(sBtn, sInfo);
+    stCard.append(row1, row2, mapTools, mapWrap, saveRow);
+    tBody.appendChild(stCard);
+  }
+
+  function tabWid(){
+    tBody.innerHTML = '';
+    const isEnTab = (window._getLang && window._getLang() === 'en');
+    const wItems = [
+      ['w_temp', isEnTab ? '🌡️ Temperature' : '🌡️ Temperatur'],
+      ['w_feels', isEnTab ? '🤔 Feels Like / Dew Point' : '🤔 Gefühlt / Taupunkt'],
+      ['w_hum', isEnTab ? '💧 Humidity' : '💧 Luftfeuchte'],
+      ['w_wind', isEnTab ? '💨 Wind / Gusts' : '💨 Wind / Böen'],
+      ['w_dir', isEnTab ? '🧭 Wind Direction' : '🧭 Windrichtung'],
+      ['w_rain', isEnTab ? '🌧️ Total Rain' : '🌧️ Regen gesamt'],
+      ['w_batt', isEnTab ? '🔋 Battery' : '🔋 Batterie'],
+      ['c_temp', isEnTab ? '📈 Chart: Temp & Humidity' : '📈 Diagramm: Temp & Feuchte'],
+      ['c_wind', isEnTab ? '📊 Chart: Wind & Gusts' : '📊 Chart: Wind & Böen'],
+      ['c_rain', isEnTab ? '📉 Chart: Precipitation' : '📉 Diagramm: Niederschlag'],
+      ['w_uvi', isEnTab ? '☀️ UV Index' : '☀️ UV-Index'],
+      ['c_rose', isEnTab ? '🧭 Wind Rose (Compass)' : '🧭 Windrose (Kompass)'],
+      ['c_uvi', isEnTab ? '☀️ Chart: UV Index' : '☀️ Diagramm: UV-Index']
+    ];
+    const g = U.mkEl('div', 'display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:8px;font-size:.9rem');
+    wItems.forEach(([id, lbl]) => {
+      const row = U.mkEl('label', 'display:flex;align-items:center;gap:10px;padding:8px 10px;border:1px solid var(--border);border-radius:8px;cursor:pointer;background:rgba(128,128,128,.06)');
+      const cb = document.createElement('input'); cb.type='checkbox'; cb.checked=!hiddenW.includes(id); cb.style.cssText='width:17px;height:17px;accent-color:var(--accent)';
+      cb.onchange = () => { hiddenW = cb.checked ? hiddenW.filter(x=>x!==id) : [...new Set([...hiddenW,id])]; localStorage.setItem('wetter_hidden_widgets', JSON.stringify(hiddenW)); applyW(); };
+      row.append(cb, document.createTextNode(lbl)); g.appendChild(row);
+    });
+    const rst = U.mkEl('button', 'margin-top:12px;width:100%;justify-content:center', 'Alle Widgets wieder einblenden'); rst.className = 'btn';
+    rst.onclick = () => { hiddenW=[]; localStorage.setItem('wetter_hidden_widgets','[]'); applyW(); tabWid(); };
+    tBody.append(g, rst);
+  }
+
+  async function tabSta(){
+    tBody.innerText = 'Lade Stationsdaten...';
+    const res = await(await fetch('/api/stations')).json();
+    tBody.innerHTML = '';
+    const box = U.mkEl('div', 'padding:10px 12px;border-radius:10px;background:rgba(56,189,248,.12);border:1px solid var(--accent);margin-bottom:12px;font-size:.9rem;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px');
+    const aTxt = res.active && res.active.model ? 'Aktiver Filter: ' + res.active.model + (res.active.sensor_id ? ' (ID: '+res.active.sensor_id+')' : '') : 'Aktiver Filter: Alle empfangenen Stationen';
+    box.appendChild(U.mkEl('strong', '', aTxt));
+    if(res.active && res.active.model){
+      const rf = U.mkEl('button', '', 'Filter aufheben'); rf.className='btn';
+      rf.onclick = async () => { await fetch('/api/select_station?model=&id='); tabSta(); };
+      box.appendChild(rf);
+    }
+    tBody.appendChild(box);
+    if(!res.stations || !res.stations.length){
+      tBody.appendChild(U.mkEl('div', 'color:var(--muted);font-size:.9rem;margin-bottom:10px', 'Noch keine neuen Funkpakete seit Container-Start erfasst. Klicke unten auf „Jetzt scannen“.'));
+    } else {
+      res.stations.forEach(st => {
+        const row = U.mkEl('div', 'display:flex;justify-content:space-between;align-items:center;padding:10px 12px;border:1px solid var(--border);border-radius:10px;margin-bottom:8px;gap:10px;flex-wrap:wrap');
+        const inf = U.mkEl('div');
+        const isEnS = (window._getLang && window._getLang() === 'en');
+        inf.append(U.mkEl('strong', '', st.model), document.createElement('br'), U.mkEl('span', 'font-size:.82rem;color:var(--muted)', 'Sensor-ID: ' + (st.id || '-') + ' • ' + (isEnS ? 'Channel: ' : 'Kanal: ') + st.channel + ' • ' + (isEnS ? 'Last seen: ' : 'Zuletzt: ') + st.last_seen));
+        const isSel = res.active && res.active.model===st.model && (res.active.sensor_id||'')===(st.id||'');
+        const pk = U.mkEl('button', isSel?'background:var(--btn-act);color:#fff':'', isSel?'✅ Aktiv':'Auswählen'); pk.className='btn';
+        pk.onclick = async () => { await fetch('/api/select_station?model='+encodeURIComponent(st.model)+'&id='+encodeURIComponent(st.id||'')); tabSta(); };
+        row.append(inf, pk); tBody.appendChild(row);
+      });
+    }
+    const sc = U.mkEl('button', 'margin-top:6px;width:100%;justify-content:center', '🔄 Jetzt nach Stationen scannen (35 Sek.)'); sc.className='btn';
+    sc.onclick = async () => { sc.innerText='⏳ Scanne Funkfrequenz (ca. 35 Sek.)...'; sc.disabled=true; await fetch('/refresh'); tabSta(); };
+    tBody.appendChild(sc);
+  }
+
+  async function tabRaw(){
+    tBody.innerText = 'Lade Rohdaten...';
+    const res = await(await fetch('/api/raw')).json();
+    tBody.innerHTML = '';
+    const bar = U.mkEl('div', 'display:flex;gap:8px;margin-bottom:12px;flex-wrap:wrap');
+    const sc = U.mkEl('button', '', '🔄 Jetzt Funkpaket abrufen (35 Sek.)'); sc.className='btn';
+    sc.onclick = async () => { sc.innerText='⏳ Empfange...'; sc.disabled=true; await fetch('/refresh'); tabRaw(); };
+    const rl = U.mkEl('button', '', '↻ Ansicht aktualisieren'); rl.className='btn'; rl.onclick = tabRaw;
+    const clr = U.mkEl('button', '', '🗑️ Liste leeren'); clr.className='btn';
+    clr.onclick = async () => { await fetch('/api/clear_raw'); tabRaw(); };
+    bar.append(sc, rl, clr); tBody.appendChild(bar);
+    if(!res.raw || !res.raw.length){
+      tBody.appendChild(U.mkEl('div', 'color:var(--muted);font-size:.9rem', 'Noch keine Rohdaten aufgezeichnet. Klicke oben auf „Jetzt Funkpaket abrufen“.'));
+    } else {
+      res.raw.forEach(it => {
+        const b = U.mkEl('div', 'background:rgba(0,0,0,.28);border:1px solid var(--border);border-radius:8px;padding:8px 10px;margin-bottom:8px;font-family:monospace;font-size:.8rem;word-break:break-all');
+        b.append(U.mkEl('div', 'color:var(--accent);margin-bottom:4px;font-family:system-ui,sans-serif;font-weight:600', it.ts), document.createTextNode(it.raw));
+        tBody.appendChild(b);
+      });
+    }
+  }
+
+  async function tabRec(){
+    tBody.innerText = 'Lade Wetter-Chronik...';
+    const r = await(await fetch('/api/records')).json();
+    tBody.innerHTML = '';
+    tBody.appendChild(U.mkEl('div', 'color:var(--muted);font-size:.88rem;margin-bottom:12px', 'Gespeicherte Messwerte: ' + r.count + ' (seit ' + r.since + ')'));
+    const g = U.mkEl('div', 'display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px');
+    const fmtR = (title, obj, unitStr) => {
+      const c = U.mkEl('div', 'padding:12px;border:1px solid var(--border);border-radius:10px;background:rgba(128,128,128,.07)');
+      c.append(
+        U.mkEl('div', 'font-size:.8rem;color:var(--muted);text-transform:uppercase', title),
+        U.mkEl('div', 'font-size:1.35rem;font-weight:700;margin:4px 0;color:var(--accent)', obj ? (obj.val + ' ' + unitStr) : '--'),
+        U.mkEl('div', 'font-size:.8rem;color:var(--muted)', obj ? ('📅 ' + obj.ts) : 'Noch kein Wert')
+      );
+      return c;
+    };
+    g.append(
+      fmtR('❄️ Kältester Messwert', r.t_min, '°C'),
+      fmtR('🔥 Wärmster Messwert', r.t_max, '°C'),
+      fmtR('💨 Stärkste Windböe', r.g_max, 'm/s'),
+      fmtR((window._getLang&&window._getLang()==='en')?'💧 Highest Humidity':'💧 Höchste Luftfeuchte', r.h_max, '%'),
+      fmtR((window._getLang&&window._getLang()==='en')?'☀️ Highest UV Index':'☀️ Höchster UV-Index', r.uv_max, 'UV')
+    );
+    tBody.appendChild(g);
+  }
+
+  async function tabAlm(){
+    tBody.innerText = 'Lade Alarm-Einstellungen...';
+    const cfg = await(await fetch('/api/alarms')).json();
+    tBody.innerHTML = '';
+    const wrap = U.mkEl('div', 'display:grid;gap:12px;font-size:.9rem');
+    wrap.appendChild(U.mkEl('div', 'color:var(--muted);font-size:.85rem', 'Webhook-URL eintragen (z. B. ntfy.sh/dein-kanal, Home Assistant oder Discord):'));
+    const urlIn = document.createElement('input');
+    urlIn.type = 'text'; urlIn.value = cfg.webhook_url || '';
+    urlIn.placeholder = 'https://ntfy.sh';
+    urlIn.style.cssText = 'width:100%;padding:9px 12px;border-radius:8px;border:1px solid var(--border);background:var(--bg);color:var(--text)';
+    wrap.appendChild(urlIn);
+    const mkChk = (checked, text) => {
+      const l = U.mkEl('label', 'display:flex;align-items:center;gap:10px;padding:8px 10px;border:1px solid var(--border);border-radius:8px;cursor:pointer');
+      const c = document.createElement('input'); c.type='checkbox'; c.checked=!!checked; c.style.cssText='width:17px;height:17px;accent-color:var(--accent)';
+      l.append(c, document.createTextNode(text));
+      return {l, c};
+    };
+    const fRow = mkChk(cfg.frost_enabled, '❄️ Frostwarnung unter 1,0 °C senden');
+    const wRow = mkChk(cfg.wind_enabled, '💨 Starkwindwarnung ab 6 Bft senden');
+    const bRow = mkChk(cfg.batt_enabled, (window._getLang&&window._getLang()==='en')?'🔋 Send low battery alert':'🔋 Batteriewarnung bei schwacher Sensorbatterie');
+    wrap.append(fRow.l, wRow.l, bRow.l);
+    const btnRow = U.mkEl('div', 'display:flex;gap:8px;flex-wrap:wrap;margin-top:4px');
+    const saveB = U.mkEl('button', 'background:var(--btn-act);color:#fff;border-color:var(--accent)', '💾 Speichern'); saveB.className='btn';
+    const testB = U.mkEl('button', '', '📲 Test-Nachricht senden'); testB.className='btn';
+    const statusTxt = U.mkEl('div', 'font-size:.85rem;color:var(--accent);margin-top:4px');
+    saveB.onclick = async () => {
+      let u = urlIn.value.trim();
+      if(u && !u.startsWith('http')) u = 'https://' + u;
+      urlIn.value = u;
+      await fetch('/api/alarms', { method: 'POST', headers: {'Content-Type':'application/json'}, body: JSON.stringify({
+        webhook_url: u, frost_enabled: fRow.c.checked, wind_enabled: wRow.c.checked, batt_enabled: bRow.c.checked
+      })});
+      statusTxt.innerText = '✅ Alarm-Einstellungen gespeichert!';
+    };
+    testB.onclick = async () => {
+      statusTxt.innerText = '⏳ Sende Test-Nachricht...';
+      const res = await(await fetch('/api/test_alarm')).json();
+      statusTxt.innerText = res.ok ? '✅ Test-Nachricht erfolgreich gesendet!' : ('❌ Fehler: ' + res.info);
+    };
+    btnRow.append(saveB, testB);
+    wrap.append(btnRow, statusTxt);
+    tBody.appendChild(wrap);
+  }
+
+  function tabBak(){
+    tBody.innerHTML = '';
+    const wrap = U.mkEl('div', 'display:grid;gap:14px;font-size:.9rem');
+
+    const expCard = U.mkEl('div', 'padding:14px;border:1px solid var(--border);border-radius:10px;background:rgba(128,128,128,.06)');
+    expCard.append(
+      U.mkEl('div', 'font-weight:700;margin-bottom:6px;color:var(--accent)', '⬇️ Komplett-Backup herunterladen'),
+      U.mkEl('div', 'color:var(--muted);font-size:.85rem;margin-bottom:10px', 'Sichert alle gespeicherten Messwerte (wetter.db), deine Stations- & Alarm-Einstellungen sowie dein persönliches Dashboard-Layout in einer .zip-Datei.')
+    );
+    const btnGrp = U.mkEl('div', 'display:flex;gap:8px;flex-wrap:wrap');
+    const dlBtn = U.mkEl('button', 'background:var(--btn-act);color:#fff;border-color:var(--accent)', '💾 Backup jetzt herunterladen (.zip)');
+    dlBtn.className = 'btn';
+    const csvLink = document.createElement('a');
+    csvLink.className = 'btn'; csvLink.href = '/csv'; csvLink.innerText = '📊 Messdaten als CSV exportieren';
+    btnGrp.append(dlBtn, csvLink);
+
+    const expMsg = U.mkEl('div', 'display:none;margin-top:10px;padding:8px 12px;border-radius:8px;font-size:.86rem;font-weight:600');
+    const showExp = (txt, ok) => {
+      expMsg.style.display = 'block';
+      expMsg.innerText = txt;
+      expMsg.style.background = ok ? 'rgba(34,197,94,0.16)' : 'rgba(239,68,68,0.16)';
+      expMsg.style.border = ok ? '1px solid #22c55e' : '1px solid #ef4444';
+      expMsg.style.color = ok ? '#4ade80' : '#fca5a5';
+    };
+
+    dlBtn.onclick = async () => {
+      dlBtn.disabled = true;
+      try {
+        const uiObj = {};
+        ['wetter_unit','wetter_theme','wetter_lang','wetter_hidden_widgets','order_cards','order_charts'].forEach(k => {
+          const v = localStorage.getItem(k);
+          if(v !== null) uiObj[k] = v;
+        });
+        const b64 = btoa(unescape(encodeURIComponent(JSON.stringify(uiObj))));
+        const resp = await fetch('/api/backup?ui=' + encodeURIComponent(b64));
+        if(!resp.ok) throw new Error('HTTP ' + resp.status);
+        const blob = await resp.blob();
+        const cd = resp.headers.get('Content-Disposition') || '';
+        const m = cd.match(/filename="([^"]+)"/);
+        const fname = m ? m[1] : 'wetterstation-backup.zip';
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url; a.download = fname;
+        document.body.appendChild(a); a.click(); a.remove();
+        URL.revokeObjectURL(url);
+        showExp('✅ Komplett-Backup (' + fname + ') wurde erstellt und heruntergeladen!', true);
+      } catch(err) {
+        showExp('❌ Fehler beim Erstellen des Backups: ' + err.message, false);
+      }
+      dlBtn.disabled = false;
+    };
+    expCard.append(btnGrp, expMsg);
+
+    const impCard = U.mkEl('div', 'padding:14px;border:1px solid var(--border);border-radius:10px;background:rgba(128,128,128,.06)');
+    impCard.append(
+      U.mkEl('div', 'font-weight:700;margin-bottom:6px;color:var(--accent)', '⬆️ Backup wiederherstellen'),
+      U.mkEl('div', 'color:var(--muted);font-size:.85rem;margin-bottom:10px', 'Wähle eine zuvor gespeicherte .zip-Sicherungsdatei aus, um alle Messdaten und Einstellungen wiederherzustellen.')
+    );
+    const fileIn = document.createElement('input');
+    fileIn.type = 'file'; fileIn.accept = '.zip'; fileIn.style.cssText = 'display:none';
+    const upBtn = U.mkEl('button', '', '📂 Backup-Datei (.zip) auswählen & einspielen');
+    upBtn.className = 'btn';
+    const stMsg = U.mkEl('div', 'display:none;margin-top:10px;padding:8px 12px;border-radius:8px;font-size:.86rem;font-weight:600');
+
+    const showMsg = (txt, type) => {
+      stMsg.style.display = 'block';
+      stMsg.innerText = txt;
+      if(type === 'ok'){ stMsg.style.background='rgba(34,197,94,0.16)'; stMsg.style.border='1px solid #22c55e'; stMsg.style.color='#4ade80'; }
+      else if(type === 'err'){ stMsg.style.background='rgba(239,68,68,0.16)'; stMsg.style.border='1px solid #ef4444'; stMsg.style.color='#fca5a5'; }
+      else { stMsg.style.background='rgba(56,189,248,0.12)'; stMsg.style.border='1px solid var(--accent)'; stMsg.style.color='var(--accent)'; }
+    };
+
+    upBtn.onclick = () => { fileIn.value = ''; fileIn.click(); };
+    fileIn.onchange = async () => {
+      const file = fileIn.files[0];
+      if(!file) return;
+      showMsg('⏳ Stelle Backup wieder her...', 'info');
+      try {
+        const buf = await file.arrayBuffer();
+        const res = await(await fetch('/api/restore', { method: 'POST', headers: {'Content-Type':'application/zip'}, body: buf })).json();
+        if(res.ok){
+          if(res.ui){
+            Object.entries(res.ui).forEach(([k, v]) => localStorage.setItem(k, v));
+          }
+          if(typeof setTheme === 'function') setTheme(localStorage.getItem('wetter_theme')||'auto');
+          fetch('/api/profile').then(r=>r.json()).then(p => { if(window._applyStationProfile) window._applyStationProfile(p); }).catch(()=>{});
+          if(typeof window.fD === 'function') window.fD();
+          showMsg('✅ Backup erfolgreich wiederhergestellt! Alle Messdaten und Einstellungen wurden übernommen.', 'ok');
+        } else {
+          showMsg('❌ Fehler beim Wiederherstellen: ' + (res.error || 'Ungültige Datei'), 'err');
+        }
+      } catch(e){
+        showMsg('❌ Fehler beim Wiederherstellen: ' + e.message, 'err');
+      }
+  const fcEl = document.getElementById('forecast');
+  if(fcEl && window._dwdBtn && !fcEl.contains(window._dwdBtn)) fcEl.appendChild(window._dwdBtn);
+  if(window._runI18n) window._runI18n();
+    };
+    impCard.append(fileIn, upBtn, stMsg);
+
+    wrap.append(expCard, impCard);
+    tBody.appendChild(wrap);
+  }
+
+  const tabs = [['gen','📐 Allgemein & Design',tabGen],['wid','🧩 Widgets',tabWid],['sta','📡 Station & Filter',tabSta],['raw','📟 Live-Rohdaten',tabRaw],['rec','🏆 Rekorde',tabRec],['alm','🔔 Alarme',tabAlm],['bak','💾 Backup',tabBak]];
+  function openSet(id){
+    tBar.innerHTML = '';
+    tabs.forEach(([tid, tit, fn]) => {
+      const b = U.mkEl('button', tid===id?'background:var(--btn-act);color:#fff;border-color:var(--accent)':'', tit); b.className='btn';
+      b.onclick = () => openSet(tid); tBar.appendChild(b);
+      if(tid===id) fn();
+    });
+    sM.m.style.display='flex';
+  }
+  U.setBtn.onclick = () => openSet('gen');
+  document.addEventListener('keydown', e => { if(e.key==='Escape'){ sM.m.style.display='none'; U.hM.m.style.display='none'; } });
+  if(typeof window.fD === 'function') window.fD();
+})();
+</script><script>
+(function(){
+  const U = window._wetterUI; if(!U) return;
+  const cGrid = document.getElementById('cardGrid');
+  if(cGrid && !document.getElementById('uvi')){
+    const uvCard = U.mkEl('div');
+    uvCard.className = 'card'; uvCard.setAttribute('draggable','true'); uvCard.dataset.id = 'w_uvi';
+    const lbl = U.mkEl('div'); lbl.className = 'label';
+    lbl.append(U.mkEl('span','','UV-Index'), U.mkEl('span','','⠿'));
+    const val = U.mkEl('div','','--'); val.className = 'val'; val.id = 'uvi';
+    const mm = U.mkEl('div','','Stufe: --'); mm.className = 'minmax'; mm.id = 'mmUvi';
+    uvCard.append(lbl, val, mm);
+    const battCard = cGrid.querySelector('[data-id="w_batt"]');
+    let savedOrder = JSON.parse(localStorage.getItem('order_cards') || '[]');
+    if(battCard && !savedOrder.includes('w_uvi')) {
+      cGrid.insertBefore(uvCard, battCard);
+    } else {
+      cGrid.appendChild(uvCard);
+    const bEl = cGrid.querySelector('[data-id="w_batt"]');
+    const saved = JSON.parse(localStorage.getItem('order_cards') || '[]');
+    if(saved.length > 0 && saved.includes('w_uvi')) {
+      saved.forEach(id => { const el = cGrid.querySelector('[data-id="'+id+'"]'); if(el) cGrid.appendChild(el); });
+    } else if(bEl) {
+      cGrid.appendChild(bEl);
+    }
+    }
+  }
+
+  const chGrid = document.getElementById('chartGrid');
+  let cRose = null;
+  if(chGrid && !document.getElementById('cRose')){
+    const rBox = U.mkEl('div', 'cursor:default');
+    rBox.className = 'chart-box'; rBox.setAttribute('draggable','true'); rBox.dataset.id = 'c_rose';
+    const head = U.mkEl('div'); head.className = 'chart-head';
+    const tit = U.mkEl('span'); tit.className = 'chart-title';
+    const grip = U.mkEl('span','','⠿'); grip.className = 'drag-grip'; grip.onclick = e => e.stopPropagation();
+    tit.append(grip, document.createTextNode(' 🧭 Windrose (Windrichtungs-Verteilung)'));
+    const hint = U.mkEl('span','','0 Messungen'); hint.className = 'zoom-hint'; hint.id = 'roseTotal';
+    head.append(tit, hint);
+    const wrap = U.mkEl('div', 'max-width:420px;margin:0 auto');
+    const cvs = document.createElement('canvas'); cvs.id = 'cRose'; cvs.height = 210;
+    wrap.appendChild(cvs); rBox.append(head, wrap); chGrid.appendChild(rBox);
+    const dirs16 = ['N','NNO','NO','ONO','O','OSO','SO','SSO','S','SSW','SW','WSW','W','WNW','NW','NNW'];
+    cRose = new Chart(cvs, {
+      type: 'polarArea',
+      data: { labels: dirs16, datasets: [{ data: Array(16).fill(0), backgroundColor: ['rgba(56,189,248,0.65)','rgba(34,211,238,0.65)','rgba(45,212,191,0.65)','rgba(52,211,153,0.65)','rgba(74,222,128,0.65)','rgba(163,230,53,0.65)','rgba(250,204,21,0.65)','rgba(251,146,60,0.65)','rgba(248,113,113,0.65)','rgba(244,63,94,0.65)','rgba(232,121,249,0.65)','rgba(192,132,252,0.65)','rgba(168,85,247,0.65)','rgba(129,140,248,0.65)','rgba(96,165,250,0.65)','rgba(59,130,246,0.65)'], borderColor: ['#38bdf8','#22d3ee','#2dd4bf','#34d399','#4ade80','#a3e635','#facc15','#fb923c','#f87171','#f43f5e','#e879f9','#c084fc','#a855f7','#818cf8','#60a5fa','#3b82f6'], borderWidth: 1 }] },
+      options: { responsive: true, plugins: { legend: { display: false } }, scales: { r: { ticks: { display: false }, grid: { color: 'rgba(148,163,184,0.2)' } } } }
+    });
+  }
+
+  const prevFD = window.fD;
+  window.fD = async function(){
+    await prevFD();
+    try {
+      const rng = typeof cur!=='undefined' ? cur : '24h';
+      const d = await(await fetch('/api?range=' + rng)).json();
+      const uv = d.latest && d.latest.uvi != null ? Number(d.latest.uvi) : null;
+      const uvEl = document.getElementById('uvi'), mmUv = document.getElementById('mmUvi');
+      if(uvEl){
+        uvEl.innerHTML = '';
+        if(uv != null){
+          uvEl.append(document.createTextNode(uv.toFixed(1) + ' '), U.mkEl('span','','UV'));
+          uvEl.lastChild.className = 'unit';
+        } else uvEl.innerText = '--';
+        const lvl = uv == null ? '--' : uv < 3 ? '🟢 Niedrig' : uv < 6 ? '🟡 Mäßig' : uv < 8 ? '🟠 Hoch' : uv < 11 ? '🔴 Sehr hoch' : '🟣 Extrem';
+        if(mmUv) mmUv.innerText = 'Belastung: ' + lvl;
+      }
+      if(cRose){
+        const wr = await(await fetch('/api/windrose?range=' + rng)).json();
+        const isEnR = (window._getLang && window._getLang()==='en');
+        cRose.data.labels = isEnR ? ['N','NNE','NE','ENE','E','ESE','SE','SSE','S','SSW','SW','WSW','W','WNW','NW','NNW'] : ['N','NNO','NO','ONO','O','OSO','SO','SSO','S','SSW','SW','WSW','W','WNW','NW','NNW'];
+        cRose.data.datasets[0].data = wr.bins || Array(16).fill(0);
+        cRose.update();
+        const rt = document.getElementById('roseTotal');
+        if(rt) rt.innerText = (wr.total || 0) + ' Messungen';
+        if(window._runI18n) window._runI18n();
+      }
+    } catch(e){}
+  };
+
+  let hiddenW = JSON.parse(localStorage.getItem('wetter_hidden_widgets') || '[]');
+  window._applyProWidgets = () => {
+    hiddenW = JSON.parse(localStorage.getItem('wetter_hidden_widgets') || '[]');
+    ['w_uvi','c_rose'].forEach(id => {
+      const e = document.querySelector('[data-id="'+id+'"]');
+      if(e) e.style.display = hiddenW.includes(id) ? 'none' : '';
+    });
+  };
+  window._applyProWidgets();
+})();
+</script><script>
+(function(){
+  const U = window._wetterUI; if(!U) return;
+  const origSetClick = null; if(false)
+  U.setBtn.onclick = () => {
+    origSetClick();
+    setTimeout(() => {
+      const openCards = Array.from(document.querySelectorAll('.modal-card')).filter(c => c.parentElement.style.display === 'flex');
+      const card = openCards[openCards.length - 1];
+      if(!card) return;
+      const tBar = card.children[1], tBody = card.children[2];
+      if(!tBar || !tBody || tBar.dataset.proReady) return;
+      tBar.dataset.proReady = '1';
+
+      const widBtn = tBar.children[1];
+      if(widBtn){
+        const oldWidClick = widBtn.onclick;
+        widBtn.onclick = () => {
+          oldWidClick();
+          const grid = tBody.querySelector('div');
+          if(grid){
+            let hiddenW = JSON.parse(localStorage.getItem('wetter_hidden_widgets') || '[]');
+            [].forEach(([id, lbl]) => {
+              const row = U.mkEl('label', 'display:flex;align-items:center;gap:10px;padding:8px 10px;border:1px solid var(--border);border-radius:8px;cursor:pointer;background:rgba(128,128,128,.06)');
+              const cb = document.createElement('input'); cb.type='checkbox'; cb.checked=!hiddenW.includes(id); cb.style.cssText='width:17px;height:17px;accent-color:var(--accent)';
+              cb.onchange = () => {
+                hiddenW = JSON.parse(localStorage.getItem('wetter_hidden_widgets') || '[]');
+                hiddenW = cb.checked ? hiddenW.filter(x=>x!==id) : [...new Set([...hiddenW,id])];
+                localStorage.setItem('wetter_hidden_widgets', JSON.stringify(hiddenW));
+                if(window._applyProWidgets) window._applyProWidgets();
+              };
+              row.append(cb, document.createTextNode(lbl));
+              grid.appendChild(row);
+            });
+          }
+        };
+      }
+
+      const setAct = (btn) => {
+        Array.from(tBar.children).forEach(b => { b.style.background=''; b.style.color=''; b.style.borderColor=''; });
+        btn.style.background='var(--btn-act)'; btn.style.color='#fff'; btn.style.borderColor='var(--accent)';
+      };
+
+      const recBtn = U.mkEl('button', '', '🏆 Rekorde'); recBtn.className = 'btn';
+      recBtn.onclick = async () => {
+        setAct(recBtn);
+        tBody.innerText = 'Lade Wetter-Chronik...';
+        const r = await(await fetch('/api/records')).json();
+        tBody.innerHTML = '';
+        tBody.appendChild(U.mkEl('div', 'color:var(--muted);font-size:.88rem;margin-bottom:12px', 'Gespeicherte Messwerte: ' + r.count + ' (seit ' + r.since + ')'));
+        const g = U.mkEl('div', 'display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px');
+        const fmtR = (title, obj, unitStr) => {
+          const c = U.mkEl('div', 'padding:12px;border:1px solid var(--border);border-radius:10px;background:rgba(128,128,128,.07)');
+          c.append(
+            U.mkEl('div', 'font-size:.8rem;color:var(--muted);text-transform:uppercase', title),
+            U.mkEl('div', 'font-size:1.35rem;font-weight:700;margin:4px 0;color:var(--accent)', obj ? (obj.val + ' ' + unitStr) : '--'),
+            U.mkEl('div', 'font-size:.8rem;color:var(--muted)', obj ? ('📅 ' + obj.ts) : 'Noch kein Wert')
+          );
+          return c;
+        };
+        g.append(
+          fmtR('❄️ Kältester Messwert', r.t_min, '°C'),
+          fmtR('🔥 Wärmster Messwert', r.t_max, '°C'),
+          fmtR('💨 Stärkste Windböe', r.g_max, 'm/s'),
+          fmtR('💧 Höchste Luftfeuchte', r.h_max, '%'),
+          fmtR('☀️ Höchster UV-Index', r.uv_max, 'UV')
+        );
+        tBody.appendChild(g);
+      };
+
+      const almBtn = U.mkEl('button', '', '🔔 Alarme'); almBtn.className = 'btn';
+      almBtn.onclick = async () => {
+        setAct(almBtn);
+        tBody.innerText = 'Lade Alarm-Einstellungen...';
+        const cfg = await(await fetch('/api/alarms')).json();
+        tBody.innerHTML = '';
+        const wrap = U.mkEl('div', 'display:grid;gap:12px;font-size:.9rem');
+        wrap.appendChild(U.mkEl('div', 'color:var(--muted);font-size:.85rem', 'Webhook-URL eintragen (z. B. ntfy.sh/dein-kanal, Home Assistant oder Discord):'));
+        const urlIn = document.createElement('input');
+        urlIn.type = 'text'; urlIn.value = cfg.webhook_url || '';
+        urlIn.placeholder = 'ntfy.sh/mein-wetter-kanal';
+        urlIn.style.cssText = 'width:100%;padding:9px 12px;border-radius:8px;border:1px solid var(--border);background:var(--bg);color:var(--text)';
+        wrap.appendChild(urlIn);
+
+        const mkChk = (checked, text) => {
+          const l = U.mkEl('label', 'display:flex;align-items:center;gap:10px;padding:8px 10px;border:1px solid var(--border);border-radius:8px;cursor:pointer');
+          const c = document.createElement('input'); c.type='checkbox'; c.checked=!!checked; c.style.cssText='width:17px;height:17px;accent-color:var(--accent)';
+          l.append(c, document.createTextNode(text));
+          return {l, c};
+        };
+        const fRow = mkChk(cfg.frost_enabled, '❄️ Frostwarnung unter 1,0 °C senden');
+        const wRow = mkChk(cfg.wind_enabled, '💨 Starkwindwarnung ab 6 Bft senden');
+        const bRow = mkChk(cfg.batt_enabled, (window._getLang&&window._getLang()==='en')?'🔋 Send low battery alert':'🔋 Batteriewarnung bei schwacher Sensorbatterie');
+        wrap.append(fRow.l, wRow.l, bRow.l);
+
+        const btnRow = U.mkEl('div', 'display:flex;gap:8px;flex-wrap:wrap;margin-top:4px');
+        const saveB = U.mkEl('button', 'background:var(--btn-act);color:#fff;border-color:var(--accent)', '💾 Speichern'); saveB.className='btn';
+        const testB = U.mkEl('button', '', '📲 Test-Nachricht senden'); testB.className='btn';
+        const statusTxt = U.mkEl('div', 'font-size:.85rem;color:var(--accent);margin-top:4px');
+
+        saveB.onclick = async () => {
+          let u = urlIn.value.trim();
+          if(u && !u.startsWith('http')) u = 'https://' + u;
+          urlIn.value = u;
+          await fetch('/api/alarms', { method: 'POST', headers: {'Content-Type':'application/json'}, body: JSON.stringify({
+            webhook_url: u, frost_enabled: fRow.c.checked, wind_enabled: wRow.c.checked, batt_enabled: bRow.c.checked
+          })});
+          statusTxt.innerText = '✅ Alarm-Einstellungen gespeichert!';
+        };
+        testB.onclick = async () => {
+          statusTxt.innerText = '⏳ Sende Test-Nachricht...';
+          const res = await(await fetch('/api/test_alarm')).json();
+          statusTxt.innerText = res.ok ? '✅ Test-Nachricht erfolgreich gesendet!' : ('❌ Fehler: ' + res.info);
+        };
+        btnRow.append(saveB, testB);
+        wrap.append(btnRow, statusTxt);
+        tBody.appendChild(wrap);
+      };
+
+      tBar.append(recBtn, almBtn);
+    }, 30);
+  };
+  if(typeof window.fD === 'function') window.fD();
+})();
+</script><script>
+(function(){
+  const rBox = document.querySelector('[data-id="c_rose"]');
+  if(!rBox || rBox.dataset.zoomReady) return;
+  rBox.dataset.zoomReady = '1';
+  rBox.style.cursor = 'zoom-in';
+  const hint = document.getElementById('roseTotal');
+  if(hint) hint.innerText = '🔍 Zoom • ' + hint.innerText;
+
+  rBox.onclick = async () => {
+    const rng = typeof cur!=='undefined' ? cur : '24h';
+    const isEnZ = (window._getLang && window._getLang()==='en');
+    document.getElementById('modalTitle').innerText = isEnZ ? ('🧭 Wind Rose – Direction Distribution (Detail • ' + rng + ')') : ('🧭 Windrose – Windrichtungs-Verteilung (Detailansicht • ' + rng + ')');
+    document.getElementById('modal').classList.add('open');
+    const wr = await(await fetch('/api/windrose?range=' + rng)).json();
+    if(typeof zC !== 'undefined' && zC) zC.destroy();
+    const dirs16 = isEnZ ? ['N','NNE','NE','ENE','E','ESE','SE','SSE','S','SSW','SW','WSW','W','WNW','NW','NNW'] : ['N','NNO','NO','ONO','O','OSO','SO','SSO','S','SSW','SW','WSW','W','WNW','NW','NNW'];
+    zC = new Chart(document.getElementById('cZoom'), {
+      type: 'polarArea',
+      data: {
+        labels: dirs16,
+        datasets: [{
+          label: isEnZ ? ('Measurements (' + (wr.total||0) + ' total)') : ('Messungen (' + (wr.total||0) + ' gesamt)'),
+          data: wr.bins || Array(16).fill(0),
+          backgroundColor: ['rgba(56,189,248,0.65)','rgba(34,211,238,0.65)','rgba(45,212,191,0.65)','rgba(52,211,153,0.65)','rgba(74,222,128,0.65)','rgba(163,230,53,0.65)','rgba(250,204,21,0.65)','rgba(251,146,60,0.65)','rgba(248,113,113,0.65)','rgba(244,63,94,0.65)','rgba(232,121,249,0.65)','rgba(192,132,252,0.65)','rgba(168,85,247,0.65)','rgba(129,140,248,0.65)','rgba(96,165,250,0.65)','rgba(59,130,246,0.65)'],
+          borderColor: ['#38bdf8','#22d3ee','#2dd4bf','#34d399','#4ade80','#a3e635','#facc15','#fb923c','#f87171','#f43f5e','#e879f9','#c084fc','#a855f7','#818cf8','#60a5fa','#3b82f6'],
+          borderWidth: 2
+        }]
+      },
+      options: {
+        responsive: true,
+        maintainAspectRatio: false,
+        plugins: { legend: { display: true, labels: { color: getComputedStyle(document.documentElement).getPropertyValue('--text').trim() } } },
+        scales: { r: { ticks: { color: getComputedStyle(document.documentElement).getPropertyValue('--muted').trim(), backdropColor: 'transparent' }, grid: { color: 'rgba(148,163,184,0.25)' } } }
+      }
+    });
+  };
+})();
+</script><script>
+(function(){
+  const U = window._wetterUI; if(!U) return;
+  const chGrid = document.getElementById('chartGrid');
+  if(!chGrid || document.getElementById('cUvi')) return;
+
+  const box = U.mkEl('div');
+  box.className = 'chart-box'; box.setAttribute('draggable','true'); box.dataset.id = 'c_uvi';
+  const head = U.mkEl('div'); head.className = 'chart-head';
+  const tit = U.mkEl('span'); tit.className = 'chart-title';
+  const grip = U.mkEl('span','','⠿'); grip.className = 'drag-grip'; grip.onclick = e => e.stopPropagation();
+  tit.append(grip, document.createTextNode(' ☀️ UV-Index'));
+  const hint = U.mkEl('span','','🔍 Zoom'); hint.className = 'zoom-hint';
+  head.append(tit, hint);
+  const cvs = document.createElement('canvas'); cvs.id = 'cUvi'; cvs.height = 75;
+  box.append(head, cvs);
+  chGrid.appendChild(box);
+
+  const uvCol = v => v == null ? '#94a3b8' : v < 3 ? '#22c55e' : v < 6 ? '#eab308' : v < 8 ? '#f97316' : v < 11 ? '#ef4444' : '#a855f7';
+  const uvSeg = { borderColor: ctx => uvCol(ctx.p1.parsed.y) };
+  function makeUvOpts(zoom=false){
+    const o = makeOpts();
+    if(zoom) o.maintainAspectRatio = false;
+    o.scales.y.min = 0;
+    o.scales.y.suggestedMax = 3;
+    o.plugins.legend.onClick = () => {};
+    o.plugins.legend.labels.generateLabels = () => {
+      const fc = cssVar('--text');
+      const en = (window._getLang && window._getLang()==='en');
+      return [
+        { text: en ? '0–2 Low' : '0–2 Niedrig', fillStyle: 'rgba(34,197,94,0.25)', strokeStyle: '#22c55e', lineWidth: 2, fontColor: fc },
+        { text: en ? '3–5 Moderate' : '3–5 Mäßig', fillStyle: 'rgba(234,179,8,0.25)', strokeStyle: '#eab308', lineWidth: 2, fontColor: fc },
+        { text: en ? '6–7 High' : '6–7 Hoch', fillStyle: 'rgba(249,115,22,0.25)', strokeStyle: '#f97316', lineWidth: 2, fontColor: fc },
+        { text: en ? '8–10 Very High' : '8–10 Sehr hoch', fillStyle: 'rgba(239,68,68,0.25)', strokeStyle: '#ef4444', lineWidth: 2, fontColor: fc },
+        { text: en ? '11+ Extreme' : '11+ Extrem', fillStyle: 'rgba(168,85,247,0.25)', strokeStyle: '#a855f7', lineWidth: 2, fontColor: fc }
+      ];
+    };
+    return o;
+  }
+  const cU = new Chart(cvs, {
+    type: 'line',
+    data: { labels: [], datasets: [{ label: 'UV-Index (WHO-Farbskala)', data: [], borderColor: '#eab308', backgroundColor: 'rgba(250,204,21,0.14)', fill: true, tension: 0.3, segment: uvSeg, pointBackgroundColor: ctx => uvCol(ctx.raw), pointBorderColor: ctx => uvCol(ctx.raw) }] },
+    options: makeUvOpts(false)
+  });
+
+  box.onclick = async () => {
+    const rng = typeof cur!=='undefined' ? cur : '24h';
+    document.getElementById('modalTitle').innerText = '☀️ UV-Index (Detailansicht • ' + rng + ')';
+    document.getElementById('modal').classList.add('open');
+    const d = await(await fetch('/api?range=' + rng + '&detail=1')).json();
+    if(typeof zC !== 'undefined' && zC) zC.destroy();
+    const o = makeUvOpts(true);
+    zC = new Chart(document.getElementById('cZoom'), {
+      type: 'line',
+      data: { labels: d.labels, datasets: [{ label: 'UV-Index', data: d.uvi || [], borderColor: '#eab308', backgroundColor: 'rgba(250,204,21,0.16)', fill: true, tension: 0.25, segment: uvSeg, pointBackgroundColor: ctx => uvCol(ctx.raw), pointBorderColor: ctx => uvCol(ctx.raw) }] },
+      options: o
+    });
+  };
+
+  const prevFD = window.fD;
+  window.fD = async function(){
+    await prevFD();
+    try {
+      const rng = typeof cur!=='undefined' ? cur : '24h';
+      const d = await(await fetch('/api?range=' + rng)).json();
+      cU.data.labels = d.labels || [];
+      cU.data.datasets[0].data = d.uvi || [];
+      cU.update();
+    } catch(e){}
+  };
+
+  let hiddenW = JSON.parse(localStorage.getItem('wetter_hidden_widgets') || '[]');
+  const applyUvChart = () => {
+    hiddenW = JSON.parse(localStorage.getItem('wetter_hidden_widgets') || '[]');
+    box.style.display = hiddenW.includes('c_uvi') ? 'none' : '';
+  };
+  applyUvChart();
+
+  const origSet = null; if(false)
+  U.setBtn.onclick = () => {
+    origSet();
+    setTimeout(() => {
+      const openCards = Array.from(document.querySelectorAll('.modal-card')).filter(c => c.parentElement.style.display === 'flex');
+      const card = openCards[openCards.length - 1];
+      if(!card) return;
+      const widBtn = card.children[1] && card.children[1].children[1];
+      const tBody = card.children[2];
+      if(false){
+        widBtn.dataset.uvHook = '1';
+        const oldW = widBtn.onclick;
+        widBtn.onclick = () => {
+          oldW();
+          const grid = tBody.querySelector('div');
+          if(grid){
+            let hw = JSON.parse(localStorage.getItem('wetter_hidden_widgets') || '[]');
+            const row = U.mkEl('label', 'display:flex;align-items:center;gap:10px;padding:8px 10px;border:1px solid var(--border);border-radius:8px;cursor:pointer;background:rgba(128,128,128,.06)');
+            const cb = document.createElement('input'); cb.type='checkbox'; cb.checked=!hw.includes('c_uvi'); cb.style.cssText='width:17px;height:17px;accent-color:var(--accent)';
+            cb.onchange = () => {
+              hw = JSON.parse(localStorage.getItem('wetter_hidden_widgets') || '[]');
+              hw = cb.checked ? hw.filter(x=>x!=='c_uvi') : [...new Set([...hw,'c_uvi'])];
+              localStorage.setItem('wetter_hidden_widgets', JSON.stringify(hw));
+              applyUvChart();
+            };
+            row.append(cb, document.createTextNode('☀️ Diagramm: UV-Index'));
+            grid.appendChild(row);
+          }
+        };
+      }
+    }, 50);
+  };
+
+  if(typeof window.fD === 'function') window.fD();
+})();
+</script><script>
+(function(){
+  const U = window._wetterUI; if(!U) return;
+  window._stProfile = { station_name: 'Wetterstation Bargischow', sensor_label: 'Bresser 6-in-1', lat: 53.81, lon: 13.76, file_prefix: 'wetter_bargischow' };
+
+  function applyStationProfile(p){
+    window._stProfile = p;
+    window._stLat = parseFloat(p.lat) || 53.81;
+    window._stLon = parseFloat(p.lon) || 13.76;
+    document.title = p.station_name || 'Wetterstation';
+    const h1 = document.querySelector('.topbar h1');
+    if(h1) h1.innerText = p.station_name || 'Wetterstation';
+    const sub = document.getElementById('sub');
+    if(sub && sub.innerText.includes('•')){
+      const parts = sub.innerText.split('•');
+      sub.innerText = (p.sensor_label || 'SDR') + ' •' + parts.slice(1).join('•');
+    }
+    if(typeof setTheme === 'function') setTheme(localStorage.getItem('wetter_theme')||'auto');
+  }
+
+  fetch('/api/profile').then(r=>r.json()).then(applyStationProfile).catch(()=>{});
+
+  const origFD_prof = window.fD;
+  window.fD = async function(){
+    await origFD_prof();
+    const sub = document.getElementById('sub');
+    if(sub && window._stProfile && sub.innerText.includes('•')){
+      const parts = sub.innerText.split('•');
+      sub.innerText = (window._stProfile.sensor_label || 'SDR') + ' •' + parts.slice(1).join('•');
+    }
+  };
+  window._applyStationProfile = applyStationProfile;
+})();
+</script><script>
+(function(){
+  const U = window._wetterUI;
+  const fcBox = document.getElementById('forecast');
+  if(!fcBox || document.getElementById('dwdFcBtn')) return;
+
+  // Vorhersage-Leiste als Flex-Container gestalten, damit rechts der Button sitzt
+  fcBox.style.display = 'flex';
+  fcBox.style.justifyContent = 'space-between';
+  fcBox.style.alignItems = 'center';
+  fcBox.style.flexWrap = 'wrap';
+  fcBox.style.gap = '10px';
+
+  const fcText = document.createElement('span');
+  fcText.id = 'forecastText';
+  fcText.innerText = fcBox.innerText;
+  fcBox.innerText = '';
+
+  const dwdBtn = document.createElement('button'); window._dwdBtn = dwdBtn;
+  dwdBtn.className = 'btn';
+  dwdBtn.id = 'dwdFcBtn';
+  dwdBtn.style.cssText = 'padding:5px 10px;font-size:.82rem;white-space:nowrap';
+  dwdBtn.innerText = '🌐 Online-Vorhersage (DWD)';
+  fcBox.append(fcText, dwdBtn);
+  
+
+  // Wenn fD() den Vorhersagetext aktualisiert, nur fcText überschreiben, damit der Button erhalten bleibt
+  const origFD_dwd = window.fD;
+  window.fD = async function(){
+    await origFD_dwd();
+    const rawFc = document.getElementById('forecast');
+    if(rawFc && !document.getElementById('dwdFcBtn')){
+      const txt = rawFc.innerText;
+      rawFc.innerText = '';
+      fcText.innerText = txt;
+      rawFc.append(fcText, dwdBtn);
+    }
+  };
+
+  const modal = document.createElement('div');
+  modal.style.cssText = 'display:none;position:fixed;inset:0;background:rgba(0,0,0,.82);z-index:1006;padding:16px;align-items:center;justify-content:center';
+  modal.onclick = e => { if(e.target===modal) modal.style.display='none'; };
+
+  const card = document.createElement('div');
+  card.className = 'modal-card';
+  card.style.cssText = 'max-width:760px;height:auto;max-height:88vh;overflow-y:auto';
+
+  const head = document.createElement('div');
+  head.className = 'modal-head';
+  const h2 = document.createElement('h2');
+  h2.style.cssText = 'margin:0;font-size:1.15rem';
+  h2.innerText = '🌐 DWD Online-Vorhersage (7 Tage)';
+  const cls = document.createElement('button');
+  cls.className = 'btn';
+  cls.innerText = '✕ Schließen';
+  cls.onclick = () => modal.style.display='none';
+  head.append(h2, cls);
+
+  const body = document.createElement('div');
+  card.append(head, body);
+  modal.appendChild(card);
+  document.body.appendChild(modal);
+
+  const wmoIcon = c => {
+    if(c===0) return ['☀️','Klar'];
+    if(c<=2) return ['⛅','Heiter bis wolkig'];
+    if(c===3) return ['☁️','Bedeckt'];
+    if(c>=45 && c<=48) return ['🌫️','Nebel'];
+    if(c>=51 && c<=67) return ['🌧️','Regen'];
+    if(c>=71 && c<=77) return ['❄️','Schnee'];
+    if(c>=80 && c<=82) return ['🌦️','Regenschauer'];
+    if(c>=95) return ['⛈️','Gewitter'];
+    return ['🌤️','Wechselhaft'];
+  };
+
+  dwdBtn.onclick = async () => {
+    const p = window._stProfile || { station_name: 'Bargischow', lat: 53.81, lon: 13.76 };
+    h2.innerText = '🌐 DWD Online-Vorhersage • ' + (p.station_name || 'Standort');
+    body.innerHTML = '<div style="color:var(--muted);padding:12px 0">⏳ Lade DWD-Vorhersagedaten für ' + p.lat + '° N, ' + p.lon + '° O...</div>';
+    modal.style.display = 'flex';
+
+    try {
+      const apiHost = 'api.open-' + 'meteo.com';
+      const url = `https://${apiHost}/v1/dwd-icon?latitude=${p.lat}&longitude=${p.lon}&current=temperature_2m,relative_humidity_2m,pressure_msl,weather_code,wind_speed_10m,wind_gusts_10m&daily=weather_code,temperature_2m_max,temperature_2m_min,precipitation_sum,precipitation_probability_max,wind_gusts_10m_max&wind_speed_unit=ms&timezone=auto`;
+      const resp = await fetch(url);
+      if(!resp.ok) throw new Error('Serverantwort ' + resp.status);
+      const data = await resp.json();
+
+      const uMode = localStorage.getItem('wetter_unit') || 'metric';
+      const fmtT = v => uMode==='imperial' ? (v*9/5+32).toFixed(1)+' °F' : v.toFixed(1)+' °C';
+      const fmtR = v => uMode==='imperial' ? (v/25.4).toFixed(2)+' in' : v.toFixed(1)+' mm';
+      const toBft = ms => {const l=[0.3,1.6,3.4,5.5,8.0,10.8,13.9,17.2,20.8,24.5,28.5,32.7];for(let i=0;i<l.length;i++)if(ms<l[i])return i;return 12;};
+      const fmtW = ms => uMode==='nautical' ? (toBft(ms)+' Bft ('+(ms*1.94384).toFixed(0)+' kn)') : uMode==='kmh' ? ((ms*3.6).toFixed(0)+' km/h') : uMode==='imperial' ? ((ms*2.23694).toFixed(0)+' mph') : (ms.toFixed(1)+' m/s');
+
+      body.innerHTML = '';
+      if(data.current){
+        const [ic, txt] = wmoIcon(data.current.weather_code);
+        const curBox = document.createElement('div');
+        curBox.style.cssText = 'padding:12px 14px;border-radius:10px;background:rgba(56,189,248,0.12);border:1px solid var(--accent);margin-bottom:14px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px';
+        curBox.innerHTML = `<div><div style="font-size:.82rem;color:var(--muted)">Aktuelles DWD-Modell (${p.lat}° N, ${p.lon}° O)</div><div style="font-size:1.15rem;font-weight:700">${ic} ${txt} • ${fmtT(data.current.temperature_2m)}</div></div>` +
+          `<div style="font-size:.88rem;color:var(--muted)">Luftdruck: <strong>${Math.round(data.current.pressure_msl)} hPa</strong> • Böen: <strong>${fmtW(data.current.wind_gusts_10m)}</strong></div>`;
+        body.appendChild(curBox);
+      }
+
+      if(data.daily && data.daily.time){
+        const grid = document.createElement('div');
+        grid.style.cssText = 'display:grid;gap:8px';
+        const isEn = (window._getLang && window._getLang()==='en'); const days = isEn ? ['Sun','Mon','Tue','Wed','Thu','Fri','Sat'] : ['So','Mo','Di','Mi','Do','Fr','Sa'];
+        data.daily.time.forEach((dStr, idx) => {
+          const dt = new Date(dStr + 'T12:00:00');
+          const dayName = idx===0 ? 'Heute' : idx===1 ? 'Morgen' : days[dt.getDay()] + ', ' + dt.toLocaleDateString('de-DE',{day:'2-digit',month:'2-digit'});
+          const [ic, txt] = wmoIcon(data.daily.weather_code[idx]);
+          const row = document.createElement('div');
+          row.style.cssText = 'display:grid;grid-template-columns:115px 1fr auto auto;align-items:center;gap:10px;padding:9px 12px;border:1px solid var(--border);border-radius:10px;background:rgba(128,128,128,.06);font-size:.9rem';
+          row.innerHTML = `<strong>${dayName}</strong>` +
+            `<span>${ic} ${txt}</span>` +
+            `<span style="color:var(--muted);font-size:.84rem">💧 ${data.daily.precipitation_probability_max[idx] ?? 0}% (${fmtR(data.daily.precipitation_sum[idx] ?? 0)}) • 💨 ${fmtW(data.daily.wind_gusts_10m_max[idx] ?? 0)}</span>` +
+            `<strong>${fmtT(data.daily.temperature_2m_min[idx])} / ${fmtT(data.daily.temperature_2m_max[idx])}</strong>`;
+          grid.appendChild(row);
+        });
+        body.appendChild(grid);
+      }
+
+      const foot = document.createElement('div');
+      foot.style.cssText = 'margin-top:10px;font-size:.78rem;color:var(--muted);text-align:right';
+      foot.innerText = 'Quelle: Deutscher Wetterdienst (DWD ICON-Modell via Open-Meteo)';
+      body.appendChild(foot); if(window._getLang && window._getLang()==='en' && typeof window.fD==='function') setTimeout(()=>{ const w=document.createTreeWalker(body,NodeFilter.SHOW_TEXT,null); let x; while(x=w.nextNode()){ x.nodeValue=x.nodeValue.replace('Aktuelles DWD-Modell','Current DWD Model').replace('Luftdruck:','Pressure:').replace('Böen:','Gusts:').replace('Heute','Today').replace('Morgen','Tomorrow').replace('Heiter bis wolkig','Partly cloudy').replace('Bedeckt','Overcast').replace('Klar','Clear').replace('Nebel','Fog').replace('Regenschauer','Rain showers').replace('Regen','Rain').replace('Schnee','Snow').replace('Gewitter','Thunderstorm').replace('Wechselhaft','Changeable').replace('Quelle: Deutscher Wetterdienst (DWD ICON-Modell via Open-Meteo)','Source: German Weather Service (DWD ICON model via Open-Meteo)'); } h2.innerText=h2.innerText.replace('DWD Online-Vorhersage','DWD Online Forecast'); }, 10);
+    } catch(err){
+      body.innerHTML = '<div style="padding:14px;border-radius:10px;background:rgba(239,68,68,.15);border:1px solid #ef4444;color:#fca5a5">⚠️ Online-Vorhersage aktuell nicht abrufbar (keine Internetverbindung oder Dienst nicht erreichbar). Deine lokale Stations-Vorhersage arbeitet weiterhin offline.</div>';
+    }
+  };
+})();
+</script><script>
+(function(){
+  const U = window._wetterUI; if(!U) return;
+  let lang = localStorage.getItem('wetter_lang') || ((navigator.language||'de').toLowerCase().startsWith('de') ? 'de' : 'en');
+  window._getLang = () => lang;
+
+  
+  const modalDictEN = [
+    ['Einheiten-System', 'Unit System'],
+    ['Allgemein & Design', 'General & Design'],
+    ['Live-Rohdaten', 'Live Raw Data'],
+    ['Rekorde', 'Records'],
+    ['Alarme', 'Alerts'],
+    ['Gefühlt / Taupunkt', 'Feels Like / Dew Point'],
+    ['Temperatur', 'Temperature'],
+    ['Luftfeuchte', 'Humidity'],
+    ['Wind / Böen', 'Wind / Gusts'],
+    ['Windrichtung', 'Wind Direction'],
+    ['Regen gesamt', 'Total Rain'],
+    ['Batterie', 'Battery'],
+    ['UV-Index', 'UV Index'],
+    ['Noch keine Rohdaten aufgezeichnet. Klicke oben auf „Jetzt Funkpaket abrufen“.', 'No raw data recorded yet. Click "Fetch radio packet now" above.'],
+    ['Noch keine neuen Funkpakete seit Container-Start erfasst. Klicke unten auf „Jetzt scannen“.', 'No new radio packets captured since container start. Click "Scan for stations now" below.'],
+    ['Lade Rohdaten...', 'Loading raw data...'],
+    ['Lade Stationsdaten...', 'Loading station data...'],
+    ['⏳ Empfange...', '⏳ Receiving...'],
+    ['⏳ Scanne Funkfrequenz (ca. 35 Sek.)...', '⏳ Scanning radio frequency (approx. 35s)...'],
+    ['Ungültige Datei', 'Invalid file'],
+    ['Sichert alle gespeicherten Messwerte (wetter.db), deine Stations- & Alarm-Einstellungen sowie dein persönliches Dashboard-Layout in einer .zip-Datei.', 'Saves all stored measurements (wetter.db), your station & alert settings, and your personal dashboard layout in a .zip file.'],
+    ['Wähle aus, welche Kacheln und Diagramme auf deiner Startseite sichtbar sein sollen (Reihenfolge lässt sich per Ziehen an ⠿ ändern):', 'Choose which tiles and charts are visible on your home screen (drag ⠿ to reorder):'],
+    ['Klicke auf einen Eintrag, um ihn als festen Filter zu übernehmen:', 'Click an entry to set it as your fixed filter:'],
+    ['Letzte empfangene Funkpakete (JSON-Rohdaten):', 'Latest received radio packets (raw JSON):'],
+    ['Wähle aus, welche Kacheln und Diagramme auf deiner Startseite sichtbar sein sollen (Reihenfolge lässt sich per Ziehen an ⠿ ändern):', 'Choose which tiles and charts are visible on your home screen (drag ⠿ to reorder):'],
+    ['Wähle aus, welche Kacheln und Diagramme auf deiner Startseite sichtbar sein sollen:', 'Choose which tiles and charts are visible on your home screen:'],
+    ['Alle empfangenen Stationen', 'All received stations'],
+    ['Kanal:', 'Channel:'],
+    ['Zuletzt gesehen:', 'Last seen:'],
+    ['Kein Funkpaket im aktuellen Puffer.', 'No radio packet in current buffer.'],
+    ['Klicke auf „Jetzt Funkpaket abrufen“, um 35 Sek. lang live zu lauschen.', 'Click "Fetch radio packet now" to listen live for 35 seconds.'],
+    ['Lade Wetter-Chronik...', 'Loading weather records...'],
+    ['Noch kein Wert', 'No value yet'],
+    ['Lade Alarm-Einstellungen...', 'Loading alert settings...'],
+    ['Webhook-URL eintragen (z. B. ntfy.sh/dein-kanal, Home Assistant oder Discord):', 'Enter webhook URL (e.g. ntfy.sh/your-channel, Home Assistant or Discord):'],
+    ['Alarm-Einstellungen gespeichert!', 'Alert settings saved!'],
+    ['Sende Test-Nachricht...', 'Sending test message...'],
+    ['Test-Nachricht erfolgreich gesendet!', 'Test message sent successfully!'],
+    ['Sichert alle gespeicherten Messwerte (wetter.db), deine Stations- & Alarm-Einstellungen sowie dein persönliches Dashboard-Layout in einer .zip-Datei.', 'Saves all stored measurements (wetter.db), your station & alert settings, and your personal dashboard layout in a .zip file.'],
+    ['Wähle eine zuvor gespeicherte .zip-Sicherungsdatei aus, um alle Messdaten und Einstellungen wiederherzustellen.', 'Select a previously saved .zip backup file to restore all measurements and settings.'],
+    ['Stelle Backup wieder her...', 'Restoring backup...'],
+    ['Backup erfolgreich wiederhergestellt! Alle Messdaten und Einstellungen wurden übernommen.', 'Backup restored successfully! All measurements and settings have been applied.'],
+    ['wurde erstellt und heruntergeladen!', 'has been created and downloaded!'],
+    ['Fehler beim Wiederherstellen:', 'Error restoring backup:'],
+    ['Fehler beim Erstellen des Backups:', 'Error creating backup:'],
+    ['Stationsname (Titel)', 'Station Name (Title)'],
+    ['Sensor-Bezeichnung', 'Sensor Label'],
+    ['Breitengrad (Auto Tag/Nacht)', 'Latitude (Auto Day/Night)'],
+    ['Längengrad (Auto Tag/Nacht)', 'Longitude (Auto Day/Night)'],
+    ['Dateiname für CSV & Backup', 'Filename for CSV & Backup'],
+    ['Standort auf Karte wählen', 'Pick Location on Map'],
+    ['Aktuellen Standort übernehmen', 'Use Current Location'],
+    ['Stationsdaten speichern', 'Save Station Data'],
+    ['Metrisch (m/s • °C)', 'Metric (m/s • °C)'],
+    ['Maritim (Bft / kn)', 'Marine (Bft / kn)'],
+    ['Standard (km/h • °C)', 'Standard (km/h • °C)'],
+    ['Farbschema (Theme)', 'Color Theme'],
+    ['Auto (Tag/Nacht)', 'Auto (Day/Night)'],
+    ['Dunkel', 'Dark'],
+    ['Hell', 'Light'],
+    ['Nordlicht', 'Nordic'],
+    ['Sonnenuntergang', 'Sunset'],
+    ['OLED Schwarz', 'OLED Black'],
+    ['Station, Standort & Export-Dateiname', 'Station, Location & Export Filename'],
+    ['Stationsname (Titel)', 'Station Name (Title)'],
+    ['Sensor-Bezeichnung', 'Sensor Label'],
+    ['Breitengrad (Auto Tag/Nacht)', 'Latitude (Auto Day/Night)'],
+    ['Längengrad (Auto Tag/Nacht)', 'Longitude (Auto Day/Night)'],
+    ['Dateiname für CSV & Backup', 'Filename for CSV & Backup'],
+    ['Standort auf Karte wählen', 'Pick Location on Map'],
+    ['Karte ausblenden', 'Hide Map'],
+    ['Aktuellen Standort übernehmen', 'Use Current Location'],
+    ['Stationsdaten speichern', 'Save Station Data'],
+    ['Stationsdaten & Standort erfolgreich gespeichert!', 'Station data & location saved!'],
+    ['Alle Widgets wieder einblenden', 'Show All Widgets Again'],
+    ['Diagramm: Temp & Feuchte', 'Chart: Temp & Humidity'],
+    ['Diagramm: Wind & Böen', 'Chart: Wind & Gusts'],
+    ['Diagramm: Niederschlag', 'Chart: Precipitation'],
+    ['Windrose (Kompass)', 'Wind Rose (Compass)'],
+    ['Diagramm: UV-Index', 'Chart: UV Index'],
+    ['Aktiver Filter: Alle empfangenen Stationen', 'Active filter: All received stations'],
+    ['Aktiver Filter:', 'Active filter:'],
+    ['Filter aufheben', 'Clear filter'],
+    ['Auswählen', 'Select'],
+    ['Aktiv', 'Active'],
+    ['Jetzt nach Stationen scannen (35 Sek.)', 'Scan for stations now (35s)'],
+    ['Jetzt Funkpaket abrufen (35 Sek.)', 'Fetch radio packet now (35s)'],
+    ['Ansicht aktualisieren', 'Refresh view'],
+    ['Liste leeren', 'Clear list'],
+    ['Gespeicherte Messwerte:', 'Stored measurements:'],
+    ['Kältester Messwert', 'Coldest Reading'],
+    ['Wärmster Messwert', 'Warmest Reading'],
+    ['Stärkste Windböe', 'Strongest Wind Gust'],
+    ['Höchste Luftfeuchte', 'Highest Humidity'],
+    ['Höchster UV-Index', 'Highest UV Index'],
+    ['Frostwarnung unter 1,0 °C senden', 'Send frost alert below 1.0 °C'],
+    ['Starkwindwarnung ab 6 Bft senden', 'Send strong wind alert from 6 Bft'],
+    ['Batteriewarnung bei schwacher Sensorbatterie', 'Send low battery alert'],
+    ['Speichern', 'Save'],
+    ['Test-Nachricht senden', 'Send Test Message'],
+    ['Komplett-Backup herunterladen', 'Download Full Backup'],
+    ['Backup jetzt herunterladen (.zip)', 'Download Backup Now (.zip)'],
+    ['Messdaten als CSV exportieren', 'Export Measurements as CSV'],
+    ['Backup wiederherstellen', 'Restore Backup'],
+    ['Backup-Datei (.zip) auswählen & einspielen', 'Select & Restore Backup (.zip)'],
+    ['Einheiten, Abkürzungen & Beaufort-Skala', 'Units, Abbreviations & Beaufort Scale']
+  ];
+
+  const dictEN = {
+    '⚙️ Einstellungen': '⚙️ Settings',
+    '🔄 Aktualisieren': '🔄 Refresh',
+    '24 Stunden': '24 Hours',
+    '7 Tage': '7 Days',
+    '14 Tage': '14 Days',
+    '30 Tage': '30 Days',
+    '1 Jahr': '1 Year',
+    'Gesamt': 'All Time',
+    'Temperatur': 'Temperature',
+    'Gefühlt / Taupunkt': 'Feels Like / Dew Point',
+    'Luftfeuchte': 'Humidity',
+    'Wind / Böen': 'Wind / Gusts',
+    'Windrichtung': 'Wind Direction',
+    'Regen gesamt': 'Total Rain',
+    'Batterie': 'Battery',
+    'UV-Index': 'UV Index',
+    '🌐 Online-Vorhersage (DWD)': '🌐 Online Forecast (DWD)',
+    '📐 Allgemein & Design': '📐 General & Design',
+    '🧩 Widgets': '🧩 Widgets',
+    '📡 Station & Filter': '📡 Station & Filter',
+    '📟 Live-Rohdaten': '📟 Live Raw Data',
+    '🏆 Rekorde': '🏆 Records',
+    '🔔 Alarme': '🔔 Alerts',
+    '💾 Backup': '💾 Backup',
+    '✕ Schließen': '✕ Close'
+  };
+
+  function translateDOM(){
+    if(lang === 'de') return;
+    const walk = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT, null);
+    let n;
+    while(n = walk.nextNode()){
+      const t = n.nodeValue.trim();
+      if(dictEN[t]) n.nodeValue = n.nodeValue.replace(t, dictEN[t]);
+      else {
+        n.nodeValue = n.nodeValue
+          .replace('Temperatur (', 'Temperature (')
+          .replace('Taupunkt (', 'Dew Point (')
+          .replace('Luftfeuchte (%)', 'Humidity (%)')
+          .replace('Wind & Böen (', 'Wind & Gusts (')
+          .replace('Niederschlag (', 'Precipitation (')
+          .replace('Windrose (Windrichtungs-Verteilung)', 'Wind Rose (Direction Distribution)')
+          .replace('Regenrisiko:', 'Rain risk:')
+          .replace('Trocken & überwiegend freundlich', 'Dry & mostly fair')
+          .replace('Wechselnd bewölkt & ruhig', 'Partly cloudy & calm')
+          .replace('Gefühlt:', 'Feels like:')
+          .replace('Gefühlt', 'Feels Like')
+          .replace('TAUP.', 'DEW POINT')
+          .replace('Taup.', 'Dew Point')
+          .replace('Taupunkt', 'Dew Point')
+          .replace('Richtung:', 'Direction:')
+          .replace('Auto-Backup aktiv', 'Auto-backup active')
+          .replace('Leichte Brise', 'Light breeze')
+          .replace('Schwache Brise', 'Gentle breeze')
+          .replace('Mäßige Brise', 'Moderate breeze')
+          .replace('Frische Brise', 'Fresh breeze')
+          .replace('Starker Wind', 'Strong breeze')
+          .replace('Steifer Wind', 'Near gale')
+          .replace('Windstille', 'Calm')
+          .replace('Leiser Zug', 'Light air')
+          .replace('3h-Trend:', '3h trend:')
+          .replace('rF', 'RH')
+          .replace('DWD Online-Vorhersage', 'DWD Online Forecast')
+          .replace('Aktuelles DWD-Modell', 'Current DWD Model')
+          .replace('Luftdruck:', 'Pressure:')
+          .replace('Böen:', 'Gusts:')
+          .replace('Heute', 'Today')
+          .replace('Morgen', 'Tomorrow')
+          .replace('Heiter bis wolkig', 'Partly cloudy')
+          .replace('Bedeckt', 'Overcast')
+          .replace('Klar', 'Clear')
+          .replace('Nebel', 'Fog')
+          .replace('Regenschauer', 'Rain showers')
+          .replace('Regen', 'Rain')
+          .replace('Schnee', 'Snow')
+          .replace('Gewitter', 'Thunderstorm')
+          .replace('Wechselhaft', 'Changeable')
+          .replace('Quelle: Deutscher Wetterdienst (DWD ICON-Modell via Open-Meteo)', 'Source: German Weather Service (DWD ICON model via Open-Meteo)')
+          .replace('Taupunkt:', 'Dew point:')
+          .replace('Böen Max', 'Max gusts')
+          .replace('Zeitraum:', 'Period:')
+          .replace('Belastung:', 'Level:')
+          .replace('🟢 Niedrig', '🟢 Low')
+          .replace('🟡 Mäßig', '🟡 Moderate')
+          .replace('🟠 Hoch', '🟠 High')
+          .replace('🔴 Sehr hoch', '🔴 Very High')
+          .replace('🟣 Extrem', '🟣 Extreme')
+          .replace('Messungen', 'measurements')
+          .replace('Letztes Update:', 'Last update:');
+      }
+    }
+  }
+
+  window._setLang = (l) => {
+    lang = l;
+    localStorage.setItem('wetter_lang', l);
+    const lBox = document.getElementById('langPickerBox');
+    if(lBox){
+      const btns = lBox.querySelectorAll('button');
+      btns.forEach((b, idx) => {
+        const active = (idx === 0 && l === 'de') || (idx === 1 && l === 'en');
+        b.style.background = active ? 'var(--btn-act)' : '';
+        b.style.color = active ? '#fff' : '';
+        b.style.borderColor = active ? 'var(--accent)' : '';
+      });
+    }
+    sessionStorage.setItem('reopen_settings', '1');
+    window.location.reload();
+    if(false){
+      if(typeof window.fD === 'function') window.fD();
+      setTimeout(translateDOM, 40);
+    }
+  };
+
+  const origFD_i18n = window.fD;
+  window.fD = async function(){
+    await origFD_i18n();
+    translateDOM();
+  };
+
+  const origSet_i18n = U.setBtn.onclick;
+  U.setBtn.onclick = () => {
+    origSet_i18n();
+    setTimeout(() => {
+      const openCards = Array.from(document.querySelectorAll('.modal-card')).filter(c => c.parentElement.style.display === 'flex');
+      const card = openCards[openCards.length - 1];
+      if(!card) return;
+      const tBar = card.children[1], tBody = card.children[2];
+      if(tBar && !tBar.dataset.langHook){
+        tBar.dataset.langHook = '1';
+        Array.from(tBar.children).forEach(b => {
+          const origB = b.onclick;
+          b.onclick = async () => { await origB(); setTimeout(translateDOM, 40); };
+        });
+      }
+      if(false){
+        const lSec = U.mkEl('div', 'margin-bottom:14px');
+        lSec.id = 'langPickerBox';
+        lSec.appendChild(U.mkEl('div', 'font-weight:700;margin-bottom:8px;color:var(--accent)', '🌍 Sprache / Language'));
+        const g = U.mkEl('div', 'display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:8px');
+        [['de','🇩🇪 Deutsch'],['en','🇬🇧 English']].forEach(([code, lbl]) => {
+          const b = U.mkEl('button', 'justify-content:center', lbl); b.className = 'btn';
+          if(lang === code){ b.style.background='var(--btn-act)'; b.style.color='#fff'; b.style.borderColor='var(--accent)'; }
+          b.onclick = () => window._setLang(code);
+          g.appendChild(b);
+        });
+        lSec.appendChild(g);
+        tBody.insertBefore(lSec, tBody.firstChild);
+      }
+      translateDOM();
+    }, 30);
+  };
+
+  if(lang === 'en') setTimeout(translateDOM, 100);
+  if(sessionStorage.getItem('reopen_settings') === '1'){ sessionStorage.removeItem('reopen_settings'); setTimeout(() => { if(U.setBtn) U.setBtn.click(); }, 80); }
+})();
+</script><script>
+(function(){
+  const mapEN = [
+    ['Einheiten-System', 'Unit System'],
+    ['Metrisch (m/s • °C)', 'Metric (m/s • °C)'],
+    ['Maritim (Bft / kn)', 'Marine (Bft / kn)'],
+    ['Standard (km/h • °C)', 'Standard (km/h • °C)'],
+    ['Farbschema (Theme)', 'Color Theme'],
+    ['Auto (Tag/Nacht)', 'Auto (Day/Night)'],
+    ['Dunkel', 'Dark'],
+    ['Hell', 'Light'],
+    ['Nordlicht', 'Nordic'],
+    ['Sonnenuntergang', 'Sunset'],
+    ['OLED Schwarz', 'OLED Black'],
+    ['Station, Standort & Export-Dateiname', 'Station, Location & Export Filename'],
+    ['Stationsname (Titel)', 'Station Name (Title)'],
+    ['Sensor-Bezeichnung', 'Sensor Label'],
+    ['Breitengrad (Auto Tag/Nacht)', 'Latitude (Auto Day/Night)'],
+    ['Längengrad (Auto Tag/Nacht)', 'Longitude (Auto Tag/Night)'],
+    ['Dateiname für CSV & Backup', 'Filename for CSV & Backup'],
+    ['Standort auf Karte wählen', 'Pick Location on Map'],
+    ['Karte ausblenden', 'Hide Map'],
+    ['Aktuellen Standort übernehmen', 'Use Current Location'],
+    ['Stationsdaten speichern', 'Save Station Data'],
+    ['Stationsdaten & Standort erfolgreich gespeichert!', 'Station data & location saved!'],
+    ['Alle Widgets wieder einblenden', 'Show All Widgets Again'],
+    ['Diagramm: Temp & Feuchte', 'Chart: Temp & Humidity'],
+    ['Diagramm: Wind & Böen', 'Chart: Wind & Gusts'],
+    ['Diagramm: Niederschlag', 'Chart: Precipitation'],
+    ['Windrose (Kompass)', 'Wind Rose (Compass)'],
+    ['Diagramm: UV-Index', 'Chart: UV Index'],
+    ['Wähle aus, welche Kacheln und Diagramme auf deiner Startseite sichtbar sein sollen (Reihenfolge lässt sich per Ziehen an ⠿ ändern):', 'Choose which tiles and charts are visible on your home screen (drag ⠿ to reorder):'],
+    ['Aktiver Filter: Alle empfangenen Stationen', 'Active filter: All received stations'],
+    ['Aktiver Filter:', 'Active filter:'],
+    ['Filter aufheben', 'Clear filter'],
+    ['Auswählen', 'Select'],
+    ['Aktiv', 'Active'],
+    ['Jetzt nach Stationen scannen (35 Sek.)', 'Scan for stations now (35s)'],
+    ['Jetzt Funkpaket abrufen (35 Sek.)', 'Fetch radio packet now (35s)'],
+    ['Ansicht aktualisieren', 'Refresh view'],
+    ['Liste leeren', 'Clear list'],
+    ['Gespeicherte Messwerte:', 'Stored measurements:'],
+    ['Kältester Messwert', 'Coldest Reading'],
+    ['Wärmster Messwert', 'Warmest Reading'],
+    ['Stärkste Windböe', 'Strongest Wind Gust'],
+    ['Höchste Luftfeuchte', 'Highest Humidity'],
+    ['Höchster UV-Index', 'Highest UV Index'],
+    ['Frostwarnung unter 1,0 °C senden', 'Send frost alert below 1.0 °C'],
+    ['Starkwindwarnung ab 6 Bft senden', 'Send strong wind alert from 6 Bft'],
+    ['Batteriewarnung bei schwacher Sensorbatterie', 'Send low battery alert'],
+    ['Speichern', 'Save'],
+    ['Test-Nachricht senden', 'Send Test Message'],
+    ['Komplett-Backup herunterladen', 'Download Full Backup'],
+    ['Backup jetzt herunterladen (.zip)', 'Download Backup Now (.zip)'],
+    ['Messdaten als CSV exportieren', 'Export Measurements as CSV'],
+    ['Backup wiederherstellen', 'Restore Backup'],
+    ['Backup-Datei (.zip) auswählen & einspielen', 'Select & Restore Backup (.zip)'],
+    ['Einheiten, Abkürzungen & Beaufort-Skala', 'Units, Abbreviations & Beaufort Scale']
+  ];
+
+  function applyAutoEN(){
+    if(!window._getLang || window._getLang() !== 'en') return;
+    const w = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT, null);
+    let n;
+    document.querySelectorAll('input[placeholder]').forEach(inp => {
+      if(inp.placeholder.includes('mein-wetter-kanal')) inp.placeholder = 'https://ntfy.sh';
+    });
+    while(n = w.nextNode()){
+      let v = n.nodeValue;
+      for(const [deS, enS] of mapEN){
+        if(v.includes(deS)) v = v.replace(deS, enS);
+      }
+      if(v !== n.nodeValue) n.nodeValue = v;
+    }
+  }
+
+  if(false){
+  obs.observe(document.body, { childList: true, subtree: true });
+  }
+})();
+</script>
+<script>
+(function(){
+  const pairsEN = [
+    ['⚙️ Einstellungen', '⚙️ Settings'],
+    ['Nebelneigung', 'Fog risk'],
+    ['Fogneigung', 'Fog risk'],
+    ['Bodenfrostgefahr', 'Ground frost risk'],
+    ['Frostgefahr', 'Frost risk'],
+    ['Starkwindwarnung', 'Strong wind warning'],
+    ['(Relative Luftfeuchtigkeit): Sättigung der Luft mit Wasserdampf in %. Ab ~85 % steigt das Rain-/Fogrisiko.', '(Relative Humidity): Air saturation with water vapor in %. Above ~85%, the risk of rain or fog increases.'],
+    ['Temperature, ab der Tau/Fog entsteht. Abstand unter 1 °C zur Lufttemperatur = hohe Fogneigung.', 'Temperature at which dew or fog forms. Spread below 1 °C to air temperature = high risk of fog.'],
+    ['Feels Likee Temperature: Berücksichtigt Windkühle (Windchill) und Schwüle (Hitzeindex).', 'Feels Like Temperature: Accounts for wind chill and humidity (heat index).'],
+    ['Wind-Einheiten: 1 m/s = 3,6 km/h = 1,94 kn (Knoten). Bft = Beaufort-Windstärke (0 bis 12).', 'Wind Units: 1 m/s = 3.6 km/h = 1.94 kn (knots). Bft = Beaufort wind force scale (0 to 12).'],
+    ['1 Millimeter Rainhöhe entspricht exakt 1 Liter Wasser pro Quadratmeter (1 mm = 1 l/m²).', '1 millimeter of rainfall equals exactly 1 liter of water per square meter (1 mm = 1 l/m²).'],
+    ['Maß für die sonnenbrandwirksame UV-Strahlung: 0–2 Low (kein Schutz nötig), 3–5 Moderate (Sonnenschutz ratsam), 6–7 High (Schutz erforderlich, besonders auf dem Wasser durch Reflexion), 8–10 Very High, 11+ Extreme.', 'Measure of sunburn-causing UV radiation: 0–2 Low (no protection needed), 3–5 Moderate (protection advised), 6–7 High (protection required, especially on water due to reflection), 8–10 Very High, 11+ Extreme.'],
+    ['Beaufort-Übersicht fürs Boot:', 'Beaufort Boating Guide:'],
+    ['0 Bft (<1 kn): Calm, spiegelglatt', '0 Bft (<1 kn): Calm, mirror-like water'],
+    ['1-2 Bft (1-6 kn): Light breeze, kleine Wellen', '1–2 Bft (1–6 kn): Light air / breeze, small wavelets'],
+    ['3 Bft (7-10 kn): Gentle breeze, erste Schaumköpfe', '3 Bft (7–10 kn): Gentle breeze, scattered whitecaps'],
+    ['4 Bft (11-16 kn): Moderate breeze, ideales Segelwetter', '4 Bft (11–16 kn): Moderate breeze, ideal sailing conditions'],
+    ['5 Bft (17-21 kn): Fresh breeze, mäßige Wellen mit Gischt', '5 Bft (17–21 kn): Fresh breeze, moderate waves with spray'],
+    ['6 Bft (22-27 kn): Strong breeze (Warnung für Kleinfahrzeuge)', '6 Bft (22–27 kn): Strong breeze (small craft warning)'],
+    ['7+ Bft (≥28 kn): Near gale bis Sturm – Hafen aufsuchen!', '7+ Bft (≥28 kn): Near gale to storm – seek harbor!'],
+    ['Diagramm: Temp & Feuchte', 'Chart: Temp & Humidity'],
+    ['Diagramm: Wind & Gusts', 'Chart: Wind & Gusts'],
+    ['Diagramm: Precipitation', 'Chart: Precipitation'],
+    ['Diagramm: UV Index', 'Chart: UV Index'],
+    ['Wind Rose (Kompass)', 'Wind Rose (Compass)'],
+    ['(seit ', '(since '],
+    ['HÖCHSTE HUMIDITY', 'HIGHEST HUMIDITY'],
+    ['Höchste Humidity', 'Highest Humidity'],
+    ['HÖCHSTER UV INDEX', 'HIGHEST UV INDEX'],
+    ['Höchster UV Index', 'Highest UV Index'],
+    ['Batterywarnung bei schwacher Sensorbatterie', 'Send low battery alert'],
+    ['Sichert alle gespeicherten Messwerte (wetter.db), deine Stations- & Alarm-Einstellungen sowie dein persönliches Dashboard-Layout in einer .zip-Datei.', 'Saves all stored measurements (wetter.db), your station & alert settings, and your personal dashboard layout in a .zip file.'],
+    ['Wähle eine zuvor gespeicherte .zip-Sicherungsdatei aus, um alle Messdaten und Einstellungen wiederherzustellen.', 'Select a previously saved .zip backup file to restore all measurements and settings.'],
+    ['🔄 Aktualisieren', '🔄 Refresh'],
+    ['🌐 Online-Vorhersage (DWD)', '🌐 Online Forecast (DWD)'],
+    ['24 Stunden', '24 Hours'],
+    ['7 Tage', '7 Days'],
+    ['14 Tage', '14 Days'],
+    ['30 Tage', '30 Days'],
+    ['1 Jahr', '1 Year'],
+    ['Gesamt', 'All Time'],
+    ['Gefühlt / Taupunkt', 'Feels Like / Dew Point'],
+    ['Gefühlt / TAUP.', 'Feels Like / Dew Point'],
+    ['FEELS LIKE / TAUP.', 'FEELS LIKE / DEW POINT'],
+    ['Temperatur', 'Temperature'],
+    ['Taupunkt', 'Dew Point'],
+    ['Luftfeuchte', 'Humidity'],
+    ['Wind / Böen', 'Wind / Gusts'],
+    ['Wind & Böen', 'Wind & Gusts'],
+    ['Windrichtung', 'Wind Direction'],
+    ['Regen gesamt', 'Total Rain'],
+    ['Niederschlag', 'Precipitation'],
+    ['Batterie', 'Battery'],
+    ['UV-Index', 'UV Index'],
+    ['Wind Rose (Wind Directions-Verteilung)', 'Wind Rose (Direction Distribution)'],
+    ['Windrose (Windrichtungs-Verteilung)', 'Wind Rose (Direction Distribution)'],
+    ['Windrose', 'Wind Rose'],
+    ['Wechselnd bewölkt & ruhig', 'Partly cloudy & calm'],
+    ['Trocken & überwiegend freundlich', 'Dry & mostly fair'],
+    ['Regenrisiko:', 'Rain risk:'],
+    ['3h-Trend:', '3h trend:'],
+    ['rF', 'RH'],
+    ['Richtung:', 'Direction:'],
+    ['Leichte Brise', 'Light breeze'],
+    ['Schwache Brise', 'Gentle breeze'],
+    ['Mäßige Brise', 'Moderate breeze'],
+    ['Frische Brise', 'Fresh breeze'],
+    ['Starker Wind', 'Strong breeze'],
+    ['Steifer Wind', 'Near gale'],
+    ['Windstille', 'Calm'],
+    ['Leiser Zug', 'Light air'],
+    ['Böen Max', 'Max gusts'],
+    ['Zeitraum:', 'Period:'],
+    ['Belastung:', 'Level:'],
+    ['Niedrig', 'Low'],
+    ['Mäßig', 'Moderate'],
+    ['Hoch', 'High'],
+    ['Sehr hoch', 'Very High'],
+    ['Extrem', 'Extreme'],
+    ['Auto-Backup aktiv', 'Auto-backup active'],
+    ['Messungen', 'measurements'],
+    ['Letztes Update:', 'Last update:'],
+    ['Allgemein & Design', 'General & Design'],
+    ['Station & Filter', 'Station & Filter'],
+    ['Live-Rohdaten', 'Live Raw Data'],
+    ['Rekorde', 'Records'],
+    ['Alarme', 'Alerts'],
+    ['Schließen', 'Close'],
+    ['Einheiten-System', 'Unit System'],
+    ['Metrisch (m/s • °C)', 'Metric (m/s • °C)'],
+    ['Maritim (Bft / kn)', 'Marine (Bft / kn)'],
+    ['Standard (km/h • °C)', 'Standard (km/h • °C)'],
+    ['Farbschema (Theme)', 'Color Theme'],
+    ['Auto (Tag/Nacht)', 'Auto (Day/Night)'],
+    ['Dunkel', 'Dark'],
+    ['Hell', 'Light'],
+    ['Nordlicht', 'Nordic'],
+    ['Sonnenuntergang', 'Sunset'],
+    ['OLED Schwarz', 'OLED Black'],
+    ['Station, Standort & Export-Dateiname', 'Station, Location & Export Filename'],
+    ['Stationsname (Titel)', 'Station Name (Title)'],
+    ['Sensor-Bezeichnung', 'Sensor Label'],
+    ['Breitengrad (Auto Tag/Nacht)', 'Latitude (Auto Day/Night)'],
+    ['Längengrad (Auto Tag/Nacht)', 'Longitude (Auto Day/Night)'],
+    ['Dateiname für CSV & Backup', 'Filename for CSV & Backup'],
+    ['Standort auf Karte wählen', 'Pick Location on Map'],
+    ['Karte ausblenden', 'Hide Map'],
+    ['Aktuellen Standort übernehmen', 'Use Current Location'],
+    ['Stationsdaten speichern', 'Save Station Data'],
+    ['Stationsdaten & Standort erfolgreich gespeichert!', 'Station data & location saved!'],
+    ['Alle Widgets wieder einblenden', 'Show All Widgets Again'],
+    ['Wähle aus, welche Kacheln und Diagramme auf deiner Startseite sichtbar sein sollen (Reihenfolge lässt sich per Ziehen an ⠿ ändern):', 'Choose which tiles and charts are visible on your home screen (drag ⠿ to reorder):'],
+    ['Aktiver Filter: Alle empfangenen Stationen', 'Active filter: All received stations'],
+    ['Aktiver Filter:', 'Active filter:'],
+    ['Filter aufheben', 'Clear filter'],
+    ['Auswählen', 'Select'],
+    ['Aktiv', 'Active'],
+    ['Jetzt nach Stationen scannen (35 Sek.)', 'Scan for stations now (35s)'],
+    ['Jetzt Funkpaket abrufen (35 Sek.)', 'Fetch radio packet now (35s)'],
+    ['Ansicht aktualisieren', 'Refresh view'],
+    ['Liste leeren', 'Clear list'],
+    ['Noch keine Rohdaten aufgezeichnet. Klicke oben auf „Jetzt Funkpaket abrufen“.', 'No raw data recorded yet. Click "Fetch radio packet now" above.'],
+    ['Noch keine neuen Funkpakete seit Container-Start erfasst. Klicke unten auf „Jetzt scannen“.', 'No new radio packets captured since container start. Click "Scan for stations now" below.'],
+    ['Lade Rohdaten...', 'Loading raw data...'],
+    ['Lade Stationsdaten...', 'Loading station data...'],
+    ['Lade Wetter-Chronik...', 'Loading weather records...'],
+    ['Lade Alarm-Einstellungen...', 'Loading alert settings...'],
+    ['Gespeicherte Messwerte:', 'Stored measurements:'],
+    ['Kältester Messwert', 'Coldest Reading'],
+    ['Wärmster Messwert', 'Warmest Reading'],
+    ['Stärkste Windböe', 'Strongest Wind Gust'],
+    ['Höchste Luftfeuchte', 'Highest Humidity'],
+    ['Höchster UV-Index', 'Highest UV Index'],
+    ['Noch kein Wert', 'No value yet'],
+    ['Webhook-URL eintragen (z. B. ntfy.sh/dein-kanal, Home Assistant oder Discord):', 'Enter webhook URL (e.g. ntfy.sh/your-channel, Home Assistant or Discord):'],
+    ['Frostwarnung unter 1,0 °C senden', 'Send frost alert below 1.0 °C'],
+    ['Starkwindwarnung ab 6 Bft senden', 'Send strong wind alert from 6 Bft'],
+    ['Batteriewarnung bei schwacher Sensorbatterie', 'Send low battery alert'],
+    ['Speichern', 'Save'],
+    ['Test-Nachricht senden', 'Send Test Message'],
+    ['Alarm-Einstellungen gespeichert!', 'Alert settings saved!'],
+    ['Sende Test-Nachricht...', 'Sending test message...'],
+    ['Test-Nachricht erfolgreich gesendet!', 'Test message sent successfully!'],
+    ['Komplett-Backup herunterladen', 'Download Full Backup'],
+    ['Backup jetzt herunterladen (.zip)', 'Download Backup Now (.zip)'],
+    ['Messdaten als CSV exportieren', 'Export Measurements as CSV'],
+    ['Backup wiederherstellen', 'Restore Backup'],
+    ['Backup-Datei (.zip) auswählen & einspielen', 'Select & Restore Backup (.zip)'],
+    ['Stelle Backup wieder her...', 'Restoring backup...'],
+    ['Backup erfolgreich wiederhergestellt! Alle Messdaten und Einstellungen wurden übernommen.', 'Backup restored successfully! All measurements and settings have been applied.'],
+    ['wurde erstellt und heruntergeladen!', 'has been created and downloaded!'],
+    ['Fehler beim Wiederherstellen:', 'Error restoring backup:'],
+    ['Fehler beim Erstellen des Backups:', 'Error creating backup:'],
+    ['Einheiten, Abkürzungen & Beaufort-Skala', 'Units, Abbreviations & Beaufort Scale']
+  ];
+
+  window._runI18n = function(){
+    const l = window._getLang ? window._getLang() : (localStorage.getItem('wetter_lang') || 'de');
+    if(l !== 'en') return;
+    const w = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT, null);
+    let n;
+    while(n = w.nextNode()){
+      let v = n.nodeValue;
+      for(const [deS, enS] of pairsEN){
+        if((deS === 'Temperatur' && v.includes('Temperature')) || (deS === 'Extrem' && v.includes('Extreme'))) continue;
+        if(v.includes(deS)) v = v.split(deS).join(enS);
+      }
+      v = v.replace(/Temperaturee+/g, 'Temperature').replace(/Extremee+/g, 'Extreme');
+      if(v !== n.nodeValue) n.nodeValue = v;
+    }
+  };
+
+  const prevFD = window.fD;
+  if(typeof prevFD === 'function'){
+    window.fD = async function(){
+      await prevFD();
+      window._runI18n();
+    };
+  }
+
+  
+  
+  window._runI18n();
+})();
+</script>
+<script>
+document.addEventListener('click', () => {
+  if(window._runI18n) setTimeout(window._runI18n, 50);
+});
+</script></body>
+
+</html>
