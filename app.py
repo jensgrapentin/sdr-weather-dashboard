@@ -488,6 +488,26 @@ class Handler(http.server.BaseHTTPRequestHandler):
             self.wfile.write(json.dumps({"raw": RAW_LOG}).encode("utf-8"))
             return
         if self.path == "/api/stations":
+            try:
+                now_ts = datetime.now()
+                act = load_station_cfg() or {}
+                act_m = act.get("model", "")
+                act_id = str(act.get("sensor_id", ""))
+                stale = []
+                for k, v in list(DETECTED_STATIONS.items()):
+                    if v.get("model") == act_m and str(v.get("id", "")) == act_id:
+                        continue
+                    ls = v.get("last_seen", "")
+                    if ls:
+                        try:
+                            if (now_ts - datetime.strptime(ls, "%Y-%m-%d %H:%M:%S")).total_seconds() > 3600:
+                                stale.append(k)
+                        except Exception:
+                            pass
+                for k in stale:
+                    DETECTED_STATIONS.pop(k, None)
+            except Exception:
+                pass
             self.send_response(200)
             self.send_header("Content-Type", "application/json")
             self.end_headers()
