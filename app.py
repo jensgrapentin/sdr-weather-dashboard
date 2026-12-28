@@ -129,7 +129,12 @@ def get_rtl_cmd():
         return cfg["rtl_cmd"]
     dev = os.environ.get("RTL_DEVICE", "0").strip() or "0"
     freq = os.environ.get("FREQUENCY", "868.3M").strip() or "868.3M"
-    return f"rtl_433 -d {dev} -f {freq} -F json -T 35"
+    sr = os.environ.get("SAMPLE_RATE", "").strip()
+    sr_arg = f"-s {sr} " if sr else ""
+    owrx = os.environ.get("OWRX_CONTAINER", "").strip()
+    if owrx:
+        return f"docker exec {owrx} rtl_433 -d {dev} -f {freq} {sr_arg}-Y classic -F json -T 35"
+    return f"rtl_433 -d {dev} -f {freq} {sr_arg}-F json -T 35"
 
 def process_rtl_packet(line):
     r = json.loads(line)

@@ -31,6 +31,11 @@ Ein modernes, vollständig lokal laufendes Wetter-Dashboard für **TrueNAS SCALE
 
 ---
 
+
+### 🔌 Unterstützte SDR-Hardware
+* **RTL-SDR USB-Sticks (RTL2832U / Blog V3 & V4 / Nooelec):** Funktionieren sofort **100 % Plug & Play** nach dem Einstecken in TrueNAS (`SDR Device = 0`).
+* **SDRplay (RSP1 / RSP1A / RSPdx / RSPduo):** Aufgrund der proprietären SDRplay-Treiber wird die Nutzung über einen bestehenden **OpenWebRX+-Container** (`OWRX_CONTAINER`) oder ein eigenes Image mit installiertem SDRplay-API/SoapySDR-Modul empfohlen.
+
 ## 🚀 Installation (Docker / TrueNAS SCALE)
 
 1. Repository klonen:
