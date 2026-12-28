@@ -1,0 +1,14 @@
+FROM debian:bookworm-slim
+RUN apt-get update && apt-get install -y --no-install-recommends     python3 rtl-433 tzdata ca-certificates curl wget xz-utils     build-essential cmake git libsoapysdr-dev soapysdr-tools libusb-1.0-0-dev udev     && rm -rf /var/lib/apt/lists/*
+
+RUN mkdir -p /tmp/sdrplay && cd /tmp/sdrplay &&     URL="https://www.sdrplay"".com/software/SDRplay_RSP_API-Linux-3.15.2.run" &&     curl -fsSL "$URL" -o sdrplay.run &&     sh sdrplay.run --tar xf &&     mkdir -p /opt/sdrplay_api /usr/local/lib /usr/local/include &&     cp -f x86_64/sdrplay_apiService /opt/sdrplay_api/ &&     cp -f x86_64/libsdrplay_api.so* /usr/local/lib/ &&     cp -f inc/*.h /usr/local/include/ &&     ln -sf /usr/local/lib/libsdrplay_api.so.3.15 /usr/local/lib/libsdrplay_api.so.3 &&     ln -sf /usr/local/lib/libsdrplay_api.so.3 /usr/local/lib/libsdrplay_api.so &&     ldconfig &&     cd / && rm -rf /tmp/sdrplay
+
+RUN git clone --depth 1 "https://github.com/pothosware/SoapySDRPlay3.git" /tmp/SoapySDRPlay3 &&     mkdir -p /tmp/SoapySDRPlay3/build && cd /tmp/SoapySDRPlay3/build &&     cmake .. && make -j"$(nproc)" && make install && ldconfig &&     cd / && rm -rf /tmp/SoapySDRPlay3
+
+WORKDIR /app
+COPY app.py index.html chart.js entrypoint.sh /app/
+RUN chmod +x /app/entrypoint.sh
+ENV PORT=8074 DB_PATH=/data/wetter.db STATION_NAME="My Weather Station" LATITUDE=53.81 LONGITUDE=13.76 FREQUENCY=868.3M SAMPLE_RATE=1000k SENSOR_MODEL="" RTL_DEVICE="driver=sdrplay" OWRX_CONTAINER="" OWRX_URL=""
+EXPOSE 8074
+VOLUME ["/data"]
+CMD ["/app/entrypoint.sh"]
