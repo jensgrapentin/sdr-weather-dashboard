@@ -205,7 +205,7 @@ fD(); setInterval(()=>window.fD(),30000);window.fD();
   hM.c.appendChild(bftBox);
   const verBox = mkEl('div', 'margin-top:12px;padding-top:10px;border-top:1px solid var(--border);font-size:.82rem;color:var(--muted);display:flex;justify-content:space-between;flex-wrap:wrap;gap:6px');
   verBox.append(
-    mkEl('span', '', '🌦️ TrueNAS SDR Weather Dashboard • Version 1.0.0'),
+    Object.assign(mkEl('span', '', '🌦️ TrueNAS SDR Weather Dashboard • Version ' + (window._appVer || '1.0.0')), {id: 'appVerSpan'}),
     mkEl('span', '', '© 2026 Jens Grapentin • MIT License')
   );
   hM.c.appendChild(verBox);
@@ -1659,6 +1659,17 @@ helpBtn.onclick = () => { hM.m.style.display='flex'; if(window._getLang && windo
 (function(){
   const pairsEN = [
     ['⚙️ Einstellungen', '⚙️ Settings'],
+    ['Regnerisch & feucht', 'Rainy & humid'],
+    ['Wetterumschwung • Schauer wahrscheinlich', 'Weather change • Showers likely'],
+    ['Dichter Nebel / Nieselneigung', 'Dense fog / Drizzle risk'],
+    ['Windig & wechselhaft', 'Windy & unsettled'],
+    ['Wetterbesserung & milder', 'Improving & milder'],
+    ['Beständiges, trockenes Hochdruckwetter', 'Steady, dry high-pressure weather'],
+    ['Trocken & überwiegend freundlich', 'Dry & mostly fair'],
+    ['Wechselnd bewölkt & ruhig', 'Partly cloudy & calm'],
+    ['Luftfrost', 'Air frost'],
+    ['Bodenfrost-Risiko', 'Ground frost risk'],
+    ['Böen ', 'Gusts '],
     ['Nebelneigung', 'Fog risk'],
     ['Fogneigung', 'Fog risk'],
     ['Bodenfrostgefahr', 'Ground frost risk'],

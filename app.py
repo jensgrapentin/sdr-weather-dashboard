@@ -1,3 +1,4 @@
+APP_VERSION = "1.0.0"
 import ssl
 import os, json
 RAW_LOG = []
