@@ -697,7 +697,7 @@ helpBtn.onclick = () => { hM.m.style.display='flex'; if(window._getLang && windo
         a.href = url; a.download = fname;
         document.body.appendChild(a); a.click(); a.remove();
         URL.revokeObjectURL(url);
-        showExp('✅ Komplett-Backup (' + fname + ') wurde erstellt und heruntergeladen!', true);
+        showExp(isEnB ? ('✅ Full backup (' + fname + ') has been created and downloaded!') : ('✅ Komplett-Backup (' + fname + ') wurde erstellt und heruntergeladen!'), true);
       } catch(err) {
         showExp('❌ Fehler beim Erstellen des Backups: ' + err.message, false);
       }
