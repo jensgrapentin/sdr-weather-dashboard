@@ -85,7 +85,7 @@ function enableDnD(cid,sk){
 }
 async function manualRefresh(){
   const btn=document.getElementById('refBtn');
-  if(btn){btn.innerText='⏳ Messe...'; btn.disabled=true;}
+  if(btn){btn.innerText=(window._getLang&&window._getLang()==='en')?'⏳ Measuring...':'⏳ Messe...'; btn.disabled=true;}
   await fetch('/refresh');
   await window.fD();
   if(btn){btn.innerText='🔄 Aktualisieren'; btn.disabled=false;}
