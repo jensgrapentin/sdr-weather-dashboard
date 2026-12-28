@@ -408,8 +408,8 @@ helpBtn.onclick = () => { hM.m.style.display='flex'; if(window._getLang && windo
     row1.append(fName.box, fSens.box);
 
     const row2 = U.mkEl('div', 'display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px');
-    const fLat = mkField('Breitengrad (Auto Tag/Nacht)', p.lat, '53.81', 'number'); fLat.inp.step = '0.01';
-    const fLon = mkField('Längengrad (Auto Tag/Nacht)', p.lon, '13.76', 'number'); fLon.inp.step = '0.01';
+    const fLat = mkField('Breitengrad', p.lat, '53.81', 'number'); fLat.inp.step = '0.01';
+    const fLon = mkField('Längengrad', p.lon, '13.76', 'number'); fLon.inp.step = '0.01';
     row2.append(fLat.box, fLon.box);
 
     const mapTools = U.mkEl('div', 'display:flex;gap:8px;flex-wrap:wrap;align-items:center');
@@ -1356,8 +1356,8 @@ helpBtn.onclick = () => { hM.m.style.display='flex'; if(window._getLang && windo
     ['Fehler beim Erstellen des Backups:', 'Error creating backup:'],
     ['Stationsname (Titel)', 'Station Name (Title)'],
     ['Sensor-Bezeichnung', 'Sensor Label'],
-    ['Breitengrad (Auto Tag/Nacht)', 'Latitude (Auto Day/Night)'],
-    ['Längengrad (Auto Tag/Nacht)', 'Longitude (Auto Day/Night)'],
+    ['Breitengrad', 'Latitude'],
+    ['Längengrad', 'Longitude'],
     ['Dateiname für CSV & Backup', 'Filename for CSV & Backup'],
     ['Standort auf Karte wählen', 'Pick Location on Map'],
     ['Aktuellen Standort übernehmen', 'Use Current Location'],
@@ -1375,8 +1375,8 @@ helpBtn.onclick = () => { hM.m.style.display='flex'; if(window._getLang && windo
     ['Station, Standort & Export-Dateiname', 'Station, Location & Export Filename'],
     ['Stationsname (Titel)', 'Station Name (Title)'],
     ['Sensor-Bezeichnung', 'Sensor Label'],
-    ['Breitengrad (Auto Tag/Nacht)', 'Latitude (Auto Day/Night)'],
-    ['Längengrad (Auto Tag/Nacht)', 'Longitude (Auto Day/Night)'],
+    ['Breitengrad', 'Latitude'],
+    ['Längengrad', 'Longitude'],
     ['Dateiname für CSV & Backup', 'Filename for CSV & Backup'],
     ['Standort auf Karte wählen', 'Pick Location on Map'],
     ['Karte ausblenden', 'Hide Map'],
@@ -1591,8 +1591,8 @@ helpBtn.onclick = () => { hM.m.style.display='flex'; if(window._getLang && windo
     ['Station, Standort & Export-Dateiname', 'Station, Location & Export Filename'],
     ['Stationsname (Titel)', 'Station Name (Title)'],
     ['Sensor-Bezeichnung', 'Sensor Label'],
-    ['Breitengrad (Auto Tag/Nacht)', 'Latitude (Auto Day/Night)'],
-    ['Längengrad (Auto Tag/Nacht)', 'Longitude (Auto Tag/Night)'],
+    ['Breitengrad', 'Latitude'],
+    ['Längengrad', 'Longitude (Auto Tag/Night)'],
     ['Dateiname für CSV & Backup', 'Filename for CSV & Backup'],
     ['Standort auf Karte wählen', 'Pick Location on Map'],
     ['Karte ausblenden', 'Hide Map'],
@@ -1761,8 +1761,8 @@ helpBtn.onclick = () => { hM.m.style.display='flex'; if(window._getLang && windo
     ['Station, Standort & Export-Dateiname', 'Station, Location & Export Filename'],
     ['Stationsname (Titel)', 'Station Name (Title)'],
     ['Sensor-Bezeichnung', 'Sensor Label'],
-    ['Breitengrad (Auto Tag/Nacht)', 'Latitude (Auto Day/Night)'],
-    ['Längengrad (Auto Tag/Nacht)', 'Longitude (Auto Day/Night)'],
+    ['Breitengrad', 'Latitude'],
+    ['Längengrad', 'Longitude'],
     ['Dateiname für CSV & Backup', 'Filename for CSV & Backup'],
     ['Standort auf Karte wählen', 'Pick Location on Map'],
     ['Karte ausblenden', 'Hide Map'],
