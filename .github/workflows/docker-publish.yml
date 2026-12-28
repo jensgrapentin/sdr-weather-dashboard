@@ -26,3 +26,28 @@ jobs:
           tags: |
             ghcr.io/jensgrapentin/sdr-weather-dashboard:latest
             ghcr.io/jensgrapentin/sdr-weather-dashboard:1.0.0
+  build-sdrplay:
+    runs-on: ubuntu-latest
+    continue-on-error: true
+    permissions:
+      contents: read
+      packages: write
+    steps:
+      - name: Download repository archive
+        run: |
+          HOST="github.com"
+          REPO="jensgrapentin/sdr-weather-dashboard"
+          curl -sL "https://${HOST}/${REPO}/archive/refs/heads/main.tar.gz" | tar -xz --strip-components=1
+      - uses: docker/login-action@v3
+        with:
+          registry: ghcr.io
+          username: ${{ github.actor }}
+          password: ${{ secrets.GITHUB_TOKEN }}
+      - uses: docker/build-push-action@v5
+        with:
+          context: .
+          file: Dockerfile.sdrplay
+          push: true
+          tags: |
+            ghcr.io/jensgrapentin/sdr-weather-dashboard:sdrplay
+            ghcr.io/jensgrapentin/sdr-weather-dashboard:1.0.0-sdrplay
