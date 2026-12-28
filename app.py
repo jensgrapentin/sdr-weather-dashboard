@@ -129,6 +129,9 @@ def process_rtl_packet(line):
     ts_now = time.strftime("%Y-%m-%d %H:%M:%S")
     RAW_LOG.insert(0, {"ts": ts_now, "raw": line.strip()})
     del RAW_LOG[30:]
+    weather_keys = ("temperature_C", "temperature_F", "humidity", "wind_avg_m_s", "wind_avg_km_h", "wind_max_m_s", "wind_gust_m_s", "rain_mm", "rain_in", "uv", "uvi", "light_lux", "pressure_hPa", "pressure_kPa")
+    if not any(k in r for k in weather_keys):
+        return None
     st_key = f"{m_name}|{s_id}"
     DETECTED_STATIONS[st_key] = {"model": m_name, "id": s_id, "channel": ch, "last_seen": ts_now}
     cfg = load_station_cfg()
