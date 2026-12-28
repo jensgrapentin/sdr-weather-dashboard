@@ -10,12 +10,13 @@ ALARM_FILE = "/data/alarm_config.json"
 PROFILE_FILE = "/data/ui_profile.json"
 
 def load_ui_profile():
+    st_name = os.environ.get("STATION_NAME", "My Weather Station")
     default_p = {
-        "station_name": "Wetterstation Bargischow",
-        "sensor_label": "Bresser 6-in-1",
-        "lat": 53.81,
-        "lon": 13.76,
-        "file_prefix": "wetter_bargischow"
+        "station_name": st_name,
+        "sensor_label": os.environ.get("SENSOR_MODEL", "") or "SDR Sensor",
+        "lat": float(os.environ.get("LATITUDE", "53.81") or 53.81),
+        "lon": float(os.environ.get("LONGITUDE", "13.76") or 13.76),
+        "file_prefix": "weather_station"
     }
     if os.path.exists(PROFILE_FILE):
         try:
@@ -120,7 +121,15 @@ def load_station_cfg():
                 return json.load(cf)
         except Exception:
             pass
-    return {"model": "Bresser-6in1", "sensor_id": ""}
+    return {"model": os.environ.get("SENSOR_MODEL", ""), "sensor_id": ""}
+
+def get_rtl_cmd():
+    cfg = load_station_cfg()
+    if cfg.get("rtl_cmd"):
+        return cfg["rtl_cmd"]
+    dev = os.environ.get("RTL_DEVICE", "0").strip() or "0"
+    freq = os.environ.get("FREQUENCY", "868.3M").strip() or "868.3M"
+    return f"rtl_433 -d {dev} -f {freq} -F json -T 35"
 
 def process_rtl_packet(line):
     r = json.loads(line)
@@ -143,8 +152,11 @@ def process_rtl_packet(line):
     return r
 
 def save_station_cfg(model, sensor_id):
+    cfg = load_station_cfg()
+    cfg["model"] = model
+    cfg["sensor_id"] = sensor_id
     with open(CFG_FILE, "w", encoding="utf-8") as cf:
-        json.dump({"model": model, "sensor_id": sensor_id}, cf)
+        json.dump(cfg, cf)
 
 import http.server, socketserver, subprocess, json, datetime, sqlite3, threading, time, urllib.parse, urllib.request, csv, io, math, os, shutil
 
@@ -234,6 +246,8 @@ def build_forecast(latest, rows_3h):
     return f"{icon} {txt} | Regenrisiko: {rain_risk}% | 3h-Trend: {dt_temp:+.1f}°C / {dt_hum:+.0f}% rF{warn_str}"
 
 def is_owrx_idle():
+    if "openwebrx" not in get_rtl_cmd():
+        return True
     try:
         ip = subprocess.check_output("ip route | awk '/default/ {print $3}'", shell=True, text=True).strip()
         with urllib.request.urlopen(f"http://{ip}:8073/status.json", timeout=3) as resp:
@@ -244,7 +258,7 @@ def is_owrx_idle():
 def run_single_measure():
     if not is_owrx_idle(): return False
     try:
-        out = subprocess.check_output("docker exec openwebrx-plus rtl_433 -d driver=sdrplay -f 868.3M -s 1000k -Y classic -F json -T 35", shell=True, text=True, stderr=subprocess.DEVNULL).strip()
+        out = subprocess.check_output(get_rtl_cmd(), shell=True, text=True, stderr=subprocess.DEVNULL).strip()
         if out:
             last = get_last_db_row()
             conn = sqlite3.connect(DB_PATH)
@@ -284,7 +298,7 @@ def collector_loop():
                 pass
         if is_owrx_idle():
             try:
-                out = subprocess.check_output("docker exec openwebrx-plus rtl_433 -d driver=sdrplay -f 868.3M -s 1000k -Y classic -F json -T 35", shell=True, text=True, stderr=subprocess.DEVNULL).strip()
+                out = subprocess.check_output(get_rtl_cmd(), shell=True, text=True, stderr=subprocess.DEVNULL).strip()
                 if out:
                     conn = sqlite3.connect(DB_PATH)
                     for line in out.splitlines():
