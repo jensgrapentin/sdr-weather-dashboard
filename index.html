@@ -88,7 +88,7 @@ async function manualRefresh(){
   if(btn){btn.innerText=(window._getLang&&window._getLang()==='en')?'⏳ Measuring...':'⏳ Messe...'; btn.disabled=true;}
   await fetch('/refresh');
   await window.fD();
-  if(btn){btn.innerText='🔄 Aktualisieren'; btn.disabled=false;}
+  if(btn){btn.innerText=(window._getLang&&window._getLang()==='en'?'🔄 Refresh':'🔄 Aktualisieren'); btn.disabled=false;}
 }
 async function fD(){
   const d=await(await fetch('/api?range='+cur)).json();
@@ -1420,7 +1420,7 @@ helpBtn.onclick = () => { hM.m.style.display='flex'; if(window._getLang && windo
 
   const dictEN = {
     '⚙️ Einstellungen': '⚙️ Settings',
-    '🔄 Aktualisieren': '🔄 Refresh',
+    (window._getLang&&window._getLang()==='en'?'🔄 Refresh':'🔄 Aktualisieren'): '🔄 Refresh',
     '24 Stunden': '24 Hours',
     '7 Tage': '7 Days',
     '14 Tage': '14 Days',
@@ -1703,7 +1703,7 @@ helpBtn.onclick = () => { hM.m.style.display='flex'; if(window._getLang && windo
     ['Batterywarnung bei schwacher Sensorbatterie', 'Send low battery alert'],
     ['Sichert alle gespeicherten Messwerte (wetter.db), deine Stations- & Alarm-Einstellungen sowie dein persönliches Dashboard-Layout in einer .zip-Datei.', 'Saves all stored measurements (wetter.db), your station & alert settings, and your personal dashboard layout in a .zip file.'],
     ['Wähle eine zuvor gespeicherte .zip-Sicherungsdatei aus, um alle Messdaten und Einstellungen wiederherzustellen.', 'Select a previously saved .zip backup file to restore all measurements and settings.'],
-    ['🔄 Aktualisieren', '🔄 Refresh'],
+    [(window._getLang&&window._getLang()==='en'?'🔄 Refresh':'🔄 Aktualisieren'), '🔄 Refresh'],
     ['🌐 Online-Vorhersage (DWD)', '🌐 Online Forecast (DWD)'],
     ['24 Stunden', '24 Hours'],
     ['7 Tage', '7 Days'],
