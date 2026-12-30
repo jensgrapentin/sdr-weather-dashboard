@@ -36,15 +36,43 @@ body{font-family:system-ui,sans-serif;background:var(--bg);color:var(--text);mar
 [data-theme="batcave"]{--bg:#0d0d0f;--card:#18181b;--hov:#27272a;--text:#fafafa;--muted:#a1a1aa;--accent:#facc15;--border:#27272a;--btn:#18181b;--btn-act:#eab308}
 .card,.chart-box,.forecast{box-shadow:0 1px 3px rgba(0,0,0,.07),0 1px 2px rgba(0,0,0,.04);border-radius:12px!important;position:relative}
 .btn,select.btn{border-radius:8px;transition:.15s}.btn:hover{border-color:var(--accent);background:var(--hov,var(--btn))}
-.modal-card{resize:both!important;overflow:auto!important;min-width:340px;min-height:280px;max-width:96vw;max-height:94vh;box-shadow:0 20px 45px rgba(0,0,0,.35);border-radius:14px!important}
+.modal-card{resize:both!important;overflow:auto!important;min-width:340px;min-height:280px;max-width:none;max-height:none;box-shadow:0 20px 45px rgba(0,0,0,.35);border-radius:14px!important}
 .modal-head{cursor:move;user-select:none;padding-bottom:8px;border-bottom:1px solid var(--border)}
-.w-resizer{display:none;position:absolute;right:2px;bottom:1px;width:18px;height:18px;cursor:nwse-resize;color:var(--accent);font-size:.82rem;align-items:flex-end;justify-content:flex-end;user-select:none;z-index:10}
+.w-resizer{display:flex;position:absolute;right:3px;bottom:1px;width:18px;height:18px;cursor:nwse-resize;color:var(--muted);opacity:.65;font-size:.82rem;align-items:flex-end;justify-content:flex-end;user-select:none;z-index:10}.w-resizer:hover{color:var(--accent);opacity:1}
 body.edit .w-resizer{display:flex}
 body.edit .card,body.edit .chart-box{border-style:dashed!important;border-color:var(--accent)!important}
 #chartGrid{display:flex;flex-wrap:wrap;gap:16px;align-items:stretch}
 #chartGrid .chart-box{flex:1 1 100%;min-width:290px;margin-bottom:0!important;box-sizing:border-box}
 </style></head><body><div class="container">
-<div class="topbar"><div><h1>Wetterstation Bargischow</h1><div class="sub" id="sub">Bresser 6-in-1 • Lade...</div></div><div class="actions"><select class="btn" id="themeSel" onchange="setTheme(this.value)"><option value="auto">🌗 Auto (Tag/Nacht)</option><option value="light">☀️ Tageslicht (Hell)</option><option value="dark">🌙 Mitternacht (Dunkel)</option><option value="nord">🌌 Nordlicht</option><option value="sunset">🌅 Sonnenuntergang</option><option value="oled">🖤 OLED Schwarz</option><option value="forest">🌲 Wald</option><option value="ocean">🌊 Ozean</option><option value="cyber">🔮 Cyberpunk</option><option value="dracula">🧛 Dracula</option><option value="amber">🍯 Bernstein</option><option value="catppuccin">🐱 Catppuccin</option><option value="paper">📜 Papier</option><option value="lemon">🍋 Zitrone</option><option value="sakura">🌸 Kirschblüte</option><option value="mint">🌿 Minze</option><option value="sky">☁️ Himmel</option><option value="peach">🍑 Pfirsich-Eis</option><option value="berry">🫐 Blaubeer-Muffin</option><option value="honey">🐝 Honig-Wabe</option><option value="flamingo">🦩 Flamingo-Strand</option><option value="avocado">🥑 Avocado-Toast</option><option value="cupcake">🧁 Cupcake-Creme</option><option value="sand">🏜️ Sanddüne</option><option value="apple">🍏 Apfel-Schorle</option><option value="galaxy">🌠 Galaxie</option><option value="dragon">🐉 Drache</option><option value="lava">🌋 Lava</option><option value="batcave">🦇 Batcave</option></select><a class="btn" href="/csv" style="display:none">📥 CSV</a><button class="btn" id="refBtn" onclick="manualRefresh()">🔄 Aktualisieren</button></div></div>
+<div class="topbar"><div><h1>Wetterstation Bargischow</h1><div class="sub" id="sub">Bresser 6-in-1 • Lade...</div></div><div class="actions"><select class="btn" id="themeSel" onchange="setTheme(this.value)"><option value="auto">🌓 Auto (System)</option>
+<option value="light">☀️ Tageslicht (Hell)</option>
+<option value="dark">🌙 Mitternacht (Dunkel)</option>
+<option value="nord">🌌 Nordlicht (Aurora)</option>
+<option value="forest">🌲 Smaragd-Wald</option>
+<option value="ocean">🌊 Tiefsee-Ozean</option>
+<option value="sunset">🌅 Sonnenuntergang</option>
+<option value="cyber">⚡ Cyberpunk Neon</option>
+<option value="dracula">🧛 Dracula</option>
+<option value="catppuccin">🐱 Pastell-Nacht</option>
+<option value="amber">📟 Bernstein-Terminal</option>
+<option value="paper">📜 Warmes Pergament</option>
+<option value="oled">🖤 OLED Schwarz</option>
+<option value="lemon">🍋 Zitronen-Sorbet</option>
+<option value="sakura">🌸 Kirschblüte</option>
+<option value="mint">🍦 Vanille-Minze</option>
+<option value="sky">☁️ Zuckerwatte-Himmel</option>
+<option value="peach">🍑 Pfirsich-Eis</option>
+<option value="berry">🫐 Blaubeer-Muffin</option>
+<option value="honey">🍯 Honig-Wabe</option>
+<option value="flamingo">🦩 Flamingo-Strand</option>
+<option value="avocado">🥑 Avocado-Toast</option>
+<option value="cupcake">🧁 Cupcake-Creme</option>
+<option value="sand">🏖️ Sanddüne</option>
+<option value="apple">🍏 Apfel-Schorle</option>
+<option value="galaxy">🪐 Galaxie-Nebel</option>
+<option value="dragon">🐉 Smaragd-Drache</option>
+<option value="lava">🌋 Lava-Magma</option>
+<option value="batcave">🦇 Fledermaus-Höhle</option></select><a class="btn" href="/csv" style="display:none">📥 CSV</a><button class="btn" id="refBtn" onclick="manualRefresh()">🔄 Aktualisieren</button></div></div>
 <div class="forecast" id="forecast">⛅ Berechne lokale Wetter-Tendenz...</div>
 <div class="grid" id="cardGrid"><div class="card" draggable="true" data-id="w_temp"><div class="label"><span>Temperatur</span><span>⠿</span></div><div class="val" id="temp">--</div><div class="minmax" id="mmTemp">Min -- • Max --</div></div><div class="card" draggable="true" data-id="w_feels"><div class="label"><span>Gefühlt / Taup.</span><span>⠿</span></div><div class="val" id="feels">--</div><div class="minmax" id="mmDew">Taupunkt --</div></div><div class="card" draggable="true" data-id="w_hum"><div class="label"><span>Luftfeuchte</span><span>⠿</span></div><div class="val" id="hum">--</div><div class="minmax" id="mmHum">Min -- • Max --</div></div><div class="card" draggable="true" data-id="w_wind"><div class="label"><span>Wind / Böen</span><span>⠿</span></div><div class="val" id="wind">--</div><div class="minmax" id="mmWind">Böen Max --</div></div><div class="card" draggable="true" data-id="w_dir"><div class="label"><span>Windrichtung</span><span>⠿</span></div><div class="val" id="wdir">--</div><div class="minmax" id="wdirTxt">Kompass --</div></div><div class="card" draggable="true" data-id="w_rain"><div class="label"><span>Regen gesamt</span><span>⠿</span></div><div class="val" id="rain">--</div><div class="minmax" id="mmRain">Zeitraum --</div></div><div class="card" draggable="true" data-id="w_batt"><div class="label"><span>Batterie</span><span>⠿</span></div><div class="val" id="batt">--</div><div class="minmax">Auto-Backup aktiv</div></div></div>
 <div class="tabs"><button class="active" onclick="loadRange('24h',this)">24 Stunden</button><button onclick="loadRange('7d',this)">7 Tage</button><button onclick="loadRange('14d',this)">14 Tage</button><button onclick="loadRange('30d',this)">30 Tage</button><button onclick="loadRange('1y',this)">1 Jahr</button><button onclick="loadRange('all',this)">Gesamt</button></div>
@@ -1904,8 +1932,13 @@ helpBtn.onclick = () => { hM.m.style.display='flex'; if(window._getLang && windo
 document.addEventListener('click', () => {
   if(window._runI18n) setTimeout(window._runI18n, 50);
 });
-</script><script>
+</script>
+<script>
 (function(){
+  const SK='wetter_widget_sizes_v2';
+  const ld=()=>{try{return JSON.parse(localStorage.getItem(SK)||'{}');}catch(e){return {};}};
+  const sv=s=>localStorage.setItem(SK,JSON.stringify(s));
+
   function makeDraggableModal(id){
     const ov=document.getElementById(id); if(!ov) return;
     const card=ov.querySelector('.modal-card')||ov.firstElementChild;
@@ -1917,16 +1950,14 @@ document.addEventListener('click', () => {
     window.addEventListener('mousemove',e=>{if(!mv)return;ox=e.clientX-sx;oy=e.clientY-sy;card.style.transform=`translate(${ox}px,${oy}px)`;});
     window.addEventListener('mouseup',()=>{mv=false;});
   }
-  const SK='wetter_widget_sizes_v1';
-  const ld=()=>{try{return JSON.parse(localStorage.getItem(SK)||'{}');}catch(e){return {};}};
-  const sv=s=>localStorage.setItem(SK,JSON.stringify(s));
-  function applySizes(){
+
+  function initDirectResize(){
     const sz=ld();
     document.querySelectorAll('#cardGrid .card,#chartGrid .chart-box').forEach(el=>{
       const id=el.dataset.id; if(!id) return;
       if(sz[id]){
         if(sz[id].w){el.style.width=sz[id].w+'px';el.style.flex='0 0 '+sz[id].w+'px';}
-        if(sz[id].h){el.style.height=sz[id].h+'px';}
+        if(sz[id].h){el.style.height=sz[id].h+'px';const cv=el.querySelector('canvas');if(cv)cv.style.maxHeight=Math.max(60,sz[id].h-58)+'px';}
       }
       if(!el.querySelector('.w-resizer')){
         const rz=document.createElement('span');
@@ -1934,13 +1965,15 @@ document.addEventListener('click', () => {
         rz.addEventListener('click',e=>e.stopPropagation());
         rz.addEventListener('mousedown',e=>{
           e.stopPropagation(); e.preventDefault();
+          el.setAttribute('draggable','false');
           const sx=e.clientX,sy=e.clientY,sw=el.offsetWidth,sh=el.offsetHeight;
           const onM=ev=>{
-            const nw=Math.max(140,sw+(ev.clientX-sx)),nh=Math.max(95,sh+(ev.clientY-sy));
+            const nw=Math.max(130,sw+(ev.clientX-sx)),nh=Math.max(85,sh+(ev.clientY-sy));
             el.style.width=nw+'px';el.style.flex='0 0 '+nw+'px';el.style.height=nh+'px';
             const cv=el.querySelector('canvas');if(cv)cv.style.maxHeight=Math.max(60,nh-58)+'px';
           };
           const onU=()=>{
+            el.setAttribute('draggable','true');
             window.removeEventListener('mousemove',onM);window.removeEventListener('mouseup',onU);
             const c=ld();c[id]={w:el.offsetWidth,h:el.offsetHeight};sv(c);window.dispatchEvent(new Event('resize'));
           };
@@ -1950,25 +1983,140 @@ document.addEventListener('click', () => {
       }
     });
   }
-  window.toggleLayoutEdit=function(){
-    const on=document.body.classList.toggle('edit');
-    const b=document.getElementById('layoutEditBtn'),r=document.getElementById('layoutResetBtn');
-    const en=window._getLang&&window._getLang()==='en';
-    if(b)b.innerText=on?(en?'✅ Done':'✅ Fertig'):(en?'📐 Resize / Move':'📐 Größe & Layout');
-    if(r)r.style.display=on?'inline-flex':'none';
-  };
-  window.resetWidgetSizes=function(){localStorage.removeItem(SK);localStorage.removeItem('order_cards');localStorage.removeItem('order_charts');location.reload();};
+
   window.addEventListener('DOMContentLoaded',()=>{
-    const acts=document.querySelector('.actions');
-    if(acts&&!document.getElementById('layoutEditBtn')){
-      const eb=document.createElement('button');eb.id='layoutEditBtn';eb.className='btn';eb.innerText='📐 Größe & Layout';eb.onclick=window.toggleLayoutEdit;
-      const rb=document.createElement('button');rb.id='layoutResetBtn';rb.className='btn';rb.style.display='none';rb.innerText='↺ Reset';rb.onclick=window.resetWidgetSizes;
-      acts.insertBefore(rb,acts.firstChild);acts.insertBefore(eb,acts.firstChild);
-    }
-    applySizes();
+    initDirectResize();
     ['modal','cfgModal','recModal','helpModal'].forEach(makeDraggableModal);
     setTimeout(()=>['modal','cfgModal','recModal','helpModal'].forEach(makeDraggableModal),800);
   });
+})();
+</script>
+<style>
+@keyframes bgFlowAnim{0%{background-position:0% 50%}50%{background-position:100% 50%}100%{background-position:0% 50%}}
+body.bg-flow{background-size:300% 300%!important;animation:bgFlowAnim 18s ease infinite}
+#bgOverlay{position:fixed;inset:0;pointer-events:none;z-index:-2;background:#000;opacity:0;transition:opacity .25s}
+#bgPartCanvas{position:fixed;inset:0;pointer-events:none;z-index:-1}
+.card,.chart-box,.forecast{backdrop-filter:blur(6px)}
+</style>
+<div id="bgOverlay"></div><canvas id="bgPartCanvas"></canvas>
+<script>
+(function(){
+  const BG_KEY='wetter_bg_cfg_v1';
+  const GRADS={
+    grad1:'linear-gradient(135deg,#1e1b4b,#4c1d95,#831843)',
+    grad2:'linear-gradient(135deg,#064e3b,#0f766e,#1e3a8a)',
+    grad3:'linear-gradient(135deg,#090d16,#0c4a6e,#1e1b4b)',
+    grad4:'linear-gradient(135deg,#0f0c29,#302b63,#24243e)',
+    grad5:'linear-gradient(135deg,#064e3b,#065f46,#14532d)',
+    grad6:'linear-gradient(135deg,#ffecd2,#fcb69f,#ff9a9e)',
+    grad7:'linear-gradient(135deg,#e0f2fe,#bae6fd,#7dd3fc)',
+    grad8:'linear-gradient(135deg,#450a0a,#9a3412,#c2410c)',
+    grad9:'linear-gradient(135deg,#ffe4e6,#fbcfe8,#f5d0fe)',
+    grad10:'linear-gradient(135deg,#fef3c7,#fde68a,#f59e0b)',
+    grad11:'linear-gradient(135deg,#022c22,#064e3b,#059669)'
+  };
+  function getBgCfg(){try{return JSON.parse(localStorage.getItem(BG_KEY)||'{}');}catch(e){return {};}}
+  function saveBgCfg(c){localStorage.setItem(BG_KEY,JSON.stringify(c));applyBg();}
+
+  let partAnim=null;
+  function startParticles(on){
+    const cv=document.getElementById('bgPartCanvas'); if(!cv) return;
+    if(partAnim){cancelAnimationFrame(partAnim);partAnim=null;}
+    const ctx=cv.getContext('2d');
+    if(!on){ctx.clearRect(0,0,cv.width,cv.height);return;}
+    const resize=()=>{cv.width=window.innerWidth;cv.height=window.innerHeight;};
+    resize(); window.addEventListener('resize',resize);
+    const pts=Array.from({length:42},()=>({x:Math.random()*cv.width,y:Math.random()*cv.height,r:1.5+Math.random()*2.5,vx:(Math.random()-.5)*.45,vy:-.15-Math.random()*.45,a:.25+Math.random()*.45}));
+    function tick(){
+      ctx.clearRect(0,0,cv.width,cv.height);
+      const col=getComputedStyle(document.documentElement).getPropertyValue('--accent').trim()||'#3b82f6';
+      ctx.fillStyle=col;
+      for(const p of pts){
+        p.x+=p.vx; p.y+=p.vy;
+        if(p.y<-10){p.y=cv.height+10;p.x=Math.random()*cv.width;}
+        if(p.x<-10)p.x=cv.width+10; if(p.x>cv.width+10)p.x=-10;
+        ctx.globalAlpha=p.a; ctx.beginPath(); ctx.arc(p.x,p.y,p.r,0,Math.PI*2); ctx.fill();
+      }
+      partAnim=requestAnimationFrame(tick);
+    }
+    tick();
+  }
+
+  function applyBg(){
+    const c=getBgCfg();
+    document.body.classList.toggle('bg-flow',c.fx==='flow');
+    startParticles(c.fx==='part');
+    const ov=document.getElementById('bgOverlay');
+    if(ov) ov.style.opacity=c.dim?(parseInt(c.dim,10)/100):0;
+    if(c.img){
+      document.body.style.backgroundImage=`url("${c.img}")`;
+      document.body.style.backgroundSize='cover';
+      document.body.style.backgroundPosition='center';
+      document.body.style.backgroundAttachment='fixed';
+    } else if(c.grad && GRADS[c.grad]){
+      document.body.style.backgroundImage=GRADS[c.grad];
+      document.body.style.backgroundAttachment='fixed';
+    } else {
+      document.body.style.backgroundImage='';
+    }
+  }
+
+  // Design-Kasten direkt im Einstellungs-Fenster einblenden, sobald es geöffnet wird
+  const obs=new MutationObserver(()=>{
+    const cm=document.getElementById('cfgModal');
+    if(!cm || !cm.classList.contains('open')) return;
+    const body=cm.querySelector('.modal-body')||cm.querySelector('.modal-card');
+    if(!body || document.getElementById('hdDesignBox')) return;
+    const c=getBgCfg();
+    const box=document.createElement('div');
+    box.id='hdDesignBox';
+    box.style.cssText='margin-top:14px;padding:12px;border:1px solid var(--border);border-radius:10px;background:rgba(128,128,128,.06);display:flex;flex-direction:column;gap:8px';
+    box.innerHTML=`
+      <div style="font-weight:700;color:var(--accent)">🎨 Hintergrund, Farbverläufe & Effekte</div>
+      <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center">
+        <button type="button" class="btn" id="hdBgUploadBtn">🖼️ Eigenes Bild hochladen</button>
+        <input type="file" id="hdBgFile" accept="image/*" hidden>
+        <select class="btn" id="hdBgGrad" style="flex:1">
+          <option value="">Kein Verlauf (Theme-Farbe)</option>
+          <option value="grad1">Verlauf: Abenddämmerung</option>
+          <option value="grad2">Verlauf: Nordlicht</option>
+          <option value="grad3">Verlauf: Tiefsee</option>
+          <option value="grad4">Verlauf: Kosmos-Nebel</option>
+          <option value="grad5">Verlauf: Waldlichtung</option>
+          <option value="grad6">Verlauf: Pfirsich-Sonne</option>
+          <option value="grad7">Verlauf: Gletscher-Eis</option>
+          <option value="grad8">Verlauf: Vulkan-Glut</option>
+          <option value="grad9">Verlauf: Kirschblüten-Traum</option>
+          <option value="grad10">Verlauf: Wüstendüne</option>
+          <option value="grad11">Verlauf: Matrix-Nacht</option>
+        </select>
+      </div>
+      <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center">
+        <select class="btn" id="hdBgFx" style="flex:1">
+          <option value="none">✨ Effekt: Statisch (kein Effekt)</option>
+          <option value="flow">🌊 Effekt: Sanfte Farb-Bewegung</option>
+          <option value="part">✨ Effekt: Schwebende Lichtpartikel</option>
+        </select>
+        <label style="font-size:.82rem;color:var(--muted);display:flex;align-items:center;gap:6px">Abdunklung <input type="range" id="hdBgDim" min="0" max="75" value="${c.dim||0}"></label>
+        <button type="button" class="btn" id="hdResetAll">↺ Design & Größen zurücksetzen</button>
+      </div>`;
+    body.appendChild(box);
+    const selG=box.querySelector('#hdBgGrad'), selF=box.querySelector('#hdBgFx'), rngD=box.querySelector('#hdBgDim'), inpF=box.querySelector('#hdBgFile');
+    selG.value=c.grad||''; selF.value=c.fx||'none';
+    box.querySelector('#hdBgUploadBtn').onclick=()=>inpF.click();
+    inpF.onchange=e=>{
+      const f=e.target.files&&e.target.files[0]; if(!f) return;
+      const r=new FileReader();
+      r.onload=()=>{const cur=getBgCfg();cur.img=r.result;cur.grad='';saveBgCfg(cur);};
+      r.readAsDataURL(f);
+    };
+    selG.onchange=()=>{const cur=getBgCfg();cur.grad=selG.value;if(selG.value)cur.img='';saveBgCfg(cur);};
+    selF.onchange=()=>{const cur=getBgCfg();cur.fx=selF.value;saveBgCfg(cur);};
+    rngD.oninput=()=>{const cur=getBgCfg();cur.dim=rngD.value;saveBgCfg(cur);};
+    box.querySelector('#hdResetAll').onclick=()=>{localStorage.removeItem(BG_KEY);localStorage.removeItem('wetter_widget_sizes_v2');localStorage.removeItem('order_cards');localStorage.removeItem('order_charts');location.reload();};
+  });
+  obs.observe(document.body,{subtree:true,attributes:true,attributeFilter:['class']});
+  window.addEventListener('DOMContentLoaded',applyBg);
 })();
 </script>
 </body>
