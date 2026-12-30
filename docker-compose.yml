@@ -1,19 +1,11 @@
 services:
-  sdr-weather:
-    image: ghcr.io/jensgrapentin/sdr-weather-dashboard:latest
-    container_name: sdr-weather-dashboard
+  wetter-dashboard:
+    build: .
+    container_name: wetter-dashboard
     restart: unless-stopped
     ports:
       - "8074:8074"
-    environment:
-      - TZ=Europe/Berlin
-      - STATION_NAME=Wetterstation Zuhause
-      - LATITUDE=53.81
-      - LONGITUDE=13.76
-      - FREQUENCY=868.3M
-      - SENSOR_MODEL=Bresser
-      - RTL_DEVICE=0
+    volumes:
+      - ./data:/data
     devices:
       - /dev/bus/usb:/dev/bus/usb
-    volumes:
-      - /mnt/daten/apps/sdr-weather:/data
