@@ -55,6 +55,8 @@ body.size-lg #cardGrid .val{font-size:1.95rem!important}
 #cardGrid .card{width:auto!important;height:auto!important;flex:none!important;box-sizing:border-box}
 #chartGrid .chart-box{width:100%!important;height:auto!important;flex:1 1 100%!important}
 .tabs button.active{color:var(--acc-txt,#ffffff)!important}
+
+body.has-bg .topbar h1, body.has-bg .topbar .sub { color:#f8fafc!important; text-shadow:0 1px 5px rgba(0,0,0,.8)!important; }
 </style></head><body><div class="container">
 <div class="topbar"><div><h1>Wetterstation Bargischow</h1><div class="sub" id="sub">Bresser 6-in-1 • Lade...</div></div><div class="actions"><select class="btn" id="themeSel" onchange="setTheme(this.value)"><option value="auto">🌓 Auto (System)</option>
 <option value="light">☀️ Tageslicht (Hell)</option>
@@ -470,21 +472,57 @@ helpBtn.onclick = () => { hM.m.style.display='flex'; if(window._getLang && windo
         selSz.onchange = () => { const c = window._getBgCfg(); c.tileSize = selSz.value; window._saveBgCfg(c); };
         szRow.appendChild(selSz); sec.appendChild(szRow);
 
-        // Hintergrundbild-Upload & 11 Farbverläufe
+        // Hintergrundbild-Upload, Dropdown für alle hochgeladenen Bilder + 11 Farbverläufe & Löschen
         const r1 = U.mkEl('div', 'display:flex;gap:8px;flex-wrap:wrap;align-items:center');
-        const bUp = U.mkEl('button', '', '🖼️ Hintergrundbild hochladen'); bUp.className = 'btn'; bUp.type = 'button';
+        const bUp = U.mkEl('button', '', '🖼️ Bild hochladen'); bUp.className = 'btn'; bUp.type = 'button';
         const fIn = document.createElement('input'); fIn.type = 'file'; fIn.accept = 'image/*'; fIn.hidden = true;
+        const selG = document.createElement('select'); selG.className = 'btn'; selG.style.flex = '1';
+        const bDelBg = U.mkEl('button', 'color:#ef4444', '🗑️'); bDelBg.className = 'btn'; bDelBg.type = 'button'; bDelBg.title = 'Ausgewähltes Bild löschen';
+
+        const rebuildBgOpts = () => {
+          const c = window._getBgCfg();
+          if (c.img && (!c.uploadedBgs || !Object.keys(c.uploadedBgs).length)) {
+            c.uploadedBgs = { img_legacy: { name: 'Eigenes Bild 1', data: c.img } };
+            c.activeBg = 'img_legacy'; delete c.img; window._saveBgCfg(c);
+          }
+          selG.innerHTML = '';
+          const addOpt = (v, l, sel) => { const o = document.createElement('option'); o.value = v; o.textContent = l; if (sel) o.selected = true; selG.appendChild(o); };
+          const curVal = c.activeBg ? ('img:' + c.activeBg) : (c.grad || '');
+          addOpt('', '🚫 Kein Hintergrund (Theme-Farbe)', curVal === '');
+          const up = c.uploadedBgs || {};
+          Object.keys(up).forEach(k => addOpt('img:' + k, '🖼️ ' + up[k].name, curVal === ('img:' + k)));
+          [['grad1','Verlauf: Abenddämmerung'],['grad2','Verlauf: Nordlicht'],['grad3','Verlauf: Tiefsee'],['grad4','Verlauf: Kosmos-Nebel'],['grad5','Verlauf: Waldlichtung'],['grad6','Verlauf: Pfirsich-Sonne'],['grad7','Verlauf: Gletscher-Eis'],['grad8','Verlauf: Vulkan-Glut'],['grad9','Verlauf: Kirschblüten-Traum'],['grad10','Verlauf: Wüstendüne'],['grad11','Verlauf: Matrix-Nacht']].forEach(([v, l]) => {
+            addOpt(v, l, curVal === v);
+          });
+          bDelBg.style.display = c.activeBg ? 'inline-flex' : 'none';
+        };
+        rebuildBgOpts();
+
         bUp.onclick = () => fIn.click();
         fIn.onchange = e => {
           const f = e.target.files && e.target.files[0]; if (!f) return;
-          const r = new FileReader(); r.onload = () => { const c = window._getBgCfg(); c.img = r.result; c.grad = ''; window._saveBgCfg(c); }; r.readAsDataURL(f);
+          const r = new FileReader();
+          r.onload = () => {
+            const c = window._getBgCfg();
+            c.uploadedBgs = c.uploadedBgs || {};
+            const id = 'bg_' + Date.now();
+            c.uploadedBgs[id] = { name: f.name, data: r.result };
+            c.activeBg = id; c.grad = ''; delete c.img;
+            window._saveBgCfg(c); rebuildBgOpts();
+          };
+          r.readAsDataURL(f);
         };
-        const selG = document.createElement('select'); selG.className = 'btn'; selG.style.flex = '1';
-        [['','Kein Verlauf (Theme-Farbe)'],['grad1','Verlauf: Abenddämmerung'],['grad2','Verlauf: Nordlicht'],['grad3','Verlauf: Tiefsee'],['grad4','Verlauf: Kosmos-Nebel'],['grad5','Verlauf: Waldlichtung'],['grad6','Verlauf: Pfirsich-Sonne'],['grad7','Verlauf: Gletscher-Eis'],['grad8','Verlauf: Vulkan-Glut'],['grad9','Verlauf: Kirschblüten-Traum'],['grad10','Verlauf: Wüstendüne'],['grad11','Verlauf: Matrix-Nacht']].forEach(([v, l]) => {
-          const o = document.createElement('option'); o.value = v; o.textContent = l; if ((bgCfg.grad || '') === v) o.selected = true; selG.appendChild(o);
-        });
-        selG.onchange = () => { const c = window._getBgCfg(); c.grad = selG.value; if (selG.value) c.img = ''; window._saveBgCfg(c); };
-        r1.append(bUp, fIn, selG); sec.appendChild(r1);
+        selG.onchange = () => {
+          const c = window._getBgCfg(); const v = selG.value;
+          if (v.startsWith('img:')) { c.activeBg = v.slice(4); c.grad = ''; }
+          else { c.activeBg = ''; c.grad = v; }
+          delete c.img; window._saveBgCfg(c); rebuildBgOpts();
+        };
+        bDelBg.onclick = () => {
+          const c = window._getBgCfg();
+          if (c.activeBg && c.uploadedBgs) { delete c.uploadedBgs[c.activeBg]; c.activeBg = ''; delete c.img; window._saveBgCfg(c); rebuildBgOpts(); }
+        };
+        r1.append(bUp, fIn, selG, bDelBg); sec.appendChild(r1);
 
         // Hintergrund-Effekt & Abdunklung
         const r2 = U.mkEl('div', 'display:flex;gap:8px;flex-wrap:wrap;align-items:center');
@@ -2147,15 +2185,20 @@ body.bg-flow{background-size:300% 300%!important;animation:bgFlowAnim 18s ease i
     startParticles(c.fx==='part');
     const ov=document.getElementById('bgOverlay');
     if(ov) ov.style.opacity=c.dim?(parseInt(c.dim,10)/100):0;
-    if(c.img){
-      document.body.style.backgroundImage=`url("${c.img}")`;
+    const activeImg = (c.activeBg && c.uploadedBgs && c.uploadedBgs[c.activeBg]) ? c.uploadedBgs[c.activeBg].data : (c.img || '');
+    if(activeImg){
+      document.body.classList.add('has-bg');
+      document.body.style.backgroundImage=`url("${activeImg}")`;
       document.body.style.backgroundSize='cover';
       document.body.style.backgroundPosition='center';
       document.body.style.backgroundAttachment='fixed';
     } else if(c.grad && GRADS[c.grad]){
+      document.body.classList.add('has-bg');
       document.body.style.backgroundImage=GRADS[c.grad];
+      document.body.style.backgroundSize='';
       document.body.style.backgroundAttachment='fixed';
     } else {
+      document.body.classList.remove('has-bg');
       document.body.style.backgroundImage='';
     }
   }
