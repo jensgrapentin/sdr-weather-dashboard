@@ -532,10 +532,9 @@ helpBtn.onclick = () => { hM.m.style.display='flex'; if(window._getLang && windo
     (() => {
       const bgCfg = window._getBgCfg ? window._getBgCfg() : {};
       const sec = U.mkEl('div', 'margin-bottom:16px;padding:14px;border:1px solid var(--border);border-radius:12px;background:rgba(128,128,128,.05);display:flex;flex-direction:column;gap:10px');
-      sec.appendChild(U.mkEl('div', 'font-weight:700;color:var(--accent)', '📐 Widget-Größe'));
-        // Kachelgröße (Klein / Mittel / Groß – komplett überlappungsfrei)
+              // Kachelgröße (Klein / Mittel / Groß – komplett überlappungsfrei)
         const szRow = U.mkEl('div', 'display:flex;gap:8px;align-items:center');
-        szRow.appendChild(U.mkEl('span', 'font-size:.82rem;color:var(--muted)', '📐 Kachelgröße:'));
+        szRow.appendChild(U.mkEl('span', 'font-size:.82rem;color:var(--muted)', '📐 Widget-Größe:'));
         const selSz = document.createElement('select'); selSz.className = 'btn'; selSz.style.flex = '1';
         [['sm','Klein'],['md','Mittel (Standard)'],['lg','Groß']].forEach(([v, l]) => {
           const o = document.createElement('option'); o.value = v; o.textContent = l; if ((bgCfg.tileSize || 'md') === v) o.selected = true; selSz.appendChild(o);
@@ -1610,7 +1609,7 @@ helpBtn.onclick = () => { hM.m.style.display='flex'; if(window._getLang && windo
     ['Fledermaus-Höhle', 'Batcave'],
     ['Auto: Tag-Theme', 'Auto: Day Theme'],
     ['Auto: Nacht-Theme', 'Auto: Night Theme'],
-    ['Kachelgröße:', 'Tile Size:'],
+    ['Widget-Größe:', 'Widget Size:'],
     ['Mittel (Standard)', 'Medium (Default)'],
     ['Bild hochladen', 'Upload Image'],
     ['Kein Hintergrund (Theme-Farbe)', 'No Background (Theme Color)'],
