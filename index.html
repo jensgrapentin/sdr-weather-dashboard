@@ -718,7 +718,7 @@ helpBtn.onclick = () => { hM.m.style.display='flex'; if(window._getLang && windo
     stCard.append(row1, row2, mapTools, mapWrap, saveRow);
     tBody.appendChild(stCard);
 
-    const box = U.mkEl('div', 'padding:10px 12px;border-radius:10px;background:rgba(56,189,248,.12);border:1px solid var(--accent);margin-bottom:12px;font-size:.9rem;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px');
+    const box = U.mkEl('div', 'padding:10px 12px;border-radius:10px;background:color-mix(in srgb, var(--accent) 14%, transparent);border:1px solid var(--accent);margin-bottom:12px;font-size:.9rem;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px');
     const aTxt = res.active && res.active.model ? 'Aktiver Filter: ' + res.active.model + (res.active.sensor_id ? ' (ID: '+res.active.sensor_id+')' : '') : 'Aktiver Filter: Alle empfangenen Stationen';
     box.appendChild(U.mkEl('strong', '', aTxt));
     if(res.active && res.active.model){
