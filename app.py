@@ -327,7 +327,19 @@ def query_history(rk, det=False):
     now = int(time.time())
     st = now - sp
     conn = sqlite3.connect(DB_PATH)
-    rows = conn.execute(f"SELECT (ts/{bk})*{bk} b, ROUND(AVG(temp),1), ROUND(AVG(hum),0), ROUND(AVG(wind),1), ROUND(MAX(gust),1), MAX(rain)-MIN(rain) FROM measurements WHERE ts>=? GROUP BY b ORDER BY b ASC", (st,)).fetchall()
+    rows = conn.execute(f"SELECT (ts/{bk})*{bk} b, ROUND(AVG(temp),1), ROUND(AVG(hum),0), ROUND(AVG(wind),1), ROUND(MAX(gust),1), MAX(rain), MIN(rain) FROM measurements WHERE ts>=? GROUP BY b ORDER BY b ASC", (st,)).fetchall()
+    prev_r_row = conn.execute("SELECT rain FROM measurements WHERE ts<? AND rain IS NOT NULL ORDER BY ts DESC LIMIT 1", (st,)).fetchone()
+    prev_rain = prev_r_row[0] if prev_r_row else (rows[0][6] if rows and rows[0][6] is not None else None)
+    rain_vals = []
+    for r in rows:
+        mx, mn = r[5], r[6]
+        if mx is None:
+            rain_vals.append(0)
+        else:
+            base = prev_rain if prev_rain is not None else mn
+            diff = round(mx - base, 1) if base is not None else 0
+            rain_vals.append(diff if diff >= 0 else round(mx, 1))
+            prev_rain = mx
     s = conn.execute("SELECT ROUND(MIN(temp),1),ROUND(MAX(temp),1),ROUND(MIN(hum),0),ROUND(MAX(hum),0),ROUND(MAX(gust),1),ROUND(MAX(rain)-MIN(rain),1) FROM measurements WHERE ts>=?", (st,)).fetchone()
     l = conn.execute("SELECT ts,temp,hum,wind,gust,wdir,rain,batt FROM measurements ORDER BY ts DESC LIMIT 1").fetchone()
     r3 = conn.execute("SELECT ts,temp,rain,hum,wdir FROM measurements WHERE ts>=? ORDER BY ts ASC LIMIT 1", (now - 10800,)).fetchall()
@@ -343,7 +355,7 @@ def query_history(rk, det=False):
         "hum": list(r[2] for r in rows),
         "wind": list(r[3] for r in rows),
         "gust": list(r[4] for r in rows),
-        "rain": list(round(r[5], 1) if r[5] is not None and r[5] >= 0 else 0 for r in rows),
+        "rain": rain_vals,
         "uvi": list(round(r[6], 1) if len(r) > 6 and r[6] is not None else 0 for r in rows)
     }
 
