@@ -57,6 +57,10 @@ body.size-lg #cardGrid .val{font-size:1.95rem!important}
 .tabs button.active{color:var(--acc-txt,#ffffff)!important}
 
 body.has-bg .topbar h1, body.has-bg .topbar .sub { color:#f8fafc!important; text-shadow:0 1px 5px rgba(0,0,0,.8)!important; }
+
+input,select,textarea,button{accent-color:var(--accent)!important}
+input:focus,select:focus,textarea:focus,button:focus{outline:none!important;border-color:var(--accent)!important;box-shadow:0 0 0 2px color-mix(in srgb,var(--accent) 28%,transparent)!important}
+select option:checked,select option:hover{background:var(--accent)!important;color:#ffffff!important}
 </style></head><body><div class="container">
 <div class="topbar"><div><h1>Wetterstation Bargischow</h1><div class="sub" id="sub">Bresser 6-in-1 • Lade...</div></div><div class="actions"><select class="btn" id="themeSel" onchange="setTheme(this.value)"><option value="auto">🌓 Auto (System)</option>
 <option value="light">☀️ Tageslicht (Hell)</option>
