@@ -2205,7 +2205,19 @@ body.bg-flow{background-size:300% 300%!important;animation:bgFlowAnim 18s ease i
       const isDay=(h>=6 && h<19);
       eff=isDay?(c.autoDay||'light'):(c.autoNight||'dark');
     }
-    document.documentElement.setAttribute('data-theme',eff); if(window._syncColorPickers) setTimeout(window._syncColorPickers, 20); if(window._syncBtnPickers) setTimeout(window._syncBtnPickers, 20);
+    document.documentElement.setAttribute('data-theme',eff);   window._refreshChartColors = function(){
+    if(typeof cT==='undefined') return;
+    const cs=getComputedStyle(document.documentElement);
+    const tk=cs.getPropertyValue('--muted').trim()||'#64748b';
+    const lg=cs.getPropertyValue('--text').trim()||'#0f172a';
+    [cT,cW,cR,window.cU].forEach(ch=>{
+      if(!ch) return;
+      if(ch.options.plugins&&ch.options.plugins.legend&&ch.options.plugins.legend.labels) ch.options.plugins.legend.labels.color=lg;
+      Object.values(ch.options.scales||{}).forEach(sc=>{if(sc.ticks)sc.ticks.color=tk;});
+      ch.update('none');
+    });
+  };
+    window._refreshChartColors(); setTimeout(window._refreshChartColors, 120); if(window._syncColorPickers) setTimeout(window._syncColorPickers, 20); if(window._syncBtnPickers) setTimeout(window._syncBtnPickers, 20);
   };
 
   window._getBgCfg=function(){try{return JSON.parse(localStorage.getItem(BG_KEY)||'{}');}catch(e){return {};}}
@@ -2323,7 +2335,7 @@ body.bg-flow{background-size:300% 300%!important;animation:bgFlowAnim 18s ease i
     box.querySelector('#hdResetAll').onclick=()=>{localStorage.removeItem(BG_KEY);localStorage.removeItem('wetter_widget_sizes_v2');localStorage.removeItem('order_cards');localStorage.removeItem('order_charts');location.reload();};
   });
   obs.observe(document.body,{subtree:true,attributes:true,attributeFilter:['class']});
-  window.addEventListener('DOMContentLoaded',applyBg);
+  window.addEventListener('DOMContentLoaded',()=>{applyBg();if(window._refreshChartColors)setTimeout(window._refreshChartColors,150);});
 })();
 </script>
 <script>
