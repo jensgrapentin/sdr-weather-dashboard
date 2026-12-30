@@ -5,8 +5,46 @@
 [data-theme="sunset"]{--bg:#18121e;--card:#251c2e;--text:#fdf4ff;--muted:#c084fc;--border:#4c1d95;--accent:#f472b6;--btn:#251c2e;--btn-act:#db2777;--tcol:#fb923c;--dcol:#38bdf8;--hcol:#e879f9;--wcol:#2dd4bf;--gcol:#f43f5e;--rcol:#818cf8}
 [data-theme="oled"]{--bg:#000;--card:#0a0a0a;--text:#fff;--muted:#a3a3a3;--border:#262626;--accent:#38bdf8;--btn:#0a0a0a;--btn-act:#0284c7;--tcol:#f97316;--dcol:#a855f7;--hcol:#38bdf8;--wcol:#34d399;--gcol:#f43f5e;--rcol:#3b82f6}
 body{font-family:system-ui,sans-serif;background:var(--bg);color:var(--text);margin:0;padding:20px}.container{max-width:1180px;margin:0 auto}.topbar{display:flex;justify-content:space-between;align-items:flex-start;flex-wrap:wrap;gap:12px;margin-bottom:14px}h1{font-size:1.6rem;margin:0 0 4px 0;color:var(--accent)}.sub{color:var(--muted);font-size:.9rem}.actions{display:flex;gap:8px;flex-wrap:wrap}.btn,select.btn{background:var(--btn);color:var(--text);border:1px solid var(--border);padding:8px 12px;border-radius:8px;cursor:pointer;font-weight:600;font-size:.85rem;text-decoration:none;display:inline-flex;align-items:center;gap:6px}.forecast{background:var(--card);border:1px solid var(--border);border-left:4px solid var(--accent);padding:12px 16px;border-radius:10px;margin-bottom:18px;font-weight:600;font-size:.95rem}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(135px,1fr));gap:12px;margin-bottom:22px}.card{background:var(--card);padding:15px;border-radius:14px;border:1px solid var(--border);cursor:grab;user-select:none}.dragging{opacity:.45;border:1px dashed var(--accent)!important}.label{color:var(--muted);font-size:.78rem;text-transform:uppercase;display:flex;justify-content:space-between}.val{font-size:1.65rem;font-weight:700;margin-top:5px}.unit{font-size:.92rem;color:var(--muted);font-weight:400}.minmax{font-size:.78rem;color:var(--muted);margin-top:6px;border-top:1px solid var(--border);padding-top:5px}.tabs{display:flex;gap:8px;margin-bottom:16px;flex-wrap:wrap}.tabs button{background:var(--btn);color:var(--text);border:1px solid var(--border);padding:8px 16px;border-radius:8px;cursor:pointer;font-weight:600}.tabs button.active{background:var(--btn-act);color:#fff;border-color:var(--accent)}.chart-box{background:var(--card);padding:18px;border-radius:14px;margin-bottom:18px;border:1px solid var(--border);cursor:zoom-in}.chart-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px}.chart-title{font-size:1rem;font-weight:600}.zoom-hint{font-size:.78rem;color:var(--muted)}#modal{display:none;position:fixed;inset:0;background:rgba(0,0,0,.8);z-index:999;padding:20px;align-items:center;justify-content:center}#modal.open{display:flex}.modal-card{background:var(--card);color:var(--text);border:1px solid var(--border);border-radius:16px;width:95%;max-width:1200px;max-height:90vh;padding:22px;display:flex;flex-direction:column}.modal-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px}.modal-body{position:relative;height:68vh;width:100%}
-.drag-grip, .label span:last-child{touch-action:none;padding:4px 10px;font-size:1.15rem;cursor:grab}.drag-grip,.label span:last-child{touch-action:none;padding:6px 12px;margin:-6px -8px;font-size:1.2rem;display:inline-block}</style></head><body><div class="container">
-<div class="topbar"><div><h1>Wetterstation Bargischow</h1><div class="sub" id="sub">Bresser 6-in-1 • Lade...</div></div><div class="actions"><select class="btn" id="themeSel" onchange="setTheme(this.value)"><option value="auto">🌗 Auto (Tag/Nacht)</option><option value="dark">🌙 Dunkel</option><option value="light">☀️ Hell</option><option value="nord">🌌 Nordlicht</option><option value="sunset">🌅 Sonnenuntergang</option><option value="oled">🖤 OLED Schwarz</option></select><a class="btn" href="/csv" style="display:none">📥 CSV</a><button class="btn" id="refBtn" onclick="manualRefresh()">🔄 Aktualisieren</button></div></div>
+.drag-grip, .label span:last-child{touch-action:none;padding:4px 10px;font-size:1.15rem;cursor:grab}.drag-grip,.label span:last-child{touch-action:none;padding:6px 12px;margin:-6px -8px;font-size:1.2rem;display:inline-block}
+:root,[data-theme="light"]{--bg:#f1f5f9;--card:#ffffff;--hov:#e2e8f0;--text:#0f172a;--muted:#64748b;--accent:#2563eb;--border:#cbd5e1;--btn:#ffffff;--btn-act:#2563eb}
+[data-theme="dark"]{--bg:#0f172a;--card:#1e293b;--hov:#334155;--text:#f1f5f9;--muted:#94a3b8;--accent:#3b82f6;--border:#334155;--btn:#1e293b;--btn-act:#3b82f6}
+[data-theme="nord"]{--bg:#0b192c;--card:#112640;--hov:#183456;--text:#e6fffa;--muted:#7dd3fc;--accent:#2dd4bf;--border:#1e4976;--btn:#112640;--btn-act:#0d9488}
+[data-theme="sunset"]{--bg:#1c1427;--card:#2a1f3d;--hov:#382952;--text:#fce7f3;--muted:#c4b5fd;--accent:#f472b6;--border:#4c1d95;--btn:#2a1f3d;--btn-act:#db2777}
+[data-theme="oled"]{--bg:#000000;--card:#0a0a0a;--hov:#171717;--text:#ffffff;--muted:#a3a3a3;--accent:#22d3ee;--border:#262626;--btn:#0a0a0a;--btn-act:#0891b2}
+[data-theme="forest"]{--bg:#0b1c15;--card:#132a20;--hov:#1b3b2d;--text:#ecfdf5;--muted:#6ee7b7;--accent:#10b981;--border:#1f4e3a;--btn:#132a20;--btn-act:#059669}
+[data-theme="ocean"]{--bg:#071926;--card:#0c273b;--hov:#123752;--text:#e0f2fe;--muted:#7dd3fc;--accent:#0ea5e9;--border:#19496b;--btn:#0c273b;--btn-act:#0284c7}
+[data-theme="cyber"]{--bg:#0d0718;--card:#180d2c;--hov:#251442;--text:#fdf4ff;--muted:#e879f9;--accent:#00f5d4;--border:#4a1d7a;--btn:#180d2c;--btn-act:#00bfa5}
+[data-theme="dracula"]{--bg:#282a36;--card:#343746;--hov:#44475a;--text:#f8f8f2;--muted:#bd93f9;--accent:#ff79c6;--border:#6272a4;--btn:#343746;--btn-act:#ff79c6}
+[data-theme="amber"]{--bg:#141008;--card:#211a0d;--hov:#302512;--text:#fef3c7;--muted:#fbbf24;--accent:#f59e0b;--border:#5c4318;--btn:#211a0d;--btn-act:#d97706}
+[data-theme="catppuccin"]{--bg:#1e1e2e;--card:#2a2b3d;--hov:#36384f;--text:#cdd6f4;--muted:#bac2de;--accent:#cba6f7;--border:#45475a;--btn:#2a2b3d;--btn-act:#8839ef}
+[data-theme="paper"]{--bg:#f5f0e6;--card:#fffdf9;--hov:#ebe3d5;--text:#2c251d;--muted:#786c5e;--accent:#d97706;--border:#d6cbb9;--btn:#fffdf9;--btn-act:#d97706}
+[data-theme="lemon"]{--bg:#fefce8;--card:#fef9c3;--hov:#fef08a;--text:#422006;--muted:#854d0e;--accent:#eab308;--border:#fde047;--btn:#fef9c3;--btn-act:#ca8a04}
+[data-theme="sakura"]{--bg:#fff1f2;--card:#ffe4e6;--hov:#fecdd3;--text:#4c0519;--muted:#9f1239;--accent:#f43f5e;--border:#fecdd3;--btn:#ffe4e6;--btn-act:#e11d48}
+[data-theme="mint"]{--bg:#f0fdf4;--card:#dcfce7;--hov:#bbf7d0;--text:#052e16;--muted:#166534;--accent:#10b981;--border:#bbf7d0;--btn:#dcfce7;--btn-act:#059669}
+[data-theme="sky"]{--bg:#f0f9ff;--card:#e0f2fe;--hov:#bae6fd;--text:#0c4a6e;--muted:#0369a1;--accent:#0284c7;--border:#bae6fd;--btn:#e0f2fe;--btn-act:#0284c7}
+[data-theme="peach"]{--bg:#fff7ed;--card:#ffedd5;--hov:#fed7aa;--text:#431407;--muted:#9a3412;--accent:#f97316;--border:#fed7aa;--btn:#ffedd5;--btn-act:#ea580c}
+[data-theme="berry"]{--bg:#f5f3ff;--card:#ede9fe;--hov:#ddd6fe;--text:#2e1065;--muted:#5b21b6;--accent:#7c3aed;--border:#ddd6fe;--btn:#ede9fe;--btn-act:#7c3aed}
+[data-theme="honey"]{--bg:#fffbeb;--card:#fef3c7;--hov:#fde68a;--text:#451a03;--muted:#92400e;--accent:#d97706;--border:#fde68a;--btn:#fef3c7;--btn-act:#d97706}
+[data-theme="flamingo"]{--bg:#fdf2f8;--card:#fce7f3;--hov:#fbcfe8;--text:#500724;--muted:#9d174d;--accent:#ec4899;--border:#fbcfe8;--btn:#fce7f3;--btn-act:#db2777}
+[data-theme="avocado"]{--bg:#f7fee7;--card:#ecfccb;--hov:#d9f99d;--text:#1a2e05;--muted:#3f6212;--accent:#65a30d;--border:#d9f99d;--btn:#ecfccb;--btn-act:#4d7c0f}
+[data-theme="cupcake"]{--bg:#faf5ff;--card:#f3e8ff;--hov:#e9d5ff;--text:#3b0764;--muted:#6b21a8;--accent:#c026d3;--border:#e9d5ff;--btn:#f3e8ff;--btn-act:#a21caf}
+[data-theme="sand"]{--bg:#fafaf9;--card:#f5f5f4;--hov:#e7e5e4;--text:#1c1917;--muted:#57534e;--accent:#0ea5e9;--border:#e7e5e4;--btn:#f5f5f4;--btn-act:#0284c7}
+[data-theme="apple"]{--bg:#f0fdf4;--card:#dcfce7;--hov:#bbf7d0;--text:#14532d;--muted:#15803d;--accent:#16a34a;--border:#bbf7d0;--btn:#dcfce7;--btn-act:#15803d}
+[data-theme="galaxy"]{--bg:#090514;--card:#150c2b;--hov:#231347;--text:#f3e8ff;--muted:#a855f7;--accent:#d946ef;--border:#2e1065;--btn:#150c2b;--btn-act:#c026d3}
+[data-theme="dragon"]{--bg:#04120b;--card:#0a2417;--hov:#103522;--text:#ecfdf5;--muted:#6ee7b7;--accent:#f59e0b;--border:#14432b;--btn:#0a2417;--btn-act:#d97706}
+[data-theme="lava"]{--bg:#120806;--card:#24100c;--hov:#36160f;--text:#fff1f2;--muted:#fca5a5;--accent:#f97316;--border:#451a12;--btn:#24100c;--btn-act:#ea580c}
+[data-theme="batcave"]{--bg:#0d0d0f;--card:#18181b;--hov:#27272a;--text:#fafafa;--muted:#a1a1aa;--accent:#facc15;--border:#27272a;--btn:#18181b;--btn-act:#eab308}
+.card,.chart-box,.forecast{box-shadow:0 1px 3px rgba(0,0,0,.07),0 1px 2px rgba(0,0,0,.04);border-radius:12px!important;position:relative}
+.btn,select.btn{border-radius:8px;transition:.15s}.btn:hover{border-color:var(--accent);background:var(--hov,var(--btn))}
+.modal-card{resize:both!important;overflow:auto!important;min-width:340px;min-height:280px;max-width:96vw;max-height:94vh;box-shadow:0 20px 45px rgba(0,0,0,.35);border-radius:14px!important}
+.modal-head{cursor:move;user-select:none;padding-bottom:8px;border-bottom:1px solid var(--border)}
+.w-resizer{display:none;position:absolute;right:2px;bottom:1px;width:18px;height:18px;cursor:nwse-resize;color:var(--accent);font-size:.82rem;align-items:flex-end;justify-content:flex-end;user-select:none;z-index:10}
+body.edit .w-resizer{display:flex}
+body.edit .card,body.edit .chart-box{border-style:dashed!important;border-color:var(--accent)!important}
+#chartGrid{display:flex;flex-wrap:wrap;gap:16px;align-items:stretch}
+#chartGrid .chart-box{flex:1 1 100%;min-width:290px;margin-bottom:0!important;box-sizing:border-box}
+</style></head><body><div class="container">
+<div class="topbar"><div><h1>Wetterstation Bargischow</h1><div class="sub" id="sub">Bresser 6-in-1 • Lade...</div></div><div class="actions"><select class="btn" id="themeSel" onchange="setTheme(this.value)"><option value="auto">🌗 Auto (Tag/Nacht)</option><option value="light">☀️ Tageslicht (Hell)</option><option value="dark">🌙 Mitternacht (Dunkel)</option><option value="nord">🌌 Nordlicht</option><option value="sunset">🌅 Sonnenuntergang</option><option value="oled">🖤 OLED Schwarz</option><option value="forest">🌲 Wald</option><option value="ocean">🌊 Ozean</option><option value="cyber">🔮 Cyberpunk</option><option value="dracula">🧛 Dracula</option><option value="amber">🍯 Bernstein</option><option value="catppuccin">🐱 Catppuccin</option><option value="paper">📜 Papier</option><option value="lemon">🍋 Zitrone</option><option value="sakura">🌸 Kirschblüte</option><option value="mint">🌿 Minze</option><option value="sky">☁️ Himmel</option><option value="peach">🍑 Pfirsich-Eis</option><option value="berry">🫐 Blaubeer-Muffin</option><option value="honey">🐝 Honig-Wabe</option><option value="flamingo">🦩 Flamingo-Strand</option><option value="avocado">🥑 Avocado-Toast</option><option value="cupcake">🧁 Cupcake-Creme</option><option value="sand">🏜️ Sanddüne</option><option value="apple">🍏 Apfel-Schorle</option><option value="galaxy">🌠 Galaxie</option><option value="dragon">🐉 Drache</option><option value="lava">🌋 Lava</option><option value="batcave">🦇 Batcave</option></select><a class="btn" href="/csv" style="display:none">📥 CSV</a><button class="btn" id="refBtn" onclick="manualRefresh()">🔄 Aktualisieren</button></div></div>
 <div class="forecast" id="forecast">⛅ Berechne lokale Wetter-Tendenz...</div>
 <div class="grid" id="cardGrid"><div class="card" draggable="true" data-id="w_temp"><div class="label"><span>Temperatur</span><span>⠿</span></div><div class="val" id="temp">--</div><div class="minmax" id="mmTemp">Min -- • Max --</div></div><div class="card" draggable="true" data-id="w_feels"><div class="label"><span>Gefühlt / Taup.</span><span>⠿</span></div><div class="val" id="feels">--</div><div class="minmax" id="mmDew">Taupunkt --</div></div><div class="card" draggable="true" data-id="w_hum"><div class="label"><span>Luftfeuchte</span><span>⠿</span></div><div class="val" id="hum">--</div><div class="minmax" id="mmHum">Min -- • Max --</div></div><div class="card" draggable="true" data-id="w_wind"><div class="label"><span>Wind / Böen</span><span>⠿</span></div><div class="val" id="wind">--</div><div class="minmax" id="mmWind">Böen Max --</div></div><div class="card" draggable="true" data-id="w_dir"><div class="label"><span>Windrichtung</span><span>⠿</span></div><div class="val" id="wdir">--</div><div class="minmax" id="wdirTxt">Kompass --</div></div><div class="card" draggable="true" data-id="w_rain"><div class="label"><span>Regen gesamt</span><span>⠿</span></div><div class="val" id="rain">--</div><div class="minmax" id="mmRain">Zeitraum --</div></div><div class="card" draggable="true" data-id="w_batt"><div class="label"><span>Batterie</span><span>⠿</span></div><div class="val" id="batt">--</div><div class="minmax">Auto-Backup aktiv</div></div></div>
 <div class="tabs"><button class="active" onclick="loadRange('24h',this)">24 Stunden</button><button onclick="loadRange('7d',this)">7 Tage</button><button onclick="loadRange('14d',this)">14 Tage</button><button onclick="loadRange('30d',this)">30 Tage</button><button onclick="loadRange('1y',this)">1 Jahr</button><button onclick="loadRange('all',this)">Gesamt</button></div>
@@ -1660,6 +1698,10 @@ helpBtn.onclick = () => { hM.m.style.display='flex'; if(window._getLang && windo
 (function(){
   const pairsEN = [
     ['⚙️ Einstellungen', '⚙️ Settings'],
+    ['📐 Größe & Layout', '📐 Resize / Move'],
+    ['✅ Fertig', '✅ Done'],
+    ['Tageslicht (Hell)', 'Daylight (Light)'],
+    ['Mitternacht (Dunkel)', 'Midnight (Dark)'],
     ['Regnerisch & feucht', 'Rainy & humid'],
     ['Wetterumschwung • Schauer wahrscheinlich', 'Weather change • Showers likely'],
     ['Dichter Nebel / Nieselneigung', 'Dense fog / Drizzle risk'],
@@ -1862,6 +1904,73 @@ helpBtn.onclick = () => { hM.m.style.display='flex'; if(window._getLang && windo
 document.addEventListener('click', () => {
   if(window._runI18n) setTimeout(window._runI18n, 50);
 });
-</script></body>
+</script><script>
+(function(){
+  function makeDraggableModal(id){
+    const ov=document.getElementById(id); if(!ov) return;
+    const card=ov.querySelector('.modal-card')||ov.firstElementChild;
+    const hdr=card&&(card.querySelector('.modal-head')||card.firstElementChild);
+    if(!card||!hdr) return;
+    hdr.style.cursor='move';
+    let ox=0,oy=0,sx=0,sy=0,mv=false;
+    hdr.addEventListener('mousedown',e=>{if(e.target.closest('button,input,select'))return;mv=true;sx=e.clientX-ox;sy=e.clientY-oy;e.preventDefault();});
+    window.addEventListener('mousemove',e=>{if(!mv)return;ox=e.clientX-sx;oy=e.clientY-sy;card.style.transform=`translate(${ox}px,${oy}px)`;});
+    window.addEventListener('mouseup',()=>{mv=false;});
+  }
+  const SK='wetter_widget_sizes_v1';
+  const ld=()=>{try{return JSON.parse(localStorage.getItem(SK)||'{}');}catch(e){return {};}};
+  const sv=s=>localStorage.setItem(SK,JSON.stringify(s));
+  function applySizes(){
+    const sz=ld();
+    document.querySelectorAll('#cardGrid .card,#chartGrid .chart-box').forEach(el=>{
+      const id=el.dataset.id; if(!id) return;
+      if(sz[id]){
+        if(sz[id].w){el.style.width=sz[id].w+'px';el.style.flex='0 0 '+sz[id].w+'px';}
+        if(sz[id].h){el.style.height=sz[id].h+'px';}
+      }
+      if(!el.querySelector('.w-resizer')){
+        const rz=document.createElement('span');
+        rz.className='w-resizer'; rz.textContent='◢'; rz.title='Größe ändern';
+        rz.addEventListener('click',e=>e.stopPropagation());
+        rz.addEventListener('mousedown',e=>{
+          e.stopPropagation(); e.preventDefault();
+          const sx=e.clientX,sy=e.clientY,sw=el.offsetWidth,sh=el.offsetHeight;
+          const onM=ev=>{
+            const nw=Math.max(140,sw+(ev.clientX-sx)),nh=Math.max(95,sh+(ev.clientY-sy));
+            el.style.width=nw+'px';el.style.flex='0 0 '+nw+'px';el.style.height=nh+'px';
+            const cv=el.querySelector('canvas');if(cv)cv.style.maxHeight=Math.max(60,nh-58)+'px';
+          };
+          const onU=()=>{
+            window.removeEventListener('mousemove',onM);window.removeEventListener('mouseup',onU);
+            const c=ld();c[id]={w:el.offsetWidth,h:el.offsetHeight};sv(c);window.dispatchEvent(new Event('resize'));
+          };
+          window.addEventListener('mousemove',onM);window.addEventListener('mouseup',onU);
+        });
+        el.appendChild(rz);
+      }
+    });
+  }
+  window.toggleLayoutEdit=function(){
+    const on=document.body.classList.toggle('edit');
+    const b=document.getElementById('layoutEditBtn'),r=document.getElementById('layoutResetBtn');
+    const en=window._getLang&&window._getLang()==='en';
+    if(b)b.innerText=on?(en?'✅ Done':'✅ Fertig'):(en?'📐 Resize / Move':'📐 Größe & Layout');
+    if(r)r.style.display=on?'inline-flex':'none';
+  };
+  window.resetWidgetSizes=function(){localStorage.removeItem(SK);localStorage.removeItem('order_cards');localStorage.removeItem('order_charts');location.reload();};
+  window.addEventListener('DOMContentLoaded',()=>{
+    const acts=document.querySelector('.actions');
+    if(acts&&!document.getElementById('layoutEditBtn')){
+      const eb=document.createElement('button');eb.id='layoutEditBtn';eb.className='btn';eb.innerText='📐 Größe & Layout';eb.onclick=window.toggleLayoutEdit;
+      const rb=document.createElement('button');rb.id='layoutResetBtn';rb.className='btn';rb.style.display='none';rb.innerText='↺ Reset';rb.onclick=window.resetWidgetSizes;
+      acts.insertBefore(rb,acts.firstChild);acts.insertBefore(eb,acts.firstChild);
+    }
+    applySizes();
+    ['modal','cfgModal','recModal','helpModal'].forEach(makeDraggableModal);
+    setTimeout(()=>['modal','cfgModal','recModal','helpModal'].forEach(makeDraggableModal),800);
+  });
+})();
+</script>
+</body>
 
 </html>

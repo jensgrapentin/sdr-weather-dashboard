@@ -341,12 +341,12 @@ def query_history(rk, det=False):
             rain_vals.append(diff if diff >= 0 else round(mx, 1))
             prev_rain = mx
     s = conn.execute("SELECT ROUND(MIN(temp),1),ROUND(MAX(temp),1),ROUND(MIN(hum),0),ROUND(MAX(hum),0),ROUND(MAX(gust),1),ROUND(MAX(rain)-MIN(rain),1) FROM measurements WHERE ts>=?", (st,)).fetchone()
-    l = conn.execute("SELECT ts,temp,hum,wind,gust,wdir,rain,batt FROM measurements ORDER BY ts DESC LIMIT 1").fetchone()
+    l = conn.execute("SELECT ts,temp,hum,wind,gust,wdir,rain,batt,uvi FROM measurements ORDER BY ts DESC LIMIT 1").fetchone()
     r3 = conn.execute("SELECT ts,temp,rain,hum,wdir FROM measurements WHERE ts>=? ORDER BY ts ASC LIMIT 1", (now - 10800,)).fetchall()
     conn.close()
     dew, feels = calc_dew_and_feels(l[1], l[2], l[3]) if l else (None, None)
     return {
-        "latest": {"ts": datetime.datetime.fromtimestamp(l[0]).strftime("%d.%m.%Y %H:%M:%S") if l else "--", "temp": l[1] if l and l[1] is not None else "--", "hum": int(l[2]) if l and l[2] is not None else "--", "wind": l[3] if l and l[3] is not None else "--", "gust": l[4] if l and l[4] is not None else "--", "wdir": l[5] if l and l[5] is not None else "--", "rain": round(l[6], 1) if l and l[6] is not None else "--", "batt": "OK" if l and l[7] == 1 else "--", "dew": dew if dew is not None else "--", "feels": feels if feels is not None else "--"},
+        "latest": {"ts": datetime.datetime.fromtimestamp(l[0]).strftime("%d.%m.%Y %H:%M:%S") if l else "--", "temp": l[1] if l and l[1] is not None else "--", "hum": int(l[2]) if l and l[2] is not None else "--", "wind": l[3] if l and l[3] is not None else "--", "gust": l[4] if l and l[4] is not None else "--", "wdir": l[5] if l and l[5] is not None else "--", "rain": round(l[6], 1) if l and l[6] is not None else "--", "batt": "OK" if l and l[7] == 1 else "--", "dew": dew if dew is not None else "--", "feels": feels if feels is not None else "--", "uvi": round(l[8], 1) if l and len(l) > 8 and l[8] is not None else 0},
         "forecast": build_forecast(l, r3),
         "stats": {"tMin": s[0] if s and s[0] is not None else "--", "tMax": s[1] if s and s[1] is not None else "--", "hMin": int(s[2]) if s and s[2] is not None else "--", "hMax": int(s[3]) if s and s[3] is not None else "--", "gMax": s[4] if s and s[4] is not None else "--", "rSum": round(s[5], 1) if s and s[5] is not None and s[5] >= 0 else 0},
         "labels": list(datetime.datetime.fromtimestamp(r[0]).strftime(fmt) for r in rows),
