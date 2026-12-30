@@ -462,6 +462,41 @@ helpBtn.onclick = () => { hM.m.style.display='flex'; if(window._getLang && windo
           autoBox.style.display = selT.value === 'auto' ? 'grid' : 'none';
         };
 
+        const btnColBox = U.mkEl('div', 'padding-top:8px;border-top:1px solid var(--border);display:flex;flex-direction:column;gap:8px');
+        btnColBox.appendChild(U.mkEl('div', 'font-size:.82rem;font-weight:600;color:var(--muted)', 'Schaltflächen-Farben (optional)'));
+        const bGrid = U.mkEl('div', 'display:grid;grid-template-columns:1fr 1fr;gap:8px');
+        const bInputs = {};
+        const normH = v => { v=(v||'').trim(); if(/^#[0-9a-fA-F]{6}$/.test(v)) return v; const m=v.match(/\d+/g); return (m&&m.length>=3)?'#'+m.slice(0,3).map(n=>(+n).toString(16).padStart(2,'0')).join(''):'#2563eb'; };
+        const syncB = () => {
+          const cur = window._getBgCfg ? window._getBgCfg() : {};
+          const cs = getComputedStyle(document.documentElement);
+          if (bInputs.accCol) bInputs.accCol.value = cur.accCol || normH(cs.getPropertyValue('--accent')) || '#2563eb';
+          if (bInputs.accTxt) bInputs.accTxt.value = cur.accTxt || normH(cs.getPropertyValue('--acc-txt')) || '#ffffff';
+        };
+        window._syncBtnPickers = syncB;
+        [['accCol', 'Schaltflächen-Hintergrund'], ['accTxt', 'Schaltflächen-Text']].forEach(([k, lbl]) => {
+          const row = U.mkEl('label', 'display:flex;justify-content:space-between;align-items:center;font-size:.82rem;color:var(--muted);background:var(--bg);padding:4px 8px;border-radius:6px;border:1px solid var(--border)', lbl);
+          const inp = document.createElement('input'); inp.type = 'color'; inp.style.cssText = 'width:36px;height:24px;border:none;background:none;cursor:pointer';
+          inp.oninput = () => { const c = window._getBgCfg(); c[k] = inp.value; window._saveBgCfg(c); };
+          bInputs[k] = inp; row.appendChild(inp); bGrid.appendChild(row);
+        });
+        syncB(); btnColBox.appendChild(bGrid);
+        const bRstBg = U.mkEl('button', 'align-self:flex-end', '↺ Standard (Design & Farben zurücksetzen)'); bRstBg.className = 'btn'; bRstBg.type = 'button';
+        bRstBg.onclick = () => { localStorage.removeItem('wetter_bg_cfg_v1'); localStorage.setItem('wetter_theme', 'auto'); location.reload(); };
+        btnColBox.appendChild(bRstBg);
+        sec.appendChild(btnColBox);
+        return sec;
+      })()
+    );
+
+  }
+
+  function tabWid(){
+    tBody.innerHTML = '';
+    (() => {
+      const bgCfg = window._getBgCfg ? window._getBgCfg() : {};
+      const sec = U.mkEl('div', 'margin-bottom:16px;padding:14px;border:1px solid var(--border);border-radius:12px;background:rgba(128,128,128,.05);display:flex;flex-direction:column;gap:10px');
+      sec.appendChild(U.mkEl('div', 'font-weight:700;color:var(--accent)', '📐 Kachelgröße & Widget-Farben'));
         // Kachelgröße (Klein / Mittel / Groß – komplett überlappungsfrei)
         const szRow = U.mkEl('div', 'display:flex;gap:8px;align-items:center');
         szRow.appendChild(U.mkEl('span', 'font-size:.82rem;color:var(--muted)', '📐 Kachelgröße:'));
@@ -560,10 +595,8 @@ helpBtn.onclick = () => { hM.m.style.display='flex'; if(window._getLang && windo
         };
         window._syncColorPickers = syncPickers;
         [
-          ['cardBg', 'Hintergrund'],
-          ['cardTxt', 'Text'],
-          ['accCol', 'Schaltflächen-Hintergrund'],
-          ['accTxt', 'Schaltflächen-Text']
+          ['cardBg', 'Kachel-Hintergrund'],
+          ['cardTxt', 'Kachel-Text']
         ].forEach(([k, lbl]) => {
           const row = U.mkEl('label', 'display:flex;justify-content:space-between;align-items:center;font-size:.82rem;color:var(--muted);background:var(--bg);padding:4px 8px;border-radius:6px;border:1px solid var(--border)', lbl);
           const inp = document.createElement('input'); inp.type = 'color'; inp.style.cssText = 'width:36px;height:24px;border:none;background:none;cursor:pointer';
@@ -578,14 +611,8 @@ helpBtn.onclick = () => { hM.m.style.display='flex'; if(window._getLang && windo
         bRst.onclick = () => { localStorage.removeItem('wetter_bg_cfg_v1'); localStorage.removeItem('order_cards'); localStorage.removeItem('order_charts'); localStorage.setItem('wetter_theme', 'auto'); location.reload(); };
         colBox.appendChild(bRst);
         sec.appendChild(colBox);
-        return sec;
-      })()
-    );
-
-  }
-
-  function tabWid(){
-    tBody.innerHTML = '';
+      tBody.appendChild(sec);
+    })();
     const isEnTab = (window._getLang && window._getLang() === 'en');
     const wItems = [
       ['w_temp', isEnTab ? '🌡️ Temperature' : '🌡️ Temperatur'],
@@ -1663,6 +1690,10 @@ helpBtn.onclick = () => { hM.m.style.display='flex'; if(window._getLang && windo
     ['Effekt: Sanfte Farb-Bewegung', 'Effect: Gentle Color Flow'],
     ['Effekt: Schwebende Lichtpartikel', 'Effect: Floating Light Particles'],
     ['Abdunklung', 'Dimming'],
+    ['Kachelgröße & Widget-Farben', 'Tile Size & Widget Colors'],
+    ['Schaltflächen-Farben (optional)', 'Button Colors (optional)'],
+    ['Kachel-Hintergrund', 'Tile Background'],
+    ['Kachel-Text', 'Tile Text'],
     ['Kachel- & Widget-Farben (optional)', 'Tile & Widget Colors (optional)'],
     ['Schaltflächen-Hintergrund', 'Button Background'],
     ['Schaltflächen-Text', 'Button Text'],
@@ -2232,7 +2263,7 @@ body.bg-flow{background-size:300% 300%!important;animation:bgFlowAnim 18s ease i
       const isDay=(h>=6 && h<19);
       eff=isDay?(c.autoDay||'light'):(c.autoNight||'dark');
     }
-    document.documentElement.setAttribute('data-theme',eff); if(window._syncColorPickers) setTimeout(window._syncColorPickers, 20);
+    document.documentElement.setAttribute('data-theme',eff); if(window._syncColorPickers) setTimeout(window._syncColorPickers, 20); if(window._syncBtnPickers) setTimeout(window._syncBtnPickers, 20);
   };
 
   window._getBgCfg=function(){try{return JSON.parse(localStorage.getItem(BG_KEY)||'{}');}catch(e){return {};}}
