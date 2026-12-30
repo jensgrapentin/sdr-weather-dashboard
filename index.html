@@ -116,7 +116,7 @@ const cT=new Chart(document.getElementById('cTemp'),{type:'line',data:{labels:Ar
 const cW=new Chart(document.getElementById('cWind'),{type:'line',data:{labels:Array.of(),datasets:Array.of({label:'Wind (m/s)',data:Array.of(),borderColor:'#34d399',tension:.3},{label:'Böen (m/s)',data:Array.of(),borderColor:'#f43f5e',borderDash:Array.of(5,5),tension:.3})},options:makeOpts()});
 const cR=new Chart(document.getElementById('cRain'),{type:'bar',data:{labels:Array.of(),datasets:Array.of({label:'Regen (mm)',data:Array.of(),backgroundColor:'#3b82f6',borderRadius:4})},options:makeOpts()});
 
-function isDayBargischow(){
+function isDayAtStation(){
   const now=new Date(), start=new Date(now.getFullYear(),0,0), day=Math.floor((now-start)/86400000);
   const lat=(window.ST_LAT||53.81)*Math.PI/180, decl=0.409*Math.sin(2*Math.PI*(day-81)/365);
   const ha=Math.acos(Math.max(-1,Math.min(1,-Math.tan(lat)*Math.tan(decl))))*180/Math.PI;
@@ -127,7 +127,7 @@ function isDayBargischow(){
 function setTheme(t){
   localStorage.setItem('wetter_theme',t);
   document.getElementById('themeSel').value=t;
-  const actual=(t==='auto')?(isDayBargischow()?'light':'dark'):t;
+  const actual=(t==='auto')?(isDayAtStation()?'light':'dark'):t;
   document.documentElement.setAttribute('data-theme',actual);
   cT.data.datasets.at(0).borderColor=cssVar('--tcol');
   cT.data.datasets.at(1).borderColor=cssVar('--dcol');
@@ -2402,7 +2402,7 @@ body.bg-flow{background-size:300% 300%!important;animation:bgFlowAnim 18s ease i
     let eff=t;
     if(t==='auto'){
       const c=window._getBgCfg?window._getBgCfg():{};
-      const isDay = (typeof isDayBargischow === 'function') ? isDayBargischow() : (new Date().getHours() >= 6 && new Date().getHours() < 18);
+      const isDay = (typeof isDayAtStation === 'function') ? isDayAtStation() : (new Date().getHours() >= 6 && new Date().getHours() < 18);
       eff=isDay?(c.autoDay||'light'):(c.autoNight||'dark');
     }
     document.documentElement.setAttribute('data-theme',eff);   window._refreshChartColors = function(){
