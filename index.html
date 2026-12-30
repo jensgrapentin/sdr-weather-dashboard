@@ -541,17 +541,37 @@ helpBtn.onclick = () => { hM.m.style.display='flex'; if(window._getLang && windo
         const colBox = U.mkEl('div', 'padding-top:8px;border-top:1px solid var(--border);display:flex;flex-direction:column;gap:8px');
         colBox.appendChild(U.mkEl('div', 'font-size:.82rem;font-weight:600;color:var(--muted)', 'Kachel- & Widget-Farben (optional)'));
         const cGrid = U.mkEl('div', 'display:grid;grid-template-columns:1fr 1fr;gap:8px');
+        const colInputs = {};
+        const normHex = v => {
+          v = (v || '').trim();
+          if (/^#[0-9a-fA-F]{6}$/.test(v)) return v;
+          if (/^#[0-9a-fA-F]{3}$/.test(v)) return '#' + v[1]+v[1]+v[2]+v[2]+v[3]+v[3];
+          const m = v.match(/\d+/g);
+          if (m && m.length >= 3) return '#' + m.slice(0,3).map(n => (+n).toString(16).padStart(2,'0')).join('');
+          return '#ffffff';
+        };
+        const syncPickers = () => {
+          const cur = window._getBgCfg ? window._getBgCfg() : {};
+          const cs = getComputedStyle(document.documentElement);
+          if (colInputs.cardBg) colInputs.cardBg.value = cur.cardBg || normHex(cs.getPropertyValue('--card')) || '#ffffff';
+          if (colInputs.cardTxt) colInputs.cardTxt.value = cur.cardTxt || normHex(cs.getPropertyValue('--text')) || '#0f172a';
+          if (colInputs.accCol) colInputs.accCol.value = cur.accCol || normHex(cs.getPropertyValue('--accent')) || '#2563eb';
+          if (colInputs.accTxt) colInputs.accTxt.value = cur.accTxt || normHex(cs.getPropertyValue('--acc-txt')) || '#ffffff';
+        };
+        window._syncColorPickers = syncPickers;
         [
-          ['cardBg', 'Hintergrund', bgCfg.cardBg || '#ffffff'],
-          ['cardTxt', 'Text', bgCfg.cardTxt || '#0f172a'],
-          ['accCol', 'Schaltflächen-Hintergrund', bgCfg.accCol || '#2563eb'],
-          ['accTxt', 'Schaltflächen-Text', bgCfg.accTxt || '#ffffff']
-        ].forEach(([k, lbl, def]) => {
+          ['cardBg', 'Hintergrund'],
+          ['cardTxt', 'Text'],
+          ['accCol', 'Schaltflächen-Hintergrund'],
+          ['accTxt', 'Schaltflächen-Text']
+        ].forEach(([k, lbl]) => {
           const row = U.mkEl('label', 'display:flex;justify-content:space-between;align-items:center;font-size:.82rem;color:var(--muted);background:var(--bg);padding:4px 8px;border-radius:6px;border:1px solid var(--border)', lbl);
-          const inp = document.createElement('input'); inp.type = 'color'; inp.value = def; inp.style.cssText = 'width:36px;height:24px;border:none;background:none;cursor:pointer';
+          const inp = document.createElement('input'); inp.type = 'color'; inp.style.cssText = 'width:36px;height:24px;border:none;background:none;cursor:pointer';
           inp.oninput = () => { const c = window._getBgCfg(); c[k] = inp.value; window._saveBgCfg(c); };
+          colInputs[k] = inp;
           row.appendChild(inp); cGrid.appendChild(row);
         });
+        syncPickers();
         colBox.appendChild(cGrid);
 
         const bRst = U.mkEl('button', 'align-self:flex-end', '↺ Standard (Design & Farben zurücksetzen)'); bRst.className = 'btn'; bRst.type = 'button';
@@ -2212,7 +2232,7 @@ body.bg-flow{background-size:300% 300%!important;animation:bgFlowAnim 18s ease i
       const isDay=(h>=6 && h<19);
       eff=isDay?(c.autoDay||'light'):(c.autoNight||'dark');
     }
-    document.documentElement.setAttribute('data-theme',eff);
+    document.documentElement.setAttribute('data-theme',eff); if(window._syncColorPickers) setTimeout(window._syncColorPickers, 20);
   };
 
   window._getBgCfg=function(){try{return JSON.parse(localStorage.getItem(BG_KEY)||'{}');}catch(e){return {};}}
