@@ -1,0 +1,6 @@
+wetter.db
+wetter*.db
+*.json
+backups/
+__pycache__/
+*.pyc
