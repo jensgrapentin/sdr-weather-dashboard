@@ -19,7 +19,7 @@ Ein modernes, vollständig lokal laufendes Wetter-Dashboard für **TrueNAS SCALE
   * **Maritim** (`Beaufort / Knoten`, `°C`, `mm • l/m²`)
   * **Standard** (`km/h`, `°C`, `mm • l/m²`)
   * **Imperial** (`mph`, `°F`, `in`)
-* **6 Farb-Themes & Drag-&-Drop-Layout:** `Auto (Tag/Nacht nach lokalem Sonnenstand)`, `Dunkel`, `Hell`, `Nordlicht`, `Sonnenuntergang` und `OLED Schwarz`.
+* **28 Farb-Themes, eigene Hintergründe & flexibles Layout:** Frei wählbare Tag-/Nacht-Themes für den Automatik-Modus, Server-Upload für eigene Hintergrundbilder (`/data/backgrounds`), 11 Farbverläufe, animierte Effekte (Lichtpartikel & sanfte Farb-Bewegung), frei anpassbare Kachel- und Schaltflächenfarben, 3 Kachelgrößen (Klein / Mittel / Groß), Drag-&-Drop-Sortierung sowie verschiebbare und in der Größe veränderbare Pop-up-Fenster.
 
 ### ⚙️ Komfort-Einstellungen & Datensicherung
 * **Zweisprachige Oberfläche (DE / EN):** Lokale Sofort-Umschaltung zwischen Deutsch und Englisch (inkl. automatischer Browsersprachen-Erkennung).
