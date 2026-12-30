@@ -58,7 +58,11 @@ body.size-lg #cardGrid .val{font-size:1.95rem!important}
 
 body.has-bg .topbar h1, body.has-bg .topbar .sub { color:#f8fafc!important; text-shadow:0 1px 5px rgba(0,0,0,.8)!important; }
 
-.btn:not([style*='--btn-act']),select.btn,input.btn,input[type='text'],input[type='number'],input[type='password'],select{background-color:var(--btn);color:var(--btn-txt,var(--text))} select option{background-color:var(--btn)!important;color:var(--btn-txt,var(--text))!important} .btn[style*='--btn-act'],.tabs button.active{background:var(--btn-act)!important;color:var(--acc-txt,#ffffff)!important}
+button.btn:not([style*='--btn-act']),a.btn{background-color:var(--card)!important;color:var(--text)!important}
+select,select.btn,input[type='text'],input[type='number'],input[type='password'],input[type='email'],input[type='url']{background-color:var(--btn)!important;color:var(--btn-txt,var(--text))!important;border-color:var(--border)!important;-webkit-appearance:none;-moz-appearance:none;appearance:none;padding-right:26px!important;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://w3.org' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%2364748b' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'%3E%3C/polyline%3E%3C/svg%3E")!important;background-repeat:no-repeat!important;background-position:right 8px center!important}
+input[type='text'],input[type='number'],input[type='password'],input[type='email'],input[type='url']{background-image:none!important;padding-right:10px!important}
+select option{background-color:var(--btn)!important;color:var(--btn-txt,var(--text))!important}
+.btn[style*='--btn-act'],.tabs button.active{background:var(--btn-act)!important;color:var(--acc-txt,#ffffff)!important}
 .tabs button.active,.btn[style*="--btn-act"]{color:var(--acc-txt,#ffffff)!important}
 </style></head><body><div class="container">
 <div class="topbar"><div><h1>Wetterstation Bargischow</h1><div class="sub" id="sub">Bresser 6-in-1 • Lade...</div></div><div class="actions"><select class="btn" id="themeSel" onchange="setTheme(this.value)"><option value="auto">🌓 Auto (System)</option>
@@ -587,7 +591,7 @@ helpBtn.onclick = () => { hM.m.style.display='flex'; if(window._getLang && windo
       ['accCol', 'Aktive Schaltflächen'],
       ['accTxt', 'Aktive Schaltflächen-Text']
     ].forEach(([k, lbl]) => {
-      const row = U.mkEl('label', 'display:flex;justify-content:space-between;align-items:center;font-size:.8rem;color:var(--text);background:var(--btn);padding:4px 8px;border-radius:6px;border:1px solid var(--border)', lbl);
+      const row = U.mkEl('label', 'display:flex;justify-content:space-between;align-items:center;font-size:.8rem;color:var(--text);background:var(--card);padding:4px 8px;border-radius:6px;border:1px solid var(--border)', lbl);
       const inp = document.createElement('input'); inp.type = 'color'; inp.style.cssText = 'width:34px;height:22px;border:none;background:none;cursor:pointer';
       inp.oninput = () => {
         const c = window._getBgCfg();
