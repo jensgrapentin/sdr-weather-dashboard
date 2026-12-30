@@ -597,8 +597,8 @@ helpBtn.onclick = () => { hM.m.style.display='flex'; if(window._getLang && windo
         };
         window._syncColorPickers = syncPickers;
         [
-          ['cardBg', 'Kachel-Hintergrund'],
-          ['cardTxt', 'Kachel-Text']
+          ['cardBg', 'Hintergrund'],
+          ['cardTxt', 'Text']
         ].forEach(([k, lbl]) => {
           const row = U.mkEl('label', 'display:flex;justify-content:space-between;align-items:center;font-size:.82rem;color:var(--muted);background:var(--bg);padding:4px 8px;border-radius:6px;border:1px solid var(--border)', lbl);
           const inp = document.createElement('input'); inp.type = 'color'; inp.style.cssText = 'width:36px;height:24px;border:none;background:none;cursor:pointer';
