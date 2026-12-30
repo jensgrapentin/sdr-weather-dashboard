@@ -536,7 +536,8 @@ helpBtn.onclick = () => { hM.m.style.display='flex'; if(window._getLang && windo
     const bRst = U.mkEl('button', 'align-self:flex-end', '↺ Design auf Standard zurücksetzen');
     bRst.className = 'btn'; bRst.type = 'button';
     bRst.onclick = () => { localStorage.removeItem('wetter_bg_cfg_v1'); localStorage.setItem('wetter_theme', 'auto'); if(window.setTheme) window.setTheme('auto'); if(window._saveBgCfg) window._saveBgCfg({}); tabDes(); };
-    sec.appendChild(bRst);
+    bgSec.appendChild(bRst);
+    tBody.appendChild(bgSec);
   }
 
   function tabWid(){
