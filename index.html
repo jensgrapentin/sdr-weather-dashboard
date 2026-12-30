@@ -431,7 +431,7 @@ helpBtn.onclick = () => { hM.m.style.display='flex'; if(window._getLang && windo
       mkGrid('📐 Einheiten-System', [['metric','📏 Metrisch (m/s • °C)'],['nautical','⛵ Maritim (Bft / kn)'],['kmh','🚗 Standard (km/h • °C)'],['imperial','🇺🇸 Imperial (mph • °F)']], U.getUnit(), U.setUnit),
       (() => {
         const sec = U.mkEl('div', 'margin-bottom:16px;padding:14px;border:1px solid var(--border);border-radius:12px;background:rgba(128,128,128,.05);display:flex;flex-direction:column;gap:10px');
-        sec.appendChild(U.mkEl('div', 'font-weight:700;color:var(--accent)', '🎨 Farb-Theme, Kachelgröße & Hintergrund'));
+        sec.appendChild(U.mkEl('div', 'font-weight:700;color:var(--accent)', '🎨 Farb-Theme & Hintergrund'));
         const bgCfg = window._getBgCfg ? window._getBgCfg() : {};
         const curT = localStorage.getItem('wetter_theme') || 'auto';
 
@@ -536,7 +536,7 @@ helpBtn.onclick = () => { hM.m.style.display='flex'; if(window._getLang && windo
           const cur = window._getBgCfg ? window._getBgCfg() : {};
           const cs = getComputedStyle(document.documentElement);
           if (bInputs.accCol) bInputs.accCol.value = cur.accCol || normH(cs.getPropertyValue('--accent')) || '#2563eb';
-          if (bInputs.accTxt) bInputs.accTxt.value = cur.accTxt || normH(cs.getPropertyValue('--acc-txt')) || '#ffffff';
+          if (bInputs.accTxt) bInputs.accTxt.value = cur.accTxt || (cs.getPropertyValue('--acc-txt').trim() ? normH(cs.getPropertyValue('--acc-txt')) : '#ffffff');
         };
         window._syncBtnPickers = syncB;
         [['accCol', 'Schaltflächen-Hintergrund'], ['accTxt', 'Schaltflächen-Text']].forEach(([k, lbl]) => {
@@ -1034,7 +1034,7 @@ helpBtn.onclick = () => { hM.m.style.display='flex'; if(window._getLang && windo
     tBody.appendChild(wrap);
   }
 
-  const tabs = [['gen','📐 Allgemein & Design',tabGen],['wid','🧩 Widgets',tabWid],['sta','📡 Station & Standort',tabSta],['raw','📟 Live-Rohdaten',tabRaw],['rec','🏆 Rekorde',tabRec],['alm','🔔 Alarme',tabAlm],['bak','💾 Backup',tabBak]];
+  const tabs = [['gen','📐 Allgemein & Design',tabGen],['wid','🧩 Kacheln & Widgets',tabWid],['sta','📡 Station & Standort',tabSta],['raw','📟 Live-Rohdaten',tabRaw],['rec','🏆 Rekorde',tabRec],['alm','🔔 Alarme',tabAlm],['bak','💾 Backup',tabBak]];
   function openSet(id){
     tBar.innerHTML = '';
     tabs.forEach(([tid, tit, fn]) => {
@@ -1644,7 +1644,7 @@ helpBtn.onclick = () => { hM.m.style.display='flex'; if(window._getLang && windo
     ['Metrisch (m/s • °C)', 'Metric (m/s • °C)'],
     ['Maritim (Bft / kn)', 'Marine (Bft / kn)'],
     ['Standard (km/h • °C)', 'Standard (km/h • °C)'],
-    ['Farb-Theme, Kachelgröße & Hintergrund', 'Color Theme, Tile Size & Background'],
+    ['Farb-Theme & Hintergrund', 'Color Theme & Background'],
     ['Auto (System)', 'Auto (System)'],
     ['Tageslicht (Hell)', 'Daylight (Light)'],
     ['Mitternacht (Dunkel)', 'Midnight (Dark)'],
@@ -1771,7 +1771,7 @@ helpBtn.onclick = () => { hM.m.style.display='flex'; if(window._getLang && windo
     'UV-Index': 'UV Index',
     '🌐 Online-Vorhersage (DWD)': '🌐 Online Forecast (DWD)',
     '📐 Allgemein & Design': '📐 General & Design',
-    '🧩 Widgets': '🧩 Widgets',
+    '🧩 Kacheln & Widgets': '🧩 Kacheln & Widgets',
     '📡 Station & Standort': '📡 Station & Standort',
     '📟 Live-Rohdaten': '📟 Live Raw Data',
     '🏆 Rekorde': '🏆 Records',
