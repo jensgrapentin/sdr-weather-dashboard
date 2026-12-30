@@ -658,7 +658,21 @@ helpBtn.onclick = () => { hM.m.style.display='flex'; if(window._getLang && windo
           const curLa = parseFloat(fLat.inp.value) || 53.81;
           const curLo = parseFloat(fLon.inp.value) || 13.76;
           if(!leafletMap){
+            mapWrap.style.width = '100%';
+            mapWrap.style.minHeight = '220px';
+            mapWrap.style.resize = 'vertical';
             leafletMap = L.map(mapWrap).setView([curLa, curLo], 11);
+            const modalCard = mapWrap.closest('.modal-card') || mapWrap.parentElement?.parentElement?.parentElement;
+            if (modalCard && window.ResizeObserver) {
+              new ResizeObserver(() => {
+                const mh = modalCard.clientHeight;
+                if (mh > 380) mapWrap.style.height = Math.max(220, mh - 310) + 'px';
+                if (leafletMap) leafletMap.invalidateSize();
+              }).observe(modalCard);
+            }
+            if (window.ResizeObserver) {
+              new ResizeObserver(() => { if (leafletMap) leafletMap.invalidateSize(); }).observe(mapWrap);
+            }
             L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
               attribution: '&copy; OpenStreetMap'
             }).addTo(leafletMap);
@@ -1576,6 +1590,58 @@ helpBtn.onclick = () => { hM.m.style.display='flex'; if(window._getLang && windo
     ['Metrisch (m/s • °C)', 'Metric (m/s • °C)'],
     ['Maritim (Bft / kn)', 'Marine (Bft / kn)'],
     ['Standard (km/h • °C)', 'Standard (km/h • °C)'],
+    ['Farb-Theme, Kachelgröße & Hintergrund', 'Color Theme, Tile Size & Background'],
+    ['Auto (System)', 'Auto (System)'],
+    ['Tageslicht (Hell)', 'Daylight (Light)'],
+    ['Mitternacht (Dunkel)', 'Midnight (Dark)'],
+    ['Nordlicht (Aurora)', 'Northern Lights (Aurora)'],
+    ['Smaragd-Wald', 'Emerald Forest'],
+    ['Tiefsee-Ozean', 'Deep Sea Ocean'],
+    ['Cyberpunk Neon', 'Cyberpunk Neon'],
+    ['Pastell-Nacht', 'Pastel Night'],
+    ['Bernstein-Terminal', 'Amber Terminal'],
+    ['Warmes Pergament', 'Warm Parchment'],
+    ['Zitronen-Sorbet', 'Lemon Sorbet'],
+    ['Kirschblüte', 'Cherry Blossom'],
+    ['Vanille-Minze', 'Vanilla Mint'],
+    ['Zuckerwatte-Himmel', 'Cotton Candy Sky'],
+    ['Pfirsich-Eis', 'Peach Ice'],
+    ['Blaubeer-Muffin', 'Blueberry Muffin'],
+    ['Honig-Wabe', 'Honeycomb'],
+    ['Flamingo-Strand', 'Flamingo Beach'],
+    ['Avocado-Toast', 'Avocado Toast'],
+    ['Cupcake-Creme', 'Cupcake Cream'],
+    ['Sanddüne', 'Sand Dune'],
+    ['Apfel-Schorle', 'Apple Spritzer'],
+    ['Galaxie-Nebel', 'Galaxy Nebula'],
+    ['Smaragd-Drache', 'Emerald Dragon'],
+    ['Lava-Magma', 'Lava Magma'],
+    ['Fledermaus-Höhle', 'Batcave'],
+    ['Auto: Tag-Theme', 'Auto: Day Theme'],
+    ['Auto: Nacht-Theme', 'Auto: Night Theme'],
+    ['Kachelgröße:', 'Tile Size:'],
+    ['Mittel (Standard)', 'Medium (Default)'],
+    ['Bild hochladen', 'Upload Image'],
+    ['Kein Hintergrund (Theme-Farbe)', 'No Background (Theme Color)'],
+    ['Verlauf: Abenddämmerung', 'Gradient: Twilight'],
+    ['Verlauf: Nordlicht', 'Gradient: Northern Lights'],
+    ['Verlauf: Tiefsee', 'Gradient: Deep Sea'],
+    ['Verlauf: Kosmos-Nebel', 'Gradient: Cosmic Nebula'],
+    ['Verlauf: Waldlichtung', 'Gradient: Forest Glade'],
+    ['Verlauf: Pfirsich-Sonne', 'Gradient: Peach Sun'],
+    ['Verlauf: Gletscher-Eis', 'Gradient: Glacier Ice'],
+    ['Verlauf: Vulkan-Glut', 'Gradient: Volcanic Glow'],
+    ['Verlauf: Kirschblüten-Traum', 'Gradient: Cherry Blossom Dream'],
+    ['Verlauf: Wüstendüne', 'Gradient: Desert Dune'],
+    ['Verlauf: Matrix-Nacht', 'Gradient: Matrix Night'],
+    ['Effekt: Statisch (kein Effekt)', 'Effect: Static (none)'],
+    ['Effekt: Sanfte Farb-Bewegung', 'Effect: Gentle Color Flow'],
+    ['Effekt: Schwebende Lichtpartikel', 'Effect: Floating Light Particles'],
+    ['Abdunklung', 'Dimming'],
+    ['Kachel- & Widget-Farben (optional)', 'Tile & Widget Colors (optional)'],
+    ['Schaltflächen-Hintergrund', 'Button Background'],
+    ['Schaltflächen-Text', 'Button Text'],
+    ['Standard (Design & Farben zurücksetzen)', 'Default (Reset Design & Colors)'],
     ['Farbschema (Theme)', 'Color Theme'],
     ['Auto (Tag/Nacht)', 'Auto (Day/Night)'],
     ['Dunkel', 'Dark'],
