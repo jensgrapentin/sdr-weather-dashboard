@@ -62,7 +62,6 @@ body.has-bg .topbar h1, body.has-bg .topbar .sub { color:#f8fafc!important; text
 .tabs button.active,.btn[style*="--btn-act"]{color:var(--acc-txt,#ffffff)!important}
 </style></head><body><div class="container">
 <div class="topbar"><div><h1>Wetterstation Bargischow</h1><div class="sub" id="sub">Bresser 6-in-1 • Lade...</div></div><div class="actions"><select class="btn" id="themeSel" onchange="setTheme(this.value)"><option value="auto">🌓 Auto (System)</option>
-<option value="custom_static">🎨 Individuell (Eigene Farben)</option>
 <option value="light">☀️ Tageslicht (Hell)</option>
 <option value="dark">🌙 Mitternacht (Dunkel)</option>
 <option value="nord">🌌 Nordlicht (Aurora)</option>
@@ -446,7 +445,7 @@ helpBtn.onclick = () => { hM.m.style.display='flex'; if(window._getLang && windo
     const sec = U.mkEl('div', 'margin-bottom:16px;padding:14px;border:1px solid var(--border);border-radius:12px;background:rgba(128,128,128,.05);display:flex;flex-direction:column;gap:10px');
     sec.appendChild(U.mkEl('div', 'font-weight:700;color:var(--accent)', '🎨 Farb-Theme & Hintergrund'));
 
-    const themes = [['auto','🌓 Auto (System)'], ['custom_static','🎨 Individuell (Eigene Farben)'], ...(window._LIGHT_THEMES||[]), ...(window._DARK_THEMES||[])];
+    const themes = [['auto','🌓 Auto (System)'], ...(window._LIGHT_THEMES||[]), ...(window._DARK_THEMES||[])];
     const selT = document.createElement('select'); selT.className = 'btn'; selT.style.width = '100%';
     themes.forEach(([v, l]) => { const o = document.createElement('option'); o.value = v; o.textContent = l; if (v === curT) o.selected = true; selT.appendChild(o); });
     sec.appendChild(selT);
@@ -527,20 +526,19 @@ helpBtn.onclick = () => { hM.m.style.display='flex'; if(window._getLang && windo
 
     // Kasten 2: Eigener Unterbereich für 3 individuelle Farb-Themes (Fest, Tag, Nacht) & 9 Elemente
     const cSec = U.mkEl('div', 'margin-bottom:16px;padding:14px;border:1px solid var(--border);border-radius:12px;background:rgba(128,128,128,.05);display:flex;flex-direction:column;gap:10px');
-    cSec.appendChild(U.mkEl('div', 'font-weight:700;color:var(--accent)', '🖌️ Individuelle Farben (Fest / Tag / Nacht)'));
+    cSec.appendChild(U.mkEl('div', 'font-weight:700;color:var(--accent)', '🖌️ Individuelle Farben (Tag- & Nacht-Theme)'));
 
-    let editMode = window._activeEffTheme === 'custom_night' ? 'night' : (window._activeEffTheme === 'custom_day' ? 'day' : 'static');
-    const modeRow = U.mkEl('div', 'display:grid;grid-template-columns:repeat(3,1fr);gap:6px');
-    const bStatMode = U.mkEl('button', 'justify-content:center;font-size:.8rem', '🎨 Festes Theme'); bStatMode.className = 'btn'; bStatMode.type = 'button';
+    let editMode = window._activeEffTheme === 'custom_night' ? 'night' : 'day';
+    const modeRow = U.mkEl('div', 'display:grid;grid-template-columns:1fr 1fr;gap:6px');
     const bDayMode = U.mkEl('button', 'justify-content:center;font-size:.8rem', '☀️ Tag-Theme'); bDayMode.className = 'btn'; bDayMode.type = 'button';
     const bNightMode = U.mkEl('button', 'justify-content:center;font-size:.8rem', '🌙 Nacht-Theme'); bNightMode.className = 'btn'; bNightMode.type = 'button';
-    modeRow.append(bStatMode, bDayMode, bNightMode);
+    modeRow.append(bDayMode, bNightMode);
     cSec.appendChild(modeRow);
 
     const cGrid = U.mkEl('div', 'display:grid;grid-template-columns:1fr 1fr;gap:8px');
     const allInputs = {};
     const updateModeBtns = () => {
-      [[bStatMode, 'static'], [bDayMode, 'day'], [bNightMode, 'night']].forEach(([btn, m]) => {
+      [[bDayMode, 'day'], [bNightMode, 'night']].forEach(([btn, m]) => {
         const act = editMode === m;
         btn.style.background = act ? 'var(--btn-act)' : '';
         btn.style.color = act ? 'var(--acc-txt,#ffffff)' : '';
@@ -575,13 +573,12 @@ helpBtn.onclick = () => { hM.m.style.display='flex'; if(window._getLang && windo
       autoBox.style.display = 'none';
       syncAll();
     };
-    bStatMode.onclick = () => activateSlot('static', 'custom_static');
     bDayMode.onclick = () => activateSlot('day', 'custom_day');
     bNightMode.onclick = () => activateSlot('night', 'custom_night');
 
     [
       ['bg', 'Seiten-Hintergrund'],
-      ['cardBg', 'Karten- & Fenster-Hintergrund'],
+      ['cardBg', 'Widget- & Fenster-Hintergrund'],
       ['cardTxt', 'Haupttext & Messwerte'],
       ['mutTxt', 'Neben- & Beschriftungstext'],
       ['btnBg', 'Dropdown- & Feld-Hintergrund'],
@@ -1619,7 +1616,7 @@ helpBtn.onclick = () => { hM.m.style.display='flex'; if(window._getLang && windo
     ['Einheiten-System', 'Unit System'],
     ['Allgemein', 'General'],
     ['Design', 'Design'],
-    ['Individuelle Farben (Fest / Tag / Nacht)', 'Custom Colors (Static / Day / Night)'],
+    ['Individuelle Farben (Tag- & Nacht-Theme)', 'Custom Colors (Day & Night Theme)'],
     ['Individuell (Eigene Farben)', 'Custom (Own Colors)'],
     ['Individuell (Eigene Tag-Farben)', 'Custom (Own Day Colors)'],
     ['Individuell (Eigene Nacht-Farben)', 'Custom (Own Night Colors)'],
@@ -1635,7 +1632,7 @@ helpBtn.onclick = () => { hM.m.style.display='flex'; if(window._getLang && windo
     ['Aktive Schaltflächen', 'Active Buttons'],
     ['Aktive Schaltflächen-Text', 'Active Button Text'],
     ['Farben (optional)', 'Colors (optional)'],
-    ['Karten- & Fenster-Hintergrund', 'Card & Window Background'],
+    ['Widget- & Fenster-Hintergrund', 'Card & Window Background'],
     ['Karten- & Fenster-Text', 'Card & Window Text'],
     ['Station & Standort', 'Station & Location'],
     ['Live-Rohdaten', 'Live Raw Data'],
@@ -2144,7 +2141,7 @@ helpBtn.onclick = () => { hM.m.style.display='flex'; if(window._getLang && windo
     ['Allgemein', 'General'],
     ['Design', 'Design'],
     ['Farben (optional)', 'Colors (optional)'],
-    ['Karten- & Fenster-Hintergrund', 'Card & Window Background'],
+    ['Widget- & Fenster-Hintergrund', 'Card & Window Background'],
     ['Karten- & Fenster-Text', 'Card & Window Text'],
     ['Station & Standort', 'Station & Location'],
     ['Station & Standort', 'Station & Standort'],
