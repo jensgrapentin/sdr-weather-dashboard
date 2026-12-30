@@ -415,7 +415,67 @@ helpBtn.onclick = () => { hM.m.style.display='flex'; if(window._getLang && windo
     };
     tBody.append(
       mkGrid('📐 Einheiten-System', [['metric','📏 Metrisch (m/s • °C)'],['nautical','⛵ Maritim (Bft / kn)'],['kmh','🚗 Standard (km/h • °C)'],['imperial','🇺🇸 Imperial (mph • °F)']], U.getUnit(), U.setUnit),
-      mkGrid('🎨 Farbschema (Theme)', [['auto','🌗 Auto (Tag/Nacht)'],['dark','🌙 Dunkel'],['light','☀️ Hell'],['nord','🌌 Nordlicht'],['sunset','🌅 Sonnenuntergang'],['oled','🖤 OLED Schwarz']], localStorage.getItem('wetter_theme')||'auto', v => { if(typeof setTheme==='function') setTheme(v); })
+      (() => {
+        const sec = U.mkEl('div', 'margin-bottom:16px;padding:14px;border:1px solid var(--border);border-radius:12px;background:rgba(128,128,128,.05);display:flex;flex-direction:column;gap:10px');
+        sec.appendChild(U.mkEl('div', 'font-weight:700;color:var(--accent)', '🎨 Farb-Theme, Hintergrund & Effekte'));
+        const themes = [
+          ['auto','🌓 Auto (System)'],['light','☀️ Tageslicht (Hell)'],['dark','🌙 Mitternacht (Dunkel)'],
+          ['nord','🌌 Nordlicht (Aurora)'],['forest','🌲 Smaragd-Wald'],['ocean','🌊 Tiefsee-Ozean'],
+          ['sunset','🌅 Sonnenuntergang'],['cyber','⚡ Cyberpunk Neon'],['dracula','🧛 Dracula'],
+          ['catppuccin','🐱 Pastell-Nacht'],['amber','📟 Bernstein-Terminal'],['paper','📜 Warmes Pergament'],
+          ['oled','🖤 OLED Schwarz'],['lemon','🍋 Zitronen-Sorbet'],['sakura','🌸 Kirschblüte'],
+          ['mint','🍦 Vanille-Minze'],['sky','☁️ Zuckerwatte-Himmel'],['peach','🍑 Pfirsich-Eis'],
+          ['berry','🫐 Blaubeer-Muffin'],['honey','🍯 Honig-Wabe'],['flamingo','🦩 Flamingo-Strand'],
+          ['avocado','🥑 Avocado-Toast'],['cupcake','🧁 Cupcake-Creme'],['sand','🏖️ Sanddüne'],
+          ['apple','🍏 Apfel-Schorle'],['galaxy','🪐 Galaxie-Nebel'],['dragon','🐉 Smaragd-Drache'],
+          ['lava','🌋 Lava-Magma'],['batcave','🦇 Fledermaus-Höhle']
+        ];
+        const selT = document.createElement('select'); selT.className = 'btn'; selT.style.width = '100%';
+        const curT = localStorage.getItem('wetter_theme') || 'auto';
+        themes.forEach(([v, l]) => { const o = document.createElement('option'); o.value = v; o.textContent = l; if (v === curT) o.selected = true; selT.appendChild(o); });
+        selT.onchange = () => { if (typeof setTheme === 'function') setTheme(selT.value); const topS = document.getElementById('themeSel'); if (topS) topS.value = selT.value; };
+        sec.appendChild(selT);
+
+        const bgCfg = window._getBgCfg ? window._getBgCfg() : {};
+        const r1 = U.mkEl('div', 'display:flex;gap:8px;flex-wrap:wrap;align-items:center');
+        const bUp = U.mkEl('button', '', '🖼️ Hintergrundbild hochladen'); bUp.className = 'btn'; bUp.type = 'button';
+        const fIn = document.createElement('input'); fIn.type = 'file'; fIn.accept = 'image/*'; fIn.hidden = true;
+        bUp.onclick = () => fIn.click();
+        fIn.onchange = e => {
+          const f = e.target.files && e.target.files[0]; if (!f) return;
+          const r = new FileReader(); r.onload = () => { if (window._saveBgCfg) { const c = window._getBgCfg(); c.img = r.result; c.grad = ''; window._saveBgCfg(c); } }; r.readAsDataURL(f);
+        };
+        const selG = document.createElement('select'); selG.className = 'btn'; selG.style.flex = '1';
+        [['','Kein Verlauf (Theme-Farbe)'],['grad1','Verlauf: Abenddämmerung'],['grad2','Verlauf: Nordlicht'],['grad3','Verlauf: Tiefsee'],['grad4','Verlauf: Kosmos-Nebel'],['grad5','Verlauf: Waldlichtung'],['grad6','Verlauf: Pfirsich-Sonne'],['grad7','Verlauf: Gletscher-Eis'],['grad8','Verlauf: Vulkan-Glut'],['grad9','Verlauf: Kirschblüten-Traum'],['grad10','Verlauf: Wüstendüne'],['grad11','Verlauf: Matrix-Nacht']].forEach(([v, l]) => {
+          const o = document.createElement('option'); o.value = v; o.textContent = l; if ((bgCfg.grad || '') === v) o.selected = true; selG.appendChild(o);
+        });
+        selG.onchange = () => { if (window._saveBgCfg) { const c = window._getBgCfg(); c.grad = selG.value; if (selG.value) c.img = ''; window._saveBgCfg(c); } };
+        r1.append(bUp, fIn, selG); sec.appendChild(r1);
+
+        const r2 = U.mkEl('div', 'display:flex;gap:8px;flex-wrap:wrap;align-items:center');
+        const selF = document.createElement('select'); selF.className = 'btn'; selF.style.flex = '1';
+        [['none','✨ Effekt: Statisch (kein Effekt)'],['flow','🌊 Effekt: Sanfte Farb-Bewegung'],['part','✨ Effekt: Schwebende Lichtpartikel']].forEach(([v, l]) => {
+          const o = document.createElement('option'); o.value = v; o.textContent = l; if ((bgCfg.fx || 'none') === v) o.selected = true; selF.appendChild(o);
+        });
+        selF.onchange = () => { if (window._saveBgCfg) { const c = window._getBgCfg(); c.fx = selF.value; window._saveBgCfg(c); } };
+        const lblD = U.mkEl('label', 'font-size:.82rem;color:var(--muted);display:flex;align-items:center;gap:6px', 'Abdunklung ');
+        const rngD = document.createElement('input'); rngD.type = 'range'; rngD.min = '0'; rngD.max = '75'; rngD.value = bgCfg.dim || '0';
+        rngD.oninput = () => { if (window._saveBgCfg) { const c = window._getBgCfg(); c.dim = rngD.value; window._saveBgCfg(c); } };
+        lblD.appendChild(rngD); r2.append(selF, lblD); sec.appendChild(r2);
+
+        const r3 = U.mkEl('div', 'display:flex;gap:10px;flex-wrap:wrap;align-items:center;justify-content:space-between;padding-top:6px;border-top:1px solid var(--border)');
+        const cols = U.mkEl('div', 'display:flex;gap:10px;flex-wrap:wrap;align-items:center;font-size:.8rem;color:var(--muted)');
+        [['cardBg','Kachel',bgCfg.cardBg||'#ffffff'],['cardTxt','Text',bgCfg.cardTxt||'#0f172a'],['accCol','Akzent',bgCfg.accCol||'#2563eb']].forEach(([k, lbl, def]) => {
+          const w = U.mkEl('label', 'display:flex;align-items:center;gap:4px', lbl + ' ');
+          const inp = document.createElement('input'); inp.type = 'color'; inp.value = def; inp.style.cssText = 'width:26px;height:24px;border:none;background:none;cursor:pointer';
+          inp.oninput = () => { if (window._saveBgCfg) { const c = window._getBgCfg(); c[k] = inp.value; window._saveBgCfg(c); } };
+          w.appendChild(inp); cols.appendChild(w);
+        });
+        const bRst = U.mkEl('button', '', '↺ Standard (Design & Größen)'); bRst.className = 'btn'; bRst.type = 'button';
+        bRst.onclick = () => { localStorage.removeItem('wetter_bg_cfg_v1'); localStorage.removeItem('wetter_widget_sizes_v2'); localStorage.removeItem('order_cards'); localStorage.removeItem('order_charts'); localStorage.setItem('wetter_theme', 'auto'); location.reload(); };
+        r3.append(cols, bRst); sec.appendChild(r3);
+        return sec;
+      })()
     );
 
   }
@@ -2015,8 +2075,8 @@ body.bg-flow{background-size:300% 300%!important;animation:bgFlowAnim 18s ease i
     grad10:'linear-gradient(135deg,#fef3c7,#fde68a,#f59e0b)',
     grad11:'linear-gradient(135deg,#022c22,#064e3b,#059669)'
   };
-  function getBgCfg(){try{return JSON.parse(localStorage.getItem(BG_KEY)||'{}');}catch(e){return {};}}
-  function saveBgCfg(c){localStorage.setItem(BG_KEY,JSON.stringify(c));applyBg();}
+  window._getBgCfg=function(){try{return JSON.parse(localStorage.getItem(BG_KEY)||'{}');}catch(e){return {};}}
+  window._saveBgCfg=function(c){localStorage.setItem(BG_KEY,JSON.stringify(c));applyBg();};
 
   let partAnim=null;
   function startParticles(on){
@@ -2043,7 +2103,11 @@ body.bg-flow{background-size:300% 300%!important;animation:bgFlowAnim 18s ease i
   }
 
   function applyBg(){
-    const c=getBgCfg();
+    const c=window._getBgCfg();
+    const rs=document.documentElement.style;
+    if(c.cardBg) rs.setProperty('--card',c.cardBg); else rs.removeProperty('--card');
+    if(c.cardTxt) rs.setProperty('--text',c.cardTxt); else rs.removeProperty('--text');
+    if(c.accCol){ rs.setProperty('--accent',c.accCol); rs.setProperty('--btn-act',c.accCol); } else { rs.removeProperty('--accent'); rs.removeProperty('--btn-act'); }
     document.body.classList.toggle('bg-flow',c.fx==='flow');
     startParticles(c.fx==='part');
     const ov=document.getElementById('bgOverlay');
@@ -2067,7 +2131,7 @@ body.bg-flow{background-size:300% 300%!important;animation:bgFlowAnim 18s ease i
     if(!cm || !cm.classList.contains('open')) return;
     const body=cm.querySelector('.modal-body')||cm.querySelector('.modal-card');
     if(!body || document.getElementById('hdDesignBox')) return;
-    const c=getBgCfg();
+    const c=window._getBgCfg();
     const box=document.createElement('div');
     box.id='hdDesignBox';
     box.style.cssText='margin-top:14px;padding:12px;border:1px solid var(--border);border-radius:10px;background:rgba(128,128,128,.06);display:flex;flex-direction:column;gap:8px';
@@ -2117,6 +2181,42 @@ body.bg-flow{background-size:300% 300%!important;animation:bgFlowAnim 18s ease i
   });
   obs.observe(document.body,{subtree:true,attributes:true,attributeFilter:['class']});
   window.addEventListener('DOMContentLoaded',applyBg);
+})();
+</script>
+<script>
+(function(){
+  function hookBox(box){
+    if(!box || box.dataset.dragHooked) return;
+    box.dataset.dragHooked='1';
+    box.style.resize='both';
+    box.style.overflow='auto';
+    box.style.maxWidth='none';
+    box.style.maxHeight='none';
+    const hdr=box.firstElementChild;
+    if(!hdr) return;
+    hdr.style.cursor='move';
+    hdr.style.userSelect='none';
+    let ox=0,oy=0,sx=0,sy=0,mv=false;
+    hdr.addEventListener('mousedown',e=>{
+      if(e.target.closest('button,input,select,a')) return;
+      mv=true; sx=e.clientX-ox; sy=e.clientY-oy; e.preventDefault();
+    });
+    window.addEventListener('mousemove',e=>{
+      if(!mv) return;
+      ox=e.clientX-sx; oy=e.clientY-sy;
+      box.style.transform=`translate(${ox}px,${oy}px)`;
+    });
+    window.addEventListener('mouseup',()=>{ mv=false; });
+  }
+  const mo=new MutationObserver(()=>{
+    document.querySelectorAll('.modal-card, #modal > div, [id$="Modal"] > div, [id$="Ov"] > div').forEach(el=>{
+      if(el.offsetWidth>250 && el.offsetHeight>150) hookBox(el);
+    });
+  });
+  mo.observe(document.body,{childList:true,subtree:true,attributes:true,attributeFilter:['style','class']});
+  window.addEventListener('DOMContentLoaded',()=>{
+    document.querySelectorAll('.modal-card, #modal > div').forEach(hookBox);
+  });
 })();
 </script>
 </body>
