@@ -66,6 +66,18 @@ input[type="range"]{-webkit-appearance:none;-moz-appearance:none;appearance:none
 input[type="range"]::-moz-range-thumb{background:var(--accent)!important;border:none!important;border-radius:50%!important;width:14px!important;height:14px!important;cursor:pointer}
 input[type="range"]::-moz-range-progress{background:var(--accent)!important;border-radius:99px!important;height:5px!important}
 input[type="range"]::-moz-range-track{background:var(--border)!important;border-radius:99px!important;height:5px!important}
+.csel-wrap{position:relative;display:inline-flex;align-items:center}
+.csel-btn{box-sizing:border-box;width:100%;display:flex;align-items:center;justify-content:space-between;gap:8px;padding:7px 11px;border-radius:8px;border:1px solid var(--border);background:var(--btn,var(--card));color:var(--text);font-size:.86rem;font-weight:600;cursor:pointer;text-align:left}
+.csel-btn:hover,.csel-btn:focus{border-color:var(--accent);outline:none}
+.csel-list{display:none;position:fixed;max-height:260px;overflow-y:auto;background:var(--card);color:var(--text);border:1px solid var(--border);border-radius:10px;padding:4px;z-index:9999;box-shadow:0 12px 28px rgba(0,0,0,.55)}
+.csel-list.open{display:flex;flex-direction:column;gap:2px}
+.csel-item{padding:6px 10px;border-radius:6px;font-size:.86rem;cursor:pointer;white-space:nowrap}
+.csel-item:hover{background:var(--hov,rgba(128,128,128,.18));color:var(--accent)}
+.csel-item.act{background:var(--accent);color:#fff;font-weight:600}
+input[type="range"]{-webkit-appearance:none;appearance:none;height:6px;padding:0!important;border:none!important;background:var(--border);border-radius:4px;outline:none;cursor:pointer}
+input[type="range"]::-webkit-slider-thumb{-webkit-appearance:none;appearance:none;width:16px;height:16px;border-radius:50%;background:var(--accent);cursor:pointer;border:2px solid var(--card);box-shadow:0 1px 4px rgba(0,0,0,.4)}
+input[type="range"]::-moz-range-thumb{width:16px;height:16px;border-radius:50%;background:var(--accent);cursor:pointer;border:2px solid var(--card);box-shadow:0 1px 4px rgba(0,0,0,.4)}
+.topbar .csel-wrap,.actions .csel-wrap{display:none!important}
 </style></head><body><div class="container">
 <div class="topbar"><div><h1>Wetterstation Bargischow</h1><div class="sub" id="sub">Bresser 6-in-1 • Lade...</div></div><div class="actions"><select class="btn" id="themeSel" onchange="setTheme(this.value)"><option value="auto">🌓 Auto (System)</option>
 <option value="light">☀️ Tageslicht (Hell)</option>
@@ -2372,6 +2384,18 @@ body.bg-flow{background-size:300% 300%!important;animation:bgFlowAnim 18s ease i
 #bgOverlay{position:fixed;inset:0;pointer-events:none;z-index:-2;background:#000;opacity:0;transition:opacity .25s}
 #bgPartCanvas{position:fixed;inset:0;pointer-events:none;z-index:-1}
 .card,.chart-box,.forecast{backdrop-filter:blur(6px)}
+.csel-wrap{position:relative;display:inline-flex;align-items:center}
+.csel-btn{box-sizing:border-box;width:100%;display:flex;align-items:center;justify-content:space-between;gap:8px;padding:7px 11px;border-radius:8px;border:1px solid var(--border);background:var(--btn,var(--card));color:var(--text);font-size:.86rem;font-weight:600;cursor:pointer;text-align:left}
+.csel-btn:hover,.csel-btn:focus{border-color:var(--accent);outline:none}
+.csel-list{display:none;position:fixed;max-height:260px;overflow-y:auto;background:var(--card);color:var(--text);border:1px solid var(--border);border-radius:10px;padding:4px;z-index:9999;box-shadow:0 12px 28px rgba(0,0,0,.55)}
+.csel-list.open{display:flex;flex-direction:column;gap:2px}
+.csel-item{padding:6px 10px;border-radius:6px;font-size:.86rem;cursor:pointer;white-space:nowrap}
+.csel-item:hover{background:var(--hov,rgba(128,128,128,.18));color:var(--accent)}
+.csel-item.act{background:var(--accent);color:#fff;font-weight:600}
+input[type="range"]{-webkit-appearance:none;appearance:none;height:6px;padding:0!important;border:none!important;background:var(--border);border-radius:4px;outline:none;cursor:pointer}
+input[type="range"]::-webkit-slider-thumb{-webkit-appearance:none;appearance:none;width:16px;height:16px;border-radius:50%;background:var(--accent);cursor:pointer;border:2px solid var(--card);box-shadow:0 1px 4px rgba(0,0,0,.4)}
+input[type="range"]::-moz-range-thumb{width:16px;height:16px;border-radius:50%;background:var(--accent);cursor:pointer;border:2px solid var(--card);box-shadow:0 1px 4px rgba(0,0,0,.4)}
+.topbar .csel-wrap,.actions .csel-wrap{display:none!important}
 </style>
 <div id="bgOverlay"></div><canvas id="bgPartCanvas"></canvas>
 <script>
@@ -2585,6 +2609,66 @@ body.bg-flow{background-size:300% 300%!important;animation:bgFlowAnim 18s ease i
     document.querySelectorAll('.modal-card, #modal > div').forEach(hookBox);
   });
 })();
+</script>
+<script>
+function enhanceWetterSelects(){
+  document.querySelectorAll("select").forEach(sel=>{
+    if(sel.dataset.csel)return;
+    sel.dataset.csel="1";
+    const wrap=document.createElement("div");
+    wrap.className="csel-wrap";
+    if(sel.style.width)wrap.style.width=sel.style.width;
+    if(sel.style.flex)wrap.style.flex=sel.style.flex;
+    sel.parentNode.insertBefore(wrap,sel);
+    wrap.appendChild(sel);
+    sel.style.setProperty("display","none","important");
+    const btn=document.createElement("button");
+    btn.type="button";btn.className="csel-btn";
+    const lbl=document.createElement("span");lbl.style.cssText="overflow:hidden;text-overflow:ellipsis;white-space:nowrap";
+    const arr=document.createElement("span");arr.textContent="▼";arr.style.cssText="font-size:.65rem;opacity:.75;flex-shrink:0";
+    btn.append(lbl,arr);wrap.appendChild(btn);
+    const list=document.createElement("div");list.className="csel-list";document.body.appendChild(list);
+    const sync=()=>{const o=sel.options[sel.selectedIndex];lbl.textContent=o?o.textContent:"...";};
+    sync();
+    sel._cselSync=sync;
+    btn.onclick=e=>{
+      e.stopPropagation();
+      const wasOpen=list.classList.contains("open");
+      document.querySelectorAll(".csel-list.open").forEach(x=>x.classList.remove("open"));
+      if(wasOpen)return;
+      list.innerHTML="";
+      [...sel.options].forEach((o,idx)=>{
+        if(o.hidden||o.disabled)return;
+        const it=document.createElement("div");
+        it.className="csel-item"+(idx===sel.selectedIndex?" act":"");
+        it.textContent=o.textContent;
+        it.onclick=ev=>{
+          ev.stopPropagation();
+          sel.selectedIndex=idx;
+          sync();
+          list.classList.remove("open");
+          sel.dispatchEvent(new Event("change",{bubbles:true}));
+        };
+        list.appendChild(it);
+      });
+      const r=btn.getBoundingClientRect();
+      list.style.left=r.left+"px";
+      list.style.minWidth=r.width+"px";
+      list.style.top=(r.bottom+4)+"px";
+      list.classList.add("open");
+      const lr=list.getBoundingClientRect();
+      if(lr.bottom>window.innerHeight-8)list.style.top=Math.max(8,r.top-lr.height-4)+"px";
+    };
+  });
+}
+document.addEventListener("click",()=>document.querySelectorAll(".csel-list.open").forEach(x=>x.classList.remove("open")));
+document.addEventListener("DOMContentLoaded",enhanceWetterSelects);
+setTimeout(enhanceWetterSelects,100);
+setInterval(()=>{enhanceWetterSelects();document.querySelectorAll('input[type="range"]').forEach(r=>{
+  if(r.dataset.rfill)return;r.dataset.rfill="1";
+  const u=()=>{const min=+r.min||0,max=+r.max||100,v=+r.value||0,p=((v-min)*100)/(max-min);r.style.background=`linear-gradient(to right,var(--accent) ${p}%,var(--border) ${p}%)`;};
+  u();r.addEventListener("input",u);
+});document.querySelectorAll("select[data-csel]").forEach(s=>{if(s._cselSync)s._cselSync();});},400);
 </script>
 </body>
 
