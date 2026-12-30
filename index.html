@@ -2548,6 +2548,18 @@ body.bg-flow{background-size:300% 300%!important;animation:bgFlowAnim 18s ease i
     box.style.overflow='auto';
     box.style.maxWidth='none';
     box.style.maxHeight='none';
+    const wKey = 'wetter_win_sz_' + (box.parentElement && box.parentElement.id ? box.parentElement.id : 'main');
+    try {
+      const saved = JSON.parse(localStorage.getItem(wKey) || 'null');
+      if (saved && saved.w && saved.h) { box.style.width = saved.w + 'px'; box.style.height = saved.h + 'px'; }
+    } catch(e) {}
+    if (window.ResizeObserver) {
+      new ResizeObserver(() => {
+        if (box.offsetWidth > 260 && box.offsetHeight > 160) {
+          localStorage.setItem(wKey, JSON.stringify({ w: box.offsetWidth, h: box.offsetHeight }));
+        }
+      }).observe(box);
+    }
     const hdr=box.firstElementChild;
     if(!hdr) return;
     hdr.style.cursor='move';
