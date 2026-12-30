@@ -57,13 +57,6 @@ body.size-lg #cardGrid .val{font-size:1.95rem!important}
 .tabs button.active{color:var(--acc-txt,#ffffff)!important}
 
 body.has-bg .topbar h1, body.has-bg .topbar .sub { color:#f8fafc!important; text-shadow:0 1px 5px rgba(0,0,0,.8)!important; }
-
-button.btn:not([style*='--btn-act']),a.btn{background-color:var(--card)!important;color:var(--text)!important}
-select,select.btn,input[type='text'],input[type='number'],input[type='password'],input[type='email'],input[type='url']{background-color:var(--btn)!important;color:var(--btn-txt,var(--text))!important;border-color:var(--border)!important;-webkit-appearance:none;-moz-appearance:none;appearance:none;padding-right:26px!important;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://w3.org' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%2364748b' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'%3E%3C/polyline%3E%3C/svg%3E")!important;background-repeat:no-repeat!important;background-position:right 8px center!important}
-input[type='text'],input[type='number'],input[type='password'],input[type='email'],input[type='url']{background-image:none!important;padding-right:10px!important}
-select option{background-color:var(--btn)!important;color:var(--btn-txt,var(--text))!important}
-.btn[style*='--btn-act'],.tabs button.active{background:var(--btn-act)!important;color:var(--acc-txt,#ffffff)!important}
-.tabs button.active,.btn[style*="--btn-act"]{color:var(--acc-txt,#ffffff)!important}
 </style></head><body><div class="container">
 <div class="topbar"><div><h1>Wetterstation Bargischow</h1><div class="sub" id="sub">Bresser 6-in-1 • Lade...</div></div><div class="actions"><select class="btn" id="themeSel" onchange="setTheme(this.value)"><option value="auto">🌓 Auto (System)</option>
 <option value="light">☀️ Tageslicht (Hell)</option>
@@ -528,93 +521,35 @@ helpBtn.onclick = () => { hM.m.style.display='flex'; if(window._getLang && windo
     lblD.appendChild(rngD); r2.append(selF, lblD); sec.appendChild(r2);
     tBody.appendChild(sec);
 
-    // Kasten 2: Eigener Unterbereich für 3 individuelle Farb-Themes (Fest, Tag, Nacht) & 9 Elemente
+    // Kasten 2: Eigener Unterbereich Farben (alle 4 Farbwähler + Reset)
     const cSec = U.mkEl('div', 'margin-bottom:16px;padding:14px;border:1px solid var(--border);border-radius:12px;background:rgba(128,128,128,.05);display:flex;flex-direction:column;gap:10px');
-    cSec.appendChild(U.mkEl('div', 'font-weight:700;color:var(--accent)', '🖌️ Individuelle Farben (Tag- & Nacht-Theme)'));
-
-    let editMode = window._activeEffTheme === 'custom_night' ? 'night' : 'day';
-    const modeRow = U.mkEl('div', 'display:grid;grid-template-columns:1fr 1fr;gap:6px');
-    const bDayMode = U.mkEl('button', 'justify-content:center;font-size:.8rem', '☀️ Tag-Theme'); bDayMode.className = 'btn'; bDayMode.type = 'button';
-    const bNightMode = U.mkEl('button', 'justify-content:center;font-size:.8rem', '🌙 Nacht-Theme'); bNightMode.className = 'btn'; bNightMode.type = 'button';
-    modeRow.append(bDayMode, bNightMode);
-    cSec.appendChild(modeRow);
-
+    cSec.appendChild(U.mkEl('div', 'font-weight:700;color:var(--accent)', '🖌️ Farben (optional)'));
     const cGrid = U.mkEl('div', 'display:grid;grid-template-columns:1fr 1fr;gap:8px');
     const allInputs = {};
-    const updateModeBtns = () => {
-      [[bDayMode, 'day'], [bNightMode, 'night']].forEach(([btn, m]) => {
-        const act = editMode === m;
-        btn.style.background = act ? 'var(--btn-act)' : '';
-        btn.style.color = act ? 'var(--acc-txt,#ffffff)' : '';
-        btn.style.borderColor = act ? 'var(--accent)' : '';
-      });
+    const normH = v => {
+      v = (v || '').trim();
+      if (/^#[0-9a-fA-F]{6}$/.test(v)) return v;
+      const m = v.match(/\d+/g);
+      return (m && m.length >= 3) ? '#' + m.slice(0,3).map(n => (+n).toString(16).padStart(2,'0')).join('') : '#ffffff';
     };
     const syncAll = () => {
-      updateModeBtns();
       const cur = window._getBgCfg ? window._getBgCfg() : {};
-      const pal = editMode === 'static' ? (cur.staticPal || {}) : (editMode === 'day' ? (cur.dayPal || {}) : (cur.nightPal || {}));
-      const isDark = editMode === 'night';
-      const defs = {
-        bg: isDark ? '#0f172a' : '#f1f5f9',
-        cardBg: isDark ? '#1e293b' : '#ffffff',
-        cardTxt: isDark ? '#f1f5f9' : '#0f172a',
-        mutTxt: isDark ? '#94a3b8' : '#64748b',
-        btnBg: isDark ? '#1e293b' : '#ffffff',
-        btnTxt: isDark ? '#f1f5f9' : '#0f172a',
-        brdCol: isDark ? '#334155' : '#cbd5e1',
-        accCol: isDark ? '#3b82f6' : '#2563eb',
-        accTxt: '#ffffff'
-      };
-      Object.keys(defs).forEach(k => { if (allInputs[k]) allInputs[k].value = pal[k] || defs[k]; });
+      const cs = getComputedStyle(document.documentElement);
+      if (allInputs.cardBg) allInputs.cardBg.value = cur.cardBg || normH(cs.getPropertyValue('--card')) || '#ffffff';
+      if (allInputs.cardTxt) allInputs.cardTxt.value = cur.cardTxt || normH(cs.getPropertyValue('--text')) || '#0f172a';
+      if (allInputs.accCol) allInputs.accCol.value = cur.accCol || normH(cs.getPropertyValue('--accent')) || '#2563eb';
+      if (allInputs.accTxt) allInputs.accTxt.value = cur.accTxt || (cs.getPropertyValue('--acc-txt').trim() ? normH(cs.getPropertyValue('--acc-txt')) : '#ffffff');
     };
-    window._syncColorPickers = syncAll;
-
-    const activateSlot = (mode, themeId) => {
-      editMode = mode;
-      if (window.setTheme) window.setTheme(themeId);
-      selT.value = themeId;
-      const topS = document.getElementById('themeSel'); if (topS) topS.value = themeId;
-      autoBox.style.display = 'none';
-      syncAll();
-    };
-    bDayMode.onclick = () => activateSlot('day', 'custom_day');
-    bNightMode.onclick = () => activateSlot('night', 'custom_night');
-
+    window._syncColorPickers = syncAll; window._syncBtnPickers = syncAll;
     [
-      ['bg', 'Seiten-Hintergrund'],
-      ['cardBg', 'Widget- & Fenster-Hintergrund'],
-      ['cardTxt', 'Haupttext & Messwerte'],
-      ['mutTxt', 'Neben- & Beschriftungstext'],
-      ['btnBg', 'Dropdown- & Feld-Hintergrund'],
-      ['btnTxt', 'Dropdown- & Feld-Text'],
-      ['brdCol', 'Rahmen & Trennlinien'],
-      ['accCol', 'Aktive Schaltflächen'],
-      ['accTxt', 'Aktive Schaltflächen-Text']
+      ['cardBg', 'Karten- & Fenster-Hintergrund'],
+      ['cardTxt', 'Karten- & Fenster-Text'],
+      ['accCol', 'Schaltflächen-Hintergrund'],
+      ['accTxt', 'Schaltflächen-Text']
     ].forEach(([k, lbl]) => {
-      const row = U.mkEl('label', 'display:flex;justify-content:space-between;align-items:center;font-size:.8rem;color:var(--text);background:var(--card);padding:4px 8px;border-radius:6px;border:1px solid var(--border)', lbl);
-      const inp = document.createElement('input'); inp.type = 'color'; inp.style.cssText = 'width:34px;height:22px;border:none;background:none;cursor:pointer';
-      inp.oninput = () => {
-        const c = window._getBgCfg();
-        const palKey = editMode === 'static' ? 'staticPal' : (editMode === 'day' ? 'dayPal' : 'nightPal');
-        c[palKey] = c[palKey] || {};
-        c[palKey][k] = inp.value;
-        if (editMode === 'static') {
-          window._saveBgCfg(c);
-          if (window.setTheme) window.setTheme('custom_static');
-          selT.value = 'custom_static'; autoBox.style.display = 'none';
-        } else {
-          const targetTheme = editMode === 'day' ? 'custom_day' : 'custom_night';
-          if ((localStorage.getItem('wetter_theme') || 'auto') === 'auto') {
-            if (editMode === 'day') c.autoDay = 'custom_day'; else c.autoNight = 'custom_night';
-            window._saveBgCfg(c);
-            if (window.setTheme) window.setTheme('auto');
-          } else {
-            window._saveBgCfg(c);
-            if (window.setTheme) window.setTheme(targetTheme);
-            selT.value = targetTheme;
-          }
-        }
-      };
+      const row = U.mkEl('label', 'display:flex;justify-content:space-between;align-items:center;font-size:.82rem;color:var(--muted);background:var(--bg);padding:4px 8px;border-radius:6px;border:1px solid var(--border)', lbl);
+      const inp = document.createElement('input'); inp.type = 'color'; inp.style.cssText = 'width:36px;height:24px;border:none;background:none;cursor:pointer';
+      inp.oninput = () => { const c = window._getBgCfg(); c[k] = inp.value; window._saveBgCfg(c); };
       allInputs[k] = inp; row.appendChild(inp); cGrid.appendChild(row);
     });
     syncAll(); cSec.appendChild(cGrid);
@@ -633,7 +568,7 @@ helpBtn.onclick = () => { hM.m.style.display='flex'; if(window._getLang && windo
       sec.appendChild(U.mkEl('div', 'font-weight:700;color:var(--accent)', '📐 Widget-Größe'));
         // Kachelgröße (Klein / Mittel / Groß – komplett überlappungsfrei)
         const szRow = U.mkEl('div', 'display:flex;gap:8px;align-items:center');
-        szRow.appendChild(U.mkEl('span', 'font-size:.82rem;color:var(--muted)', '📐 Widget-Größe:'));
+        szRow.appendChild(U.mkEl('span', 'font-size:.82rem;color:var(--muted)', '📐 Kachelgröße:'));
         const selSz = document.createElement('select'); selSz.className = 'btn'; selSz.style.flex = '1';
         [['sm','Klein'],['md','Mittel (Standard)'],['lg','Groß']].forEach(([v, l]) => {
           const o = document.createElement('option'); o.value = v; o.textContent = l; if ((bgCfg.tileSize || 'md') === v) o.selected = true; selSz.appendChild(o);
@@ -1620,23 +1555,8 @@ helpBtn.onclick = () => { hM.m.style.display='flex'; if(window._getLang && windo
     ['Einheiten-System', 'Unit System'],
     ['Allgemein', 'General'],
     ['Design', 'Design'],
-    ['Individuelle Farben (Tag- & Nacht-Theme)', 'Custom Colors (Day & Night Theme)'],
-    ['Individuell (Eigene Farben)', 'Custom (Own Colors)'],
-    ['Individuell (Eigene Tag-Farben)', 'Custom (Own Day Colors)'],
-    ['Individuell (Eigene Nacht-Farben)', 'Custom (Own Night Colors)'],
-    ['Festes Theme', 'Static Theme'],
-    ['Tag-Theme', 'Day Theme'],
-    ['Nacht-Theme', 'Night Theme'],
-    ['Seiten-Hintergrund', 'Page Background'],
-    ['Haupttext & Messwerte', 'Main Text & Values'],
-    ['Neben- & Beschriftungstext', 'Secondary & Label Text'],
-    ['Dropdown- & Feld-Hintergrund', 'Dropdown & Input Background'],
-    ['Dropdown- & Feld-Text', 'Dropdown & Input Text'],
-    ['Rahmen & Trennlinien', 'Borders & Dividers'],
-    ['Aktive Schaltflächen', 'Active Buttons'],
-    ['Aktive Schaltflächen-Text', 'Active Button Text'],
     ['Farben (optional)', 'Colors (optional)'],
-    ['Widget- & Fenster-Hintergrund', 'Card & Window Background'],
+    ['Karten- & Fenster-Hintergrund', 'Card & Window Background'],
     ['Karten- & Fenster-Text', 'Card & Window Text'],
     ['Station & Standort', 'Station & Location'],
     ['Live-Rohdaten', 'Live Raw Data'],
@@ -1723,7 +1643,7 @@ helpBtn.onclick = () => { hM.m.style.display='flex'; if(window._getLang && windo
     ['Fledermaus-Höhle', 'Batcave'],
     ['Auto: Tag-Theme', 'Auto: Day Theme'],
     ['Auto: Nacht-Theme', 'Auto: Night Theme'],
-    ['Widget-Größe:', 'Widget Size:'],
+    ['Kachelgröße:', 'Tile Size:'],
     ['Mittel (Standard)', 'Medium (Default)'],
     ['Bild hochladen', 'Upload Image'],
     ['Kein Hintergrund (Theme-Farbe)', 'No Background (Theme Color)'],
@@ -2145,7 +2065,7 @@ helpBtn.onclick = () => { hM.m.style.display='flex'; if(window._getLang && windo
     ['Allgemein', 'General'],
     ['Design', 'Design'],
     ['Farben (optional)', 'Colors (optional)'],
-    ['Widget- & Fenster-Hintergrund', 'Card & Window Background'],
+    ['Karten- & Fenster-Hintergrund', 'Card & Window Background'],
     ['Karten- & Fenster-Text', 'Card & Window Text'],
     ['Station & Standort', 'Station & Location'],
     ['Station & Standort', 'Station & Standort'],
@@ -2304,8 +2224,8 @@ body.bg-flow{background-size:300% 300%!important;animation:bgFlowAnim 18s ease i
     grad11:'linear-gradient(135deg,#022c22,#064e3b,#059669)'
   };
 
-  const LIGHT_THEMES=[['custom_day','🎨 Individuell (Eigene Tag-Farben)'],['light','☀️ Tageslicht (Hell)'],['paper','📜 Warmes Pergament'],['lemon','🍋 Zitronen-Sorbet'],['sakura','🌸 Kirschblüte'],['mint','🍦 Vanille-Minze'],['sky','☁️ Zuckerwatte-Himmel'],['peach','🍑 Pfirsich-Eis'],['berry','🫐 Blaubeer-Muffin'],['honey','🍯 Honig-Wabe'],['flamingo','🦩 Flamingo-Strand'],['avocado','🥑 Avocado-Toast'],['cupcake','🧁 Cupcake-Creme'],['sand','🏖️ Sanddüne'],['apple','🍏 Apfel-Schorle']];
-  const DARK_THEMES=[['custom_night','🎨 Individuell (Eigene Nacht-Farben)'],['dark','🌙 Mitternacht (Dunkel)'],['nord','🌌 Nordlicht (Aurora)'],['forest','🌲 Smaragd-Wald'],['ocean','🌊 Tiefsee-Ozean'],['sunset','🌅 Sonnenuntergang'],['cyber','⚡ Cyberpunk Neon'],['dracula','🧛 Dracula'],['catppuccin','🐱 Pastell-Nacht'],['amber','📟 Bernstein-Terminal'],['oled','🖤 OLED Schwarz'],['galaxy','🪐 Galaxie-Nebel'],['dragon','🐉 Smaragd-Drache'],['lava','🌋 Lava-Magma'],['batcave','🦇 Fledermaus-Höhle']];
+  const LIGHT_THEMES=[['light','☀️ Tageslicht (Hell)'],['paper','📜 Warmes Pergament'],['lemon','🍋 Zitronen-Sorbet'],['sakura','🌸 Kirschblüte'],['mint','🍦 Vanille-Minze'],['sky','☁️ Zuckerwatte-Himmel'],['peach','🍑 Pfirsich-Eis'],['berry','🫐 Blaubeer-Muffin'],['honey','🍯 Honig-Wabe'],['flamingo','🦩 Flamingo-Strand'],['avocado','🥑 Avocado-Toast'],['cupcake','🧁 Cupcake-Creme'],['sand','🏖️ Sanddüne'],['apple','🍏 Apfel-Schorle']];
+  const DARK_THEMES=[['dark','🌙 Mitternacht (Dunkel)'],['nord','🌌 Nordlicht (Aurora)'],['forest','🌲 Smaragd-Wald'],['ocean','🌊 Tiefsee-Ozean'],['sunset','🌅 Sonnenuntergang'],['cyber','⚡ Cyberpunk Neon'],['dracula','🧛 Dracula'],['catppuccin','🐱 Pastell-Nacht'],['amber','📟 Bernstein-Terminal'],['oled','🖤 OLED Schwarz'],['galaxy','🪐 Galaxie-Nebel'],['dragon','🐉 Smaragd-Drache'],['lava','🌋 Lava-Magma'],['batcave','🦇 Fledermaus-Höhle']];
   window._LIGHT_THEMES=LIGHT_THEMES; window._DARK_THEMES=DARK_THEMES;
 
   const origSetTheme=window.setTheme;
@@ -2319,11 +2239,7 @@ body.bg-flow{background-size:300% 300%!important;animation:bgFlowAnim 18s ease i
       const isDay=(h>=6 && h<19);
       eff=isDay?(c.autoDay||'light'):(c.autoNight||'dark');
     }
-    window._activeEffTheme = eff;
-    const baseDomTheme = (eff==='custom_day'||eff==='custom_static') ? 'light' : (eff==='custom_night' ? 'dark' : eff);
-    document.documentElement.setAttribute('data-theme', baseDomTheme);
-    if(window._applyCustomPalette) window._applyCustomPalette();
-    if(window._syncColorPickers) setTimeout(window._syncColorPickers, 20); if(typeof cT!=='undefined'){const cs=getComputedStyle(document.documentElement),tk=cs.getPropertyValue('--muted').trim(),lg=cs.getPropertyValue('--text').trim();[cT,cW,cR,window.cU].forEach(ch=>{if(ch){if(ch.options.plugins&&ch.options.plugins.legend&&ch.options.plugins.legend.labels)ch.options.plugins.legend.labels.color=lg;Object.values(ch.options.scales||{}).forEach(sc=>{if(sc.ticks)sc.ticks.color=tk;});ch.update('none');}});}
+    document.documentElement.setAttribute('data-theme',eff); if(window._syncColorPickers) setTimeout(window._syncColorPickers, 20); if(window._syncBtnPickers) setTimeout(window._syncBtnPickers, 20);
   };
 
   window._getBgCfg=function(){try{return JSON.parse(localStorage.getItem(BG_KEY)||'{}');}catch(e){return {};}}
@@ -2359,15 +2275,10 @@ body.bg-flow{background-size:300% 300%!important;animation:bgFlowAnim 18s ease i
     document.body.classList.remove('size-sm','size-md','size-lg');
     document.body.classList.add('size-'+(c.tileSize||'md'));
     const rs=document.documentElement.style;
-    window._applyCustomPalette = function(){
-      const cfg = window._getBgCfg();
-      const eff = window._activeEffTheme || document.documentElement.getAttribute('data-theme') || 'light';
-      const pal = eff === 'custom_static' ? (cfg.staticPal || {}) : (eff === 'custom_day' ? (cfg.dayPal || {}) : (eff === 'custom_night' ? (cfg.nightPal || {}) : {}));
-      const map = {bg:'--bg', cardBg:'--card', cardTxt:'--text', mutTxt:'--muted', btnBg:'--btn', btnTxt:'--btn-txt', brdCol:'--border', accTxt:'--acc-txt'};
-      Object.entries(map).forEach(([k, cssVar]) => { if(pal[k]) rs.setProperty(cssVar, pal[k]); else rs.removeProperty(cssVar); });
-      if(pal.accCol){ rs.setProperty('--accent', pal.accCol); rs.setProperty('--btn-act', pal.accCol); } else { rs.removeProperty('--accent'); rs.removeProperty('--btn-act'); }
-    };
-    window._applyCustomPalette();
+    if(c.cardBg) rs.setProperty('--card',c.cardBg); else rs.removeProperty('--card');
+    if(c.cardTxt) rs.setProperty('--text',c.cardTxt); else rs.removeProperty('--text');
+    if(c.accCol){ rs.setProperty('--accent',c.accCol); rs.setProperty('--btn-act',c.accCol); } else { rs.removeProperty('--accent'); rs.removeProperty('--btn-act'); }
+    if(c.accTxt) rs.setProperty('--acc-txt',c.accTxt); else rs.removeProperty('--acc-txt');
     if((localStorage.getItem('wetter_theme')||'auto')==='auto' && window.setTheme) window.setTheme('auto');
     document.body.classList.toggle('bg-flow',c.fx==='flow');
     startParticles(c.fx==='part');
