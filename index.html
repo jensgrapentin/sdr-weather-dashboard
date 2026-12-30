@@ -58,7 +58,7 @@ body.size-lg #cardGrid .val{font-size:1.95rem!important}
 
 body.has-bg .topbar h1, body.has-bg .topbar .sub { color:#f8fafc!important; text-shadow:0 1px 5px rgba(0,0,0,.8)!important; }
 
-.btn,select.btn,input.btn,input[type='text'],input[type='number'],input[type='password'],select{background-color:var(--btn)!important;color:var(--btn-txt,var(--text))!important} select option{background-color:var(--btn)!important;color:var(--btn-txt,var(--text))!important}
+.btn:not([style*='--btn-act']),select.btn,input.btn,input[type='text'],input[type='number'],input[type='password'],select{background-color:var(--btn);color:var(--btn-txt,var(--text))} select option{background-color:var(--btn)!important;color:var(--btn-txt,var(--text))!important} .btn[style*='--btn-act'],.tabs button.active{background:var(--btn-act)!important;color:var(--acc-txt,#ffffff)!important}
 .tabs button.active,.btn[style*="--btn-act"]{color:var(--acc-txt,#ffffff)!important}
 </style></head><body><div class="container">
 <div class="topbar"><div><h1>Wetterstation Bargischow</h1><div class="sub" id="sub">Bresser 6-in-1 • Lade...</div></div><div class="actions"><select class="btn" id="themeSel" onchange="setTheme(this.value)"><option value="auto">🌓 Auto (System)</option>
@@ -616,7 +616,7 @@ helpBtn.onclick = () => { hM.m.style.display='flex'; if(window._getLang && windo
     syncAll(); cSec.appendChild(cGrid);
 
     const bRst = U.mkEl('button', 'align-self:flex-end', '↺ Standard (Design & Farben zurücksetzen)'); bRst.className = 'btn'; bRst.type = 'button';
-    bRst.onclick = () => { localStorage.removeItem('wetter_bg_cfg_v1'); localStorage.setItem('wetter_theme', 'auto'); location.reload(); };
+    bRst.onclick = () => { localStorage.removeItem('wetter_bg_cfg_v1'); localStorage.setItem('wetter_theme', 'auto'); if(window.setTheme) window.setTheme('auto'); if(window._saveBgCfg) window._saveBgCfg({}); tabDes(); };
     cSec.appendChild(bRst);
     tBody.appendChild(cSec);
   }
