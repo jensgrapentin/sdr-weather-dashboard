@@ -327,7 +327,7 @@ def query_history(rk, det=False):
     now = int(time.time())
     st = now - sp
     conn = sqlite3.connect(DB_PATH)
-    rows = conn.execute(f"SELECT (ts/{bk})*{bk} b, ROUND(AVG(temp),1), ROUND(AVG(hum),0), ROUND(AVG(wind),1), ROUND(MAX(gust),1), MAX(rain), MIN(rain) FROM measurements WHERE ts>=? GROUP BY b ORDER BY b ASC", (st,)).fetchall()
+    rows = conn.execute(f"SELECT (ts/{bk})*{bk} b, ROUND(AVG(temp),1), ROUND(AVG(hum),0), ROUND(AVG(wind),1), ROUND(MAX(gust),1), MAX(rain), MIN(rain), ROUND(MAX(uvi), 1) FROM measurements WHERE ts>=? GROUP BY b ORDER BY b ASC", (st,)).fetchall()
     prev_r_row = conn.execute("SELECT rain FROM measurements WHERE ts<? AND rain IS NOT NULL ORDER BY ts DESC LIMIT 1", (st,)).fetchone()
     prev_rain = prev_r_row[0] if prev_r_row else (rows[0][6] if rows and rows[0][6] is not None else None)
     rain_vals = []
@@ -356,7 +356,7 @@ def query_history(rk, det=False):
         "wind": list(r[3] for r in rows),
         "gust": list(r[4] for r in rows),
         "rain": rain_vals,
-        "uvi": list(round(r[6], 1) if len(r) > 6 and r[6] is not None else 0 for r in rows)
+        "uvi": list(round(r[7], 1) if len(r) > 7 and r[7] is not None else 0 for r in rows)
     }
 
 class Handler(http.server.BaseHTTPRequestHandler):
