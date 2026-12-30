@@ -101,7 +101,7 @@ const dirs=['N','NNO','NO','ONO','O','OSO','SO','SSO','S','SSW','SW','WSW','W','
 const degToDir=d=>typeof d==='number'?dirs.at(Math.round(d/22.5)%16):'--';
 const cssVar=n=>getComputedStyle(document.documentElement).getPropertyValue(n).trim();
 function makeOpts(dual=false){
-  const tk=cssVar('--muted'), gr=cssVar('--border'), lg=cssVar('--text');
+  const tk=cssVar('--muted'), gr='rgba(148,163,184,0.18)', lg=cssVar('--text');
   const s={x:{ticks:{color:tk},grid:{color:gr}},y:{ticks:{color:tk},grid:{color:gr}}};
   if(dual) s.y1={ticks:{color:tk},position:'right',min:0,max:100,grid:{drawOnChartArea:false}};
   return {responsive:true,maintainAspectRatio:true,interaction:{mode:'index',intersect:false},plugins:{legend:{labels:{color:lg}}},scales:s};
@@ -2319,7 +2319,7 @@ body.bg-flow{background-size:300% 300%!important;animation:bgFlowAnim 18s ease i
     const baseDomTheme = (eff==='custom_day'||eff==='custom_static') ? 'light' : (eff==='custom_night' ? 'dark' : eff);
     document.documentElement.setAttribute('data-theme', baseDomTheme);
     if(window._applyCustomPalette) window._applyCustomPalette();
-    if(window._syncColorPickers) setTimeout(window._syncColorPickers, 20);
+    if(window._syncColorPickers) setTimeout(window._syncColorPickers, 20); if(typeof cT!=='undefined'){const cs=getComputedStyle(document.documentElement),tk=cs.getPropertyValue('--muted').trim(),lg=cs.getPropertyValue('--text').trim();[cT,cW,cR,window.cU].forEach(ch=>{if(ch){if(ch.options.plugins&&ch.options.plugins.legend&&ch.options.plugins.legend.labels)ch.options.plugins.legend.labels.color=lg;Object.values(ch.options.scales||{}).forEach(sc=>{if(sc.ticks)sc.ticks.color=tk;});ch.update('none');}});}
   };
 
   window._getBgCfg=function(){try{return JSON.parse(localStorage.getItem(BG_KEY)||'{}');}catch(e){return {};}}
