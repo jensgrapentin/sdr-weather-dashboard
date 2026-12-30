@@ -462,51 +462,6 @@ helpBtn.onclick = () => { hM.m.style.display='flex'; if(window._getLang && windo
           autoBox.style.display = selT.value === 'auto' ? 'grid' : 'none';
         };
 
-        const btnColBox = U.mkEl('div', 'padding-top:8px;border-top:1px solid var(--border);display:flex;flex-direction:column;gap:8px');
-        btnColBox.appendChild(U.mkEl('div', 'font-size:.82rem;font-weight:600;color:var(--muted)', 'Schaltflächen-Farben (optional)'));
-        const bGrid = U.mkEl('div', 'display:grid;grid-template-columns:1fr 1fr;gap:8px');
-        const bInputs = {};
-        const normH = v => { v=(v||'').trim(); if(/^#[0-9a-fA-F]{6}$/.test(v)) return v; const m=v.match(/\d+/g); return (m&&m.length>=3)?'#'+m.slice(0,3).map(n=>(+n).toString(16).padStart(2,'0')).join(''):'#2563eb'; };
-        const syncB = () => {
-          const cur = window._getBgCfg ? window._getBgCfg() : {};
-          const cs = getComputedStyle(document.documentElement);
-          if (bInputs.accCol) bInputs.accCol.value = cur.accCol || normH(cs.getPropertyValue('--accent')) || '#2563eb';
-          if (bInputs.accTxt) bInputs.accTxt.value = cur.accTxt || normH(cs.getPropertyValue('--acc-txt')) || '#ffffff';
-        };
-        window._syncBtnPickers = syncB;
-        [['accCol', 'Schaltflächen-Hintergrund'], ['accTxt', 'Schaltflächen-Text']].forEach(([k, lbl]) => {
-          const row = U.mkEl('label', 'display:flex;justify-content:space-between;align-items:center;font-size:.82rem;color:var(--muted);background:var(--bg);padding:4px 8px;border-radius:6px;border:1px solid var(--border)', lbl);
-          const inp = document.createElement('input'); inp.type = 'color'; inp.style.cssText = 'width:36px;height:24px;border:none;background:none;cursor:pointer';
-          inp.oninput = () => { const c = window._getBgCfg(); c[k] = inp.value; window._saveBgCfg(c); };
-          bInputs[k] = inp; row.appendChild(inp); bGrid.appendChild(row);
-        });
-        syncB(); btnColBox.appendChild(bGrid);
-        const bRstBg = U.mkEl('button', 'align-self:flex-end', '↺ Standard (Design & Farben zurücksetzen)'); bRstBg.className = 'btn'; bRstBg.type = 'button';
-        bRstBg.onclick = () => { localStorage.removeItem('wetter_bg_cfg_v1'); localStorage.setItem('wetter_theme', 'auto'); location.reload(); };
-        btnColBox.appendChild(bRstBg);
-        sec.appendChild(btnColBox);
-        return sec;
-      })()
-    );
-
-  }
-
-  function tabWid(){
-    tBody.innerHTML = '';
-    (() => {
-      const bgCfg = window._getBgCfg ? window._getBgCfg() : {};
-      const sec = U.mkEl('div', 'margin-bottom:16px;padding:14px;border:1px solid var(--border);border-radius:12px;background:rgba(128,128,128,.05);display:flex;flex-direction:column;gap:10px');
-      sec.appendChild(U.mkEl('div', 'font-weight:700;color:var(--accent)', '📐 Kachelgröße & Widget-Farben'));
-        // Kachelgröße (Klein / Mittel / Groß – komplett überlappungsfrei)
-        const szRow = U.mkEl('div', 'display:flex;gap:8px;align-items:center');
-        szRow.appendChild(U.mkEl('span', 'font-size:.82rem;color:var(--muted)', '📐 Kachelgröße:'));
-        const selSz = document.createElement('select'); selSz.className = 'btn'; selSz.style.flex = '1';
-        [['sm','Klein'],['md','Mittel (Standard)'],['lg','Groß']].forEach(([v, l]) => {
-          const o = document.createElement('option'); o.value = v; o.textContent = l; if ((bgCfg.tileSize || 'md') === v) o.selected = true; selSz.appendChild(o);
-        });
-        selSz.onchange = () => { const c = window._getBgCfg(); c.tileSize = selSz.value; window._saveBgCfg(c); };
-        szRow.appendChild(selSz); sec.appendChild(szRow);
-
         // Hintergrundbild-Upload, Dropdown für alle hochgeladenen Bilder + 11 Farbverläufe & Löschen
         const r1 = U.mkEl('div', 'display:flex;gap:8px;flex-wrap:wrap;align-items:center');
         const bUp = U.mkEl('button', '', '🖼️ Bild hochladen'); bUp.className = 'btn'; bUp.type = 'button';
@@ -571,6 +526,53 @@ helpBtn.onclick = () => { hM.m.style.display='flex'; if(window._getLang && windo
         const rngD = document.createElement('input'); rngD.type = 'range'; rngD.min = '0'; rngD.max = '75'; rngD.value = bgCfg.dim || '0';
         rngD.oninput = () => { const c = window._getBgCfg(); c.dim = rngD.value; window._saveBgCfg(c); };
         lblD.appendChild(rngD); r2.append(selF, lblD); sec.appendChild(r2);
+
+        const btnColBox = U.mkEl('div', 'padding-top:8px;border-top:1px solid var(--border);display:flex;flex-direction:column;gap:8px');
+        btnColBox.appendChild(U.mkEl('div', 'font-size:.82rem;font-weight:600;color:var(--muted)', 'Schaltflächen-Farben (optional)'));
+        const bGrid = U.mkEl('div', 'display:grid;grid-template-columns:1fr 1fr;gap:8px');
+        const bInputs = {};
+        const normH = v => { v=(v||'').trim(); if(/^#[0-9a-fA-F]{6}$/.test(v)) return v; const m=v.match(/\d+/g); return (m&&m.length>=3)?'#'+m.slice(0,3).map(n=>(+n).toString(16).padStart(2,'0')).join(''):'#2563eb'; };
+        const syncB = () => {
+          const cur = window._getBgCfg ? window._getBgCfg() : {};
+          const cs = getComputedStyle(document.documentElement);
+          if (bInputs.accCol) bInputs.accCol.value = cur.accCol || normH(cs.getPropertyValue('--accent')) || '#2563eb';
+          if (bInputs.accTxt) bInputs.accTxt.value = cur.accTxt || normH(cs.getPropertyValue('--acc-txt')) || '#ffffff';
+        };
+        window._syncBtnPickers = syncB;
+        [['accCol', 'Schaltflächen-Hintergrund'], ['accTxt', 'Schaltflächen-Text']].forEach(([k, lbl]) => {
+          const row = U.mkEl('label', 'display:flex;justify-content:space-between;align-items:center;font-size:.82rem;color:var(--muted);background:var(--bg);padding:4px 8px;border-radius:6px;border:1px solid var(--border)', lbl);
+          const inp = document.createElement('input'); inp.type = 'color'; inp.style.cssText = 'width:36px;height:24px;border:none;background:none;cursor:pointer';
+          inp.oninput = () => { const c = window._getBgCfg(); c[k] = inp.value; window._saveBgCfg(c); };
+          bInputs[k] = inp; row.appendChild(inp); bGrid.appendChild(row);
+        });
+        syncB(); btnColBox.appendChild(bGrid);
+        const bRstBg = U.mkEl('button', 'align-self:flex-end', '↺ Standard (Design & Farben zurücksetzen)'); bRstBg.className = 'btn'; bRstBg.type = 'button';
+        bRstBg.onclick = () => { localStorage.removeItem('wetter_bg_cfg_v1'); localStorage.setItem('wetter_theme', 'auto'); location.reload(); };
+        btnColBox.appendChild(bRstBg);
+        sec.appendChild(btnColBox);
+        return sec;
+      })()
+    );
+
+  }
+
+  function tabWid(){
+    tBody.innerHTML = '';
+    (() => {
+      const bgCfg = window._getBgCfg ? window._getBgCfg() : {};
+      const sec = U.mkEl('div', 'margin-bottom:16px;padding:14px;border:1px solid var(--border);border-radius:12px;background:rgba(128,128,128,.05);display:flex;flex-direction:column;gap:10px');
+      sec.appendChild(U.mkEl('div', 'font-weight:700;color:var(--accent)', '📐 Kachelgröße & Widget-Farben'));
+        // Kachelgröße (Klein / Mittel / Groß – komplett überlappungsfrei)
+        const szRow = U.mkEl('div', 'display:flex;gap:8px;align-items:center');
+        szRow.appendChild(U.mkEl('span', 'font-size:.82rem;color:var(--muted)', '📐 Kachelgröße:'));
+        const selSz = document.createElement('select'); selSz.className = 'btn'; selSz.style.flex = '1';
+        [['sm','Klein'],['md','Mittel (Standard)'],['lg','Groß']].forEach(([v, l]) => {
+          const o = document.createElement('option'); o.value = v; o.textContent = l; if ((bgCfg.tileSize || 'md') === v) o.selected = true; selSz.appendChild(o);
+        });
+        selSz.onchange = () => { const c = window._getBgCfg(); c.tileSize = selSz.value; window._saveBgCfg(c); };
+        szRow.appendChild(selSz); sec.appendChild(szRow);
+
+
 
         // 4 freie Farbwähler (wie im Home Dashboard: Hintergrund, Text, Schaltflächen-Hintergrund, Schaltflächen-Text) + Standard-Reset
         const colBox = U.mkEl('div', 'padding-top:8px;border-top:1px solid var(--border);display:flex;flex-direction:column;gap:8px');
