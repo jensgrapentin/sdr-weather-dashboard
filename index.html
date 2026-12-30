@@ -122,7 +122,7 @@ async function openZoom(t,ti){
   let cfg={type:'line',data:{labels:d.labels,datasets:Array.of()},options:o};
   if(t==='temp') cfg.data.datasets=Array.of({label:'Temp (°C)',data:d.temp,borderColor:cssVar('--tcol'),tension:.25,yAxisID:'y'},{label:'Taupunkt (°C)',data:d.dew,borderColor:cssVar('--dcol'),borderDash:Array.of(4,4),tension:.25,yAxisID:'y'},{label:'Feuchte (%)',data:d.hum,borderColor:cssVar('--hcol'),tension:.25,yAxisID:'y1'});
   if(t==='wind') cfg.data.datasets=Array.of({label:'Wind (m/s)',data:d.wind,borderColor:cssVar('--wcol'),tension:.25},{label:'Böen (m/s)',data:d.gust,borderColor:cssVar('--gcol'),borderDash:Array.of(5,5),tension:.25});
-  if(t==='rain'){cfg.type='bar';cfg.data.datasets=Array.of({label:'Regen (mm)',data:d.rain,backgroundColor:cssVar('--rcol'),borderRadius:4});}
+  if(t==='rain'){cfg.type='bar';cfg.data.datasets=Array.of({label:cR.data.datasets[0].label,data:d.rain,backgroundColor:cssVar('--rcol'),borderColor:cssVar('--rcol'),borderWidth:2,barPercentage:1.0,categoryPercentage:1.0,minBarLength:3,borderRadius:3});}
   zC=new Chart(document.getElementById('cZoom'),cfg);
 }
 function closeZoom(){document.getElementById('modal').classList.remove('open');}
