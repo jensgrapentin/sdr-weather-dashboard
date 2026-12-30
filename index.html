@@ -61,6 +61,10 @@ body.has-bg .topbar h1, body.has-bg .topbar .sub { color:#f8fafc!important; text
 input,select,textarea,button{accent-color:var(--accent)!important}
 input:focus,select:focus,textarea:focus,button:focus{outline:none!important;border-color:var(--accent)!important;box-shadow:0 0 0 2px color-mix(in srgb,var(--accent) 28%,transparent)!important}
 select option:checked,select option:hover{background:var(--accent)!important;color:#ffffff!important}
+
+input[type="range"]::-moz-range-thumb{background:var(--accent)!important;border:none!important;border-radius:50%!important;width:14px!important;height:14px!important;cursor:pointer}
+input[type="range"]::-moz-range-progress{background:var(--accent)!important;border-radius:99px!important;height:5px!important}
+input[type="range"]::-moz-range-track{background:var(--border)!important;border-radius:99px!important;height:5px!important}
 </style></head><body><div class="container">
 <div class="topbar"><div><h1>Wetterstation Bargischow</h1><div class="sub" id="sub">Bresser 6-in-1 • Lade...</div></div><div class="actions"><select class="btn" id="themeSel" onchange="setTheme(this.value)"><option value="auto">🌓 Auto (System)</option>
 <option value="light">☀️ Tageslicht (Hell)</option>
