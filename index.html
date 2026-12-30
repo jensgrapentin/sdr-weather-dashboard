@@ -659,16 +659,21 @@ helpBtn.onclick = () => { hM.m.style.display='flex'; if(window._getLang && windo
           const curLo = parseFloat(fLon.inp.value) || 13.76;
           if(!leafletMap){
             mapWrap.style.width = '100%';
-            mapWrap.style.minHeight = '220px';
+            mapWrap.style.height = '240px';
+            mapWrap.style.minHeight = '200px';
             mapWrap.style.resize = 'vertical';
             leafletMap = L.map(mapWrap).setView([curLa, curLo], 11);
-            const modalCard = mapWrap.closest('.modal-card') || mapWrap.parentElement?.parentElement?.parentElement;
-            if (modalCard && window.ResizeObserver) {
+            const dlgBox = typeof tBody !== 'undefined' && tBody ? tBody.parentElement : null;
+            if (dlgBox && dlgBox !== document.body && window.ResizeObserver) {
+              let lastH = dlgBox.clientHeight;
               new ResizeObserver(() => {
-                const mh = modalCard.clientHeight;
-                if (mh > 380) mapWrap.style.height = Math.max(220, mh - 310) + 'px';
+                const nh = dlgBox.clientHeight;
+                if (Math.abs(nh - lastH) > 4 && nh < window.innerHeight * 0.96) {
+                  lastH = nh;
+                  mapWrap.style.height = Math.max(200, Math.min(600, nh - 340)) + 'px';
+                }
                 if (leafletMap) leafletMap.invalidateSize();
-              }).observe(modalCard);
+              }).observe(dlgBox);
             }
             if (window.ResizeObserver) {
               new ResizeObserver(() => { if (leafletMap) leafletMap.invalidateSize(); }).observe(mapWrap);
