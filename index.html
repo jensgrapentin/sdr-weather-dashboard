@@ -429,131 +429,135 @@ helpBtn.onclick = () => { hM.m.style.display='flex'; if(window._getLang && windo
     };
     tBody.append(
       mkGrid('📐 Einheiten-System', [['metric','📏 Metrisch (m/s • °C)'],['nautical','⛵ Maritim (Bft / kn)'],['kmh','🚗 Standard (km/h • °C)'],['imperial','🇺🇸 Imperial (mph • °F)']], U.getUnit(), U.setUnit),
-      (() => {
-        const sec = U.mkEl('div', 'margin-bottom:16px;padding:14px;border:1px solid var(--border);border-radius:12px;background:rgba(128,128,128,.05);display:flex;flex-direction:column;gap:10px');
-        sec.appendChild(U.mkEl('div', 'font-weight:700;color:var(--accent)', '🎨 Farb-Theme & Hintergrund'));
-        const bgCfg = window._getBgCfg ? window._getBgCfg() : {};
-        const curT = localStorage.getItem('wetter_theme') || 'auto';
 
-        const themes = [['auto','🌓 Auto (System)'], ...(window._LIGHT_THEMES||[]), ...(window._DARK_THEMES||[])];
-        const selT = document.createElement('select'); selT.className = 'btn'; selT.style.width = '100%';
-        themes.forEach(([v, l]) => { const o = document.createElement('option'); o.value = v; o.textContent = l; if (v === curT) o.selected = true; selT.appendChild(o); });
-        sec.appendChild(selT);
-
-        // Auto Tag-/Nacht-Auswahl (sichtbar, wenn Auto gewählt ist)
-        const autoBox = U.mkEl('div', 'display:' + (curT === 'auto' ? 'grid' : 'none') + ';grid-template-columns:1fr 1fr;gap:8px');
-        const mkAutoSel = (lbl, list, key, defVal) => {
-          const w = U.mkEl('div', '');
-          w.appendChild(U.mkEl('div', 'font-size:.78rem;color:var(--muted);margin-bottom:3px', lbl));
-          const s = document.createElement('select'); s.className = 'btn'; s.style.width = '100%';
-          list.forEach(([v, l]) => { const o = document.createElement('option'); o.value = v; o.textContent = l; if ((bgCfg[key] || defVal) === v) o.selected = true; s.appendChild(o); });
-          s.onchange = () => { const c = window._getBgCfg(); c[key] = s.value; window._saveBgCfg(c); if (window.setTheme) window.setTheme('auto'); };
-          w.appendChild(s); return w;
-        };
-        autoBox.append(
-          mkAutoSel('☀️ Auto: Tag-Theme', window._LIGHT_THEMES || [], 'autoDay', 'light'),
-          mkAutoSel('🌙 Auto: Nacht-Theme', window._DARK_THEMES || [], 'autoNight', 'dark')
-        );
-        sec.appendChild(autoBox);
-
-        selT.onchange = () => {
-          if (typeof setTheme === 'function') setTheme(selT.value);
-          const topS = document.getElementById('themeSel'); if (topS) topS.value = selT.value;
-          autoBox.style.display = selT.value === 'auto' ? 'grid' : 'none';
-        };
-
-        // Hintergrundbild-Upload, Dropdown für alle hochgeladenen Bilder + 11 Farbverläufe & Löschen
-        const r1 = U.mkEl('div', 'display:flex;gap:8px;flex-wrap:wrap;align-items:center');
-        const bUp = U.mkEl('button', '', '🖼️ Bild hochladen'); bUp.className = 'btn'; bUp.type = 'button';
-        const fIn = document.createElement('input'); fIn.type = 'file'; fIn.accept = 'image/*'; fIn.hidden = true;
-        const selG = document.createElement('select'); selG.className = 'btn'; selG.style.flex = '1';
-        const bDelBg = U.mkEl('button', 'color:#ef4444', '🗑️'); bDelBg.className = 'btn'; bDelBg.type = 'button'; bDelBg.title = 'Ausgewähltes Bild löschen';
-
-        const rebuildBgOpts = async () => {
-          const c = window._getBgCfg();
-          delete c.img; delete c.uploadedBgs;
-          let srvItems = [];
-          try { srvItems = (await (await fetch('/api/bg_list')).json()).items || []; } catch(e) {}
-          selG.innerHTML = '';
-          const addOpt = (v, l, sel) => { const o = document.createElement('option'); o.value = v; o.textContent = l; if (sel) o.selected = true; selG.appendChild(o); };
-          const curVal = c.bgUrl ? ('url:' + c.bgUrl) : (c.grad || '');
-          addOpt('', '🚫 Kein Hintergrund (Theme-Farbe)', curVal === '');
-          srvItems.forEach(it => addOpt('url:' + it.url, '🖼️ ' + it.name, curVal === ('url:' + it.url)));
-          [['grad1','Verlauf: Abenddämmerung'],['grad2','Verlauf: Nordlicht'],['grad3','Verlauf: Tiefsee'],['grad4','Verlauf: Kosmos-Nebel'],['grad5','Verlauf: Waldlichtung'],['grad6','Verlauf: Pfirsich-Sonne'],['grad7','Verlauf: Gletscher-Eis'],['grad8','Verlauf: Vulkan-Glut'],['grad9','Verlauf: Kirschblüten-Traum'],['grad10','Verlauf: Wüstendüne'],['grad11','Verlauf: Matrix-Nacht']].forEach(([v, l]) => {
-            addOpt(v, l, curVal === v);
-          });
-          bDelBg.style.display = c.bgUrl ? 'inline-flex' : 'none';
-        };
-        rebuildBgOpts();
-
-        bUp.onclick = () => fIn.click();
-        fIn.onchange = e => {
-          const f = e.target.files && e.target.files[0]; if (!f) return;
-          const r = new FileReader();
-          r.onload = async () => {
-            const res = await (await fetch('/api/bg_upload', { method: 'POST', headers: {'Content-Type': 'application/json'}, body: JSON.stringify({ name: f.name, data: r.result }) })).json();
-            if (res.ok) {
-              const c = window._getBgCfg();
-              c.bgUrl = res.url; c.grad = '';
-              window._saveBgCfg(c); rebuildBgOpts();
-            }
-          };
-          r.readAsDataURL(f);
-        };
-        selG.onchange = () => {
-          const c = window._getBgCfg(); const v = selG.value;
-          if (v.startsWith('url:')) { c.bgUrl = v.slice(4); c.grad = ''; }
-          else { c.bgUrl = ''; c.grad = v; }
-          window._saveBgCfg(c); rebuildBgOpts();
-        };
-        bDelBg.onclick = async () => {
-          const c = window._getBgCfg();
-          if (c.bgUrl) {
-            await fetch('/api/bg_delete', { method: 'POST', headers: {'Content-Type': 'application/json'}, body: JSON.stringify({ url: c.bgUrl }) });
-            c.bgUrl = ''; window._saveBgCfg(c); rebuildBgOpts();
-          }
-        };
-        r1.append(bUp, fIn, selG, bDelBg); sec.appendChild(r1);
-
-        // Hintergrund-Effekt & Abdunklung
-        const r2 = U.mkEl('div', 'display:flex;gap:8px;flex-wrap:wrap;align-items:center');
-        const selF = document.createElement('select'); selF.className = 'btn'; selF.style.flex = '1';
-        [['none','✨ Effekt: Statisch (kein Effekt)'],['flow','🌊 Effekt: Sanfte Farb-Bewegung'],['part','✨ Effekt: Schwebende Lichtpartikel']].forEach(([v, l]) => {
-          const o = document.createElement('option'); o.value = v; o.textContent = l; if ((bgCfg.fx || 'none') === v) o.selected = true; selF.appendChild(o);
-        });
-        selF.onchange = () => { const c = window._getBgCfg(); c.fx = selF.value; window._saveBgCfg(c); };
-        const lblD = U.mkEl('label', 'font-size:.82rem;color:var(--muted);display:flex;align-items:center;gap:6px', 'Abdunklung ');
-        const rngD = document.createElement('input'); rngD.type = 'range'; rngD.min = '0'; rngD.max = '75'; rngD.value = bgCfg.dim || '0';
-        rngD.oninput = () => { const c = window._getBgCfg(); c.dim = rngD.value; window._saveBgCfg(c); };
-        lblD.appendChild(rngD); r2.append(selF, lblD); sec.appendChild(r2);
-
-        const btnColBox = U.mkEl('div', 'padding-top:8px;border-top:1px solid var(--border);display:flex;flex-direction:column;gap:8px');
-        btnColBox.appendChild(U.mkEl('div', 'font-size:.82rem;font-weight:600;color:var(--muted)', 'Schaltflächen-Farben (optional)'));
-        const bGrid = U.mkEl('div', 'display:grid;grid-template-columns:1fr 1fr;gap:8px');
-        const bInputs = {};
-        const normH = v => { v=(v||'').trim(); if(/^#[0-9a-fA-F]{6}$/.test(v)) return v; const m=v.match(/\d+/g); return (m&&m.length>=3)?'#'+m.slice(0,3).map(n=>(+n).toString(16).padStart(2,'0')).join(''):'#2563eb'; };
-        const syncB = () => {
-          const cur = window._getBgCfg ? window._getBgCfg() : {};
-          const cs = getComputedStyle(document.documentElement);
-          if (bInputs.accCol) bInputs.accCol.value = cur.accCol || normH(cs.getPropertyValue('--accent')) || '#2563eb';
-          if (bInputs.accTxt) bInputs.accTxt.value = cur.accTxt || (cs.getPropertyValue('--acc-txt').trim() ? normH(cs.getPropertyValue('--acc-txt')) : '#ffffff');
-        };
-        window._syncBtnPickers = syncB;
-        [['accCol', 'Schaltflächen-Hintergrund'], ['accTxt', 'Schaltflächen-Text']].forEach(([k, lbl]) => {
-          const row = U.mkEl('label', 'display:flex;justify-content:space-between;align-items:center;font-size:.82rem;color:var(--muted);background:var(--bg);padding:4px 8px;border-radius:6px;border:1px solid var(--border)', lbl);
-          const inp = document.createElement('input'); inp.type = 'color'; inp.style.cssText = 'width:36px;height:24px;border:none;background:none;cursor:pointer';
-          inp.oninput = () => { const c = window._getBgCfg(); c[k] = inp.value; window._saveBgCfg(c); };
-          bInputs[k] = inp; row.appendChild(inp); bGrid.appendChild(row);
-        });
-        syncB(); btnColBox.appendChild(bGrid);
-        const bRstBg = U.mkEl('button', 'align-self:flex-end', '↺ Standard (Design & Farben zurücksetzen)'); bRstBg.className = 'btn'; bRstBg.type = 'button';
-        bRstBg.onclick = () => { localStorage.removeItem('wetter_bg_cfg_v1'); localStorage.setItem('wetter_theme', 'auto'); location.reload(); };
-        btnColBox.appendChild(bRstBg);
-        sec.appendChild(btnColBox);
-        return sec;
-      })()
     );
+  }
 
+  function tabDes(){
+    tBody.innerHTML = '';
+    const bgCfg = window._getBgCfg ? window._getBgCfg() : {};
+    const curT = localStorage.getItem('wetter_theme') || 'auto';
+
+    // Kasten 1: Farb-Theme & Hintergrund
+    const sec = U.mkEl('div', 'margin-bottom:16px;padding:14px;border:1px solid var(--border);border-radius:12px;background:rgba(128,128,128,.05);display:flex;flex-direction:column;gap:10px');
+    sec.appendChild(U.mkEl('div', 'font-weight:700;color:var(--accent)', '🎨 Farb-Theme & Hintergrund'));
+
+    const themes = [['auto','🌓 Auto (System)'], ...(window._LIGHT_THEMES||[]), ...(window._DARK_THEMES||[])];
+    const selT = document.createElement('select'); selT.className = 'btn'; selT.style.width = '100%';
+    themes.forEach(([v, l]) => { const o = document.createElement('option'); o.value = v; o.textContent = l; if (v === curT) o.selected = true; selT.appendChild(o); });
+    sec.appendChild(selT);
+
+    const autoBox = U.mkEl('div', 'display:' + (curT === 'auto' ? 'grid' : 'none') + ';grid-template-columns:1fr 1fr;gap:8px');
+    const mkAutoSel = (lbl, list, key, defVal) => {
+      const w = U.mkEl('div', '');
+      w.appendChild(U.mkEl('div', 'font-size:.78rem;color:var(--muted);margin-bottom:3px', lbl));
+      const s = document.createElement('select'); s.className = 'btn'; s.style.width = '100%';
+      list.forEach(([v, l]) => { const o = document.createElement('option'); o.value = v; o.textContent = l; if ((bgCfg[key] || defVal) === v) o.selected = true; s.appendChild(o); });
+      s.onchange = () => { const c = window._getBgCfg(); c[key] = s.value; window._saveBgCfg(c); if (window.setTheme) window.setTheme('auto'); };
+      w.appendChild(s); return w;
+    };
+    autoBox.append(
+      mkAutoSel('☀️ Auto: Tag-Theme', window._LIGHT_THEMES || [], 'autoDay', 'light'),
+      mkAutoSel('🌙 Auto: Nacht-Theme', window._DARK_THEMES || [], 'autoNight', 'dark')
+    );
+    sec.appendChild(autoBox);
+
+    selT.onchange = () => {
+      if (typeof setTheme === 'function') setTheme(selT.value);
+      const topS = document.getElementById('themeSel'); if (topS) topS.value = selT.value;
+      autoBox.style.display = selT.value === 'auto' ? 'grid' : 'none';
+    };
+
+    const r1 = U.mkEl('div', 'display:flex;gap:8px;flex-wrap:wrap;align-items:center');
+    const bUp = U.mkEl('button', '', '🖼️ Bild hochladen'); bUp.className = 'btn'; bUp.type = 'button';
+    const fIn = document.createElement('input'); fIn.type = 'file'; fIn.accept = 'image/*'; fIn.hidden = true;
+    const selG = document.createElement('select'); selG.className = 'btn'; selG.style.flex = '1';
+    const bDelBg = U.mkEl('button', 'color:#ef4444', '🗑️'); bDelBg.className = 'btn'; bDelBg.type = 'button'; bDelBg.title = 'Ausgewähltes Bild löschen';
+
+    const rebuildBgOpts = async () => {
+      const c = window._getBgCfg();
+      let srvItems = [];
+      try { srvItems = (await (await fetch('/api/bg_list')).json()).items || []; } catch(e) {}
+      selG.innerHTML = '';
+      const addOpt = (v, l, sel) => { const o = document.createElement('option'); o.value = v; o.textContent = l; if (sel) o.selected = true; selG.appendChild(o); };
+      const curVal = c.bgUrl ? ('url:' + c.bgUrl) : (c.grad || '');
+      addOpt('', '🚫 Kein Hintergrund (Theme-Farbe)', curVal === '');
+      srvItems.forEach(it => addOpt('url:' + it.url, '🖼️ ' + it.name, curVal === ('url:' + it.url)));
+      [['grad1','Verlauf: Abenddämmerung'],['grad2','Verlauf: Nordlicht'],['grad3','Verlauf: Tiefsee'],['grad4','Verlauf: Kosmos-Nebel'],['grad5','Verlauf: Waldlichtung'],['grad6','Verlauf: Pfirsich-Sonne'],['grad7','Verlauf: Gletscher-Eis'],['grad8','Verlauf: Vulkan-Glut'],['grad9','Verlauf: Kirschblüten-Traum'],['grad10','Verlauf: Wüstendüne'],['grad11','Verlauf: Matrix-Nacht']].forEach(([v, l]) => addOpt(v, l, curVal === v));
+      bDelBg.style.display = c.bgUrl ? 'inline-flex' : 'none';
+    };
+    rebuildBgOpts();
+
+    bUp.onclick = () => fIn.click();
+    fIn.onchange = e => {
+      const f = e.target.files && e.target.files[0]; if (!f) return;
+      const r = new FileReader();
+      r.onload = async () => {
+        const res = await (await fetch('/api/bg_upload', { method: 'POST', headers: {'Content-Type': 'application/json'}, body: JSON.stringify({ name: f.name, data: r.result }) })).json();
+        if (res.ok) { const c = window._getBgCfg(); c.bgUrl = res.url; c.grad = ''; window._saveBgCfg(c); rebuildBgOpts(); }
+      };
+      r.readAsDataURL(f);
+    };
+    selG.onchange = () => {
+      const c = window._getBgCfg(); const v = selG.value;
+      if (v.startsWith('url:')) { c.bgUrl = v.slice(4); c.grad = ''; } else { c.bgUrl = ''; c.grad = v; }
+      window._saveBgCfg(c); rebuildBgOpts();
+    };
+    bDelBg.onclick = async () => {
+      const c = window._getBgCfg();
+      if (c.bgUrl) { await fetch('/api/bg_delete', { method: 'POST', headers: {'Content-Type': 'application/json'}, body: JSON.stringify({ url: c.bgUrl }) }); c.bgUrl = ''; window._saveBgCfg(c); rebuildBgOpts(); }
+    };
+    r1.append(bUp, fIn, selG, bDelBg); sec.appendChild(r1);
+
+    const r2 = U.mkEl('div', 'display:flex;gap:8px;flex-wrap:wrap;align-items:center');
+    const selF = document.createElement('select'); selF.className = 'btn'; selF.style.flex = '1';
+    [['none','✨ Effekt: Statisch (kein Effekt)'],['flow','🌊 Effekt: Sanfte Farb-Bewegung'],['part','✨ Effekt: Schwebende Lichtpartikel']].forEach(([v, l]) => {
+      const o = document.createElement('option'); o.value = v; o.textContent = l; if ((bgCfg.fx || 'none') === v) o.selected = true; selF.appendChild(o);
+    });
+    selF.onchange = () => { const c = window._getBgCfg(); c.fx = selF.value; window._saveBgCfg(c); };
+    const lblD = U.mkEl('label', 'font-size:.82rem;color:var(--muted);display:flex;align-items:center;gap:6px', 'Abdunklung ');
+    const rngD = document.createElement('input'); rngD.type = 'range'; rngD.min = '0'; rngD.max = '75'; rngD.value = bgCfg.dim || '0';
+    rngD.oninput = () => { const c = window._getBgCfg(); c.dim = rngD.value; window._saveBgCfg(c); };
+    lblD.appendChild(rngD); r2.append(selF, lblD); sec.appendChild(r2);
+    tBody.appendChild(sec);
+
+    // Kasten 2: Eigener Unterbereich Farben (alle 4 Farbwähler + Reset)
+    const cSec = U.mkEl('div', 'margin-bottom:16px;padding:14px;border:1px solid var(--border);border-radius:12px;background:rgba(128,128,128,.05);display:flex;flex-direction:column;gap:10px');
+    cSec.appendChild(U.mkEl('div', 'font-weight:700;color:var(--accent)', '🖌️ Farben (optional)'));
+    const cGrid = U.mkEl('div', 'display:grid;grid-template-columns:1fr 1fr;gap:8px');
+    const allInputs = {};
+    const normH = v => {
+      v = (v || '').trim();
+      if (/^#[0-9a-fA-F]{6}$/.test(v)) return v;
+      const m = v.match(/\d+/g);
+      return (m && m.length >= 3) ? '#' + m.slice(0,3).map(n => (+n).toString(16).padStart(2,'0')).join('') : '#ffffff';
+    };
+    const syncAll = () => {
+      const cur = window._getBgCfg ? window._getBgCfg() : {};
+      const cs = getComputedStyle(document.documentElement);
+      if (allInputs.cardBg) allInputs.cardBg.value = cur.cardBg || normH(cs.getPropertyValue('--card')) || '#ffffff';
+      if (allInputs.cardTxt) allInputs.cardTxt.value = cur.cardTxt || normH(cs.getPropertyValue('--text')) || '#0f172a';
+      if (allInputs.accCol) allInputs.accCol.value = cur.accCol || normH(cs.getPropertyValue('--accent')) || '#2563eb';
+      if (allInputs.accTxt) allInputs.accTxt.value = cur.accTxt || (cs.getPropertyValue('--acc-txt').trim() ? normH(cs.getPropertyValue('--acc-txt')) : '#ffffff');
+    };
+    window._syncColorPickers = syncAll; window._syncBtnPickers = syncAll;
+    [
+      ['cardBg', 'Karten- & Fenster-Hintergrund'],
+      ['cardTxt', 'Karten- & Fenster-Text'],
+      ['accCol', 'Schaltflächen-Hintergrund'],
+      ['accTxt', 'Schaltflächen-Text']
+    ].forEach(([k, lbl]) => {
+      const row = U.mkEl('label', 'display:flex;justify-content:space-between;align-items:center;font-size:.82rem;color:var(--muted);background:var(--bg);padding:4px 8px;border-radius:6px;border:1px solid var(--border)', lbl);
+      const inp = document.createElement('input'); inp.type = 'color'; inp.style.cssText = 'width:36px;height:24px;border:none;background:none;cursor:pointer';
+      inp.oninput = () => { const c = window._getBgCfg(); c[k] = inp.value; window._saveBgCfg(c); };
+      allInputs[k] = inp; row.appendChild(inp); cGrid.appendChild(row);
+    });
+    syncAll(); cSec.appendChild(cGrid);
+
+    const bRst = U.mkEl('button', 'align-self:flex-end', '↺ Standard (Design & Farben zurücksetzen)'); bRst.className = 'btn'; bRst.type = 'button';
+    bRst.onclick = () => { localStorage.removeItem('wetter_bg_cfg_v1'); localStorage.setItem('wetter_theme', 'auto'); location.reload(); };
+    cSec.appendChild(bRst);
+    tBody.appendChild(cSec);
   }
 
   function tabWid(){
@@ -561,7 +565,7 @@ helpBtn.onclick = () => { hM.m.style.display='flex'; if(window._getLang && windo
     (() => {
       const bgCfg = window._getBgCfg ? window._getBgCfg() : {};
       const sec = U.mkEl('div', 'margin-bottom:16px;padding:14px;border:1px solid var(--border);border-radius:12px;background:rgba(128,128,128,.05);display:flex;flex-direction:column;gap:10px');
-      sec.appendChild(U.mkEl('div', 'font-weight:700;color:var(--accent)', '📐 Kachelgröße & Widget-Farben'));
+      sec.appendChild(U.mkEl('div', 'font-weight:700;color:var(--accent)', '📐 Kachelgröße'));
         // Kachelgröße (Klein / Mittel / Groß – komplett überlappungsfrei)
         const szRow = U.mkEl('div', 'display:flex;gap:8px;align-items:center');
         szRow.appendChild(U.mkEl('span', 'font-size:.82rem;color:var(--muted)', '📐 Kachelgröße:'));
@@ -574,45 +578,7 @@ helpBtn.onclick = () => { hM.m.style.display='flex'; if(window._getLang && windo
 
 
 
-        // 4 freie Farbwähler (wie im Home Dashboard: Hintergrund, Text, Schaltflächen-Hintergrund, Schaltflächen-Text) + Standard-Reset
-        const colBox = U.mkEl('div', 'padding-top:8px;border-top:1px solid var(--border);display:flex;flex-direction:column;gap:8px');
-        colBox.appendChild(U.mkEl('div', 'font-size:.82rem;font-weight:600;color:var(--muted)', 'Kachel- & Widget-Farben (optional)'));
-        const cGrid = U.mkEl('div', 'display:grid;grid-template-columns:1fr 1fr;gap:8px');
-        const colInputs = {};
-        const normHex = v => {
-          v = (v || '').trim();
-          if (/^#[0-9a-fA-F]{6}$/.test(v)) return v;
-          if (/^#[0-9a-fA-F]{3}$/.test(v)) return '#' + v[1]+v[1]+v[2]+v[2]+v[3]+v[3];
-          const m = v.match(/\d+/g);
-          if (m && m.length >= 3) return '#' + m.slice(0,3).map(n => (+n).toString(16).padStart(2,'0')).join('');
-          return '#ffffff';
-        };
-        const syncPickers = () => {
-          const cur = window._getBgCfg ? window._getBgCfg() : {};
-          const cs = getComputedStyle(document.documentElement);
-          if (colInputs.cardBg) colInputs.cardBg.value = cur.cardBg || normHex(cs.getPropertyValue('--card')) || '#ffffff';
-          if (colInputs.cardTxt) colInputs.cardTxt.value = cur.cardTxt || normHex(cs.getPropertyValue('--text')) || '#0f172a';
-          if (colInputs.accCol) colInputs.accCol.value = cur.accCol || normHex(cs.getPropertyValue('--accent')) || '#2563eb';
-          if (colInputs.accTxt) colInputs.accTxt.value = cur.accTxt || normHex(cs.getPropertyValue('--acc-txt')) || '#ffffff';
-        };
-        window._syncColorPickers = syncPickers;
-        [
-          ['cardBg', 'Hintergrund'],
-          ['cardTxt', 'Text']
-        ].forEach(([k, lbl]) => {
-          const row = U.mkEl('label', 'display:flex;justify-content:space-between;align-items:center;font-size:.82rem;color:var(--muted);background:var(--bg);padding:4px 8px;border-radius:6px;border:1px solid var(--border)', lbl);
-          const inp = document.createElement('input'); inp.type = 'color'; inp.style.cssText = 'width:36px;height:24px;border:none;background:none;cursor:pointer';
-          inp.oninput = () => { const c = window._getBgCfg(); c[k] = inp.value; window._saveBgCfg(c); };
-          colInputs[k] = inp;
-          row.appendChild(inp); cGrid.appendChild(row);
-        });
-        syncPickers();
-        colBox.appendChild(cGrid);
 
-        const bRst = U.mkEl('button', 'align-self:flex-end', '↺ Standard (Design & Farben zurücksetzen)'); bRst.className = 'btn'; bRst.type = 'button';
-        bRst.onclick = () => { localStorage.removeItem('wetter_bg_cfg_v1'); localStorage.removeItem('order_cards'); localStorage.removeItem('order_charts'); localStorage.setItem('wetter_theme', 'auto'); location.reload(); };
-        colBox.appendChild(bRst);
-        sec.appendChild(colBox);
       tBody.appendChild(sec);
     })();
     const isEnTab = (window._getLang && window._getLang() === 'en');
@@ -1587,7 +1553,11 @@ helpBtn.onclick = () => { hM.m.style.display='flex'; if(window._getLang && windo
   
   const modalDictEN = [
     ['Einheiten-System', 'Unit System'],
-    ['Allgemein & Design', 'General & Design'],
+    ['Allgemein', 'General'],
+    ['Design', 'Design'],
+    ['Farben (optional)', 'Colors (optional)'],
+    ['Karten- & Fenster-Hintergrund', 'Card & Window Background'],
+    ['Karten- & Fenster-Text', 'Card & Window Text'],
     ['Station & Standort', 'Station & Location'],
     ['Live-Rohdaten', 'Live Raw Data'],
     ['Rekorde', 'Records'],
@@ -1692,7 +1662,7 @@ helpBtn.onclick = () => { hM.m.style.display='flex'; if(window._getLang && windo
     ['Effekt: Sanfte Farb-Bewegung', 'Effect: Gentle Color Flow'],
     ['Effekt: Schwebende Lichtpartikel', 'Effect: Floating Light Particles'],
     ['Abdunklung', 'Dimming'],
-    ['Kachelgröße & Widget-Farben', 'Tile Size & Widget Colors'],
+    ['Kachelgröße', 'Tile Size'],
     ['Schaltflächen-Farben (optional)', 'Button Colors (optional)'],
     ['Kachel-Hintergrund', 'Tile Background'],
     ['Kachel-Text', 'Tile Text'],
@@ -2092,7 +2062,11 @@ helpBtn.onclick = () => { hM.m.style.display='flex'; if(window._getLang && windo
     ['Auto-Backup aktiv', 'Auto-backup active'],
     ['Messungen', 'measurements'],
     ['Letztes Update:', 'Last update:'],
-    ['Allgemein & Design', 'General & Design'],
+    ['Allgemein', 'General'],
+    ['Design', 'Design'],
+    ['Farben (optional)', 'Colors (optional)'],
+    ['Karten- & Fenster-Hintergrund', 'Card & Window Background'],
+    ['Karten- & Fenster-Text', 'Card & Window Text'],
     ['Station & Standort', 'Station & Location'],
     ['Station & Standort', 'Station & Standort'],
     ['Live-Rohdaten', 'Live Raw Data'],
