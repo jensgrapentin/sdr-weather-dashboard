@@ -496,7 +496,7 @@ helpBtn.onclick = () => { hM.m.style.display='flex'; if(window._getLang && windo
       addOpt('', '🚫 Kein Hintergrund (Theme-Farbe)', curVal === '');
       srvItems.forEach(it => addOpt('url:' + it.url, '🖼️ ' + it.name, curVal === ('url:' + it.url)));
       [['grad1','Verlauf: Abenddämmerung'],['grad2','Verlauf: Nordlicht'],['grad3','Verlauf: Tiefsee'],['grad4','Verlauf: Kosmos-Nebel'],['grad5','Verlauf: Waldlichtung'],['grad6','Verlauf: Pfirsich-Sonne'],['grad7','Verlauf: Gletscher-Eis'],['grad8','Verlauf: Vulkan-Glut'],['grad9','Verlauf: Kirschblüten-Traum'],['grad10','Verlauf: Wüstendüne'],['grad11','Verlauf: Matrix-Nacht']].forEach(([v, l]) => addOpt(v, l, curVal === v));
-      bDelBg.style.display = c.bgUrl ? 'inline-flex' : 'none';
+      bDelBg.style.display = c.bgUrl ? 'inline-flex' : 'none'; if(typeof lblD!=='undefined') lblD.style.display = (c.bgUrl || c.grad) ? 'flex' : 'none';
     };
     rebuildBgOpts();
 
@@ -527,7 +527,7 @@ helpBtn.onclick = () => { hM.m.style.display='flex'; if(window._getLang && windo
       const o = document.createElement('option'); o.value = v; o.textContent = l; if ((bgCfg.fx || 'none') === v) o.selected = true; selF.appendChild(o);
     });
     selF.onchange = () => { const c = window._getBgCfg(); c.fx = selF.value; window._saveBgCfg(c); };
-    const lblD = U.mkEl('label', 'font-size:.82rem;color:var(--muted);display:flex;align-items:center;gap:6px', 'Abdunklung ');
+    const lblD = U.mkEl('label', 'font-size:.82rem;color:var(--muted);display:' + ((bgCfg.bgUrl||bgCfg.grad)?'flex':'none') + ';align-items:center;gap:6px', 'Abdunklung ');
     const rngD = document.createElement('input'); rngD.type = 'range'; rngD.min = '0'; rngD.max = '75'; rngD.value = bgCfg.dim || '0';
     rngD.oninput = () => { const c = window._getBgCfg(); c.dim = rngD.value; window._saveBgCfg(c); };
     lblD.appendChild(rngD); r2.append(selF, lblD); bgSec.appendChild(r2);
@@ -2462,7 +2462,7 @@ body.bg-flow{background-size:300% 300%!important;animation:bgFlowAnim 18s ease i
     document.body.classList.toggle('bg-flow',c.fx==='flow');
     startParticles(c.fx==='part');
     const ov=document.getElementById('bgOverlay');
-    if(ov) ov.style.opacity=c.dim?(parseInt(c.dim,10)/100):0;
+    if(ov) ov.style.opacity=((c.bgUrl||c.grad)&&c.dim)?(parseInt(c.dim,10)/100):0;
     const activeImg = c.bgUrl || '';
     if(activeImg){
       document.body.classList.add('has-bg');
