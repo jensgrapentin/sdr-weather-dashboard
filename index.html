@@ -2402,8 +2402,7 @@ body.bg-flow{background-size:300% 300%!important;animation:bgFlowAnim 18s ease i
     let eff=t;
     if(t==='auto'){
       const c=window._getBgCfg?window._getBgCfg():{};
-      const h=new Date().getHours();
-      const isDay=(h>=6 && h<19);
+      const isDay = (typeof isDayBargischow === 'function') ? isDayBargischow() : (new Date().getHours() >= 6 && new Date().getHours() < 18);
       eff=isDay?(c.autoDay||'light'):(c.autoNight||'dark');
     }
     document.documentElement.setAttribute('data-theme',eff);   window._refreshChartColors = function(){
@@ -2536,7 +2535,7 @@ body.bg-flow{background-size:300% 300%!important;animation:bgFlowAnim 18s ease i
     box.querySelector('#hdResetAll').onclick=()=>{localStorage.removeItem(BG_KEY);localStorage.removeItem('wetter_widget_sizes_v2');localStorage.removeItem('order_cards');localStorage.removeItem('order_charts');location.reload();};
   });
   obs.observe(document.body,{subtree:true,attributes:true,attributeFilter:['class']});
-  window.addEventListener('DOMContentLoaded',()=>{applyBg();if(window._refreshChartColors)setTimeout(window._refreshChartColors,150);});
+  window.addEventListener('DOMContentLoaded',()=>{if(window.setTheme)window.setTheme(localStorage.getItem('wetter_theme')||'auto');applyBg();if(window._refreshChartColors)setTimeout(window._refreshChartColors,150);});
 })();
 </script>
 <script>
