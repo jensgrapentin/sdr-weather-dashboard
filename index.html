@@ -45,11 +45,11 @@ body.edit .card,body.edit .chart-box{border-style:dashed!important;border-color:
 #chartGrid .chart-box{flex:1 1 100%;min-width:290px;margin-bottom:0!important;box-sizing:border-box}
 
 .w-resizer{display:none!important}
-#cardGrid{display:grid!important;grid-template-columns:repeat(auto-fill,minmax(145px,1fr))!important;gap:12px!important;align-items:stretch}
-body.size-sm #cardGrid{grid-template-columns:repeat(auto-fill,minmax(115px,1fr))!important;gap:8px!important}
+#cardGrid{display:grid!important;grid-template-columns:repeat(auto-fit,minmax(145px,1fr))!important;gap:12px!important;align-items:stretch}
+body.size-sm #cardGrid{grid-template-columns:repeat(auto-fit,minmax(115px,1fr))!important;gap:8px!important}
 body.size-sm #cardGrid .card{padding:10px!important}
 body.size-sm #cardGrid .val{font-size:1.3rem!important}
-body.size-lg #cardGrid{grid-template-columns:repeat(auto-fill,minmax(195px,1fr))!important;gap:16px!important}
+body.size-lg #cardGrid{grid-template-columns:repeat(auto-fit,minmax(195px,1fr))!important;gap:16px!important}
 body.size-lg #cardGrid .card{padding:20px!important}
 body.size-lg #cardGrid .val{font-size:1.95rem!important}
 #cardGrid .card{width:auto!important;height:auto!important;flex:none!important;box-sizing:border-box}
@@ -479,22 +479,20 @@ helpBtn.onclick = () => { hM.m.style.display='flex'; if(window._getLang && windo
         const selG = document.createElement('select'); selG.className = 'btn'; selG.style.flex = '1';
         const bDelBg = U.mkEl('button', 'color:#ef4444', '🗑️'); bDelBg.className = 'btn'; bDelBg.type = 'button'; bDelBg.title = 'Ausgewähltes Bild löschen';
 
-        const rebuildBgOpts = () => {
+        const rebuildBgOpts = async () => {
           const c = window._getBgCfg();
-          if (c.img && (!c.uploadedBgs || !Object.keys(c.uploadedBgs).length)) {
-            c.uploadedBgs = { img_legacy: { name: 'Eigenes Bild 1', data: c.img } };
-            c.activeBg = 'img_legacy'; delete c.img; window._saveBgCfg(c);
-          }
+          delete c.img; delete c.uploadedBgs;
+          let srvItems = [];
+          try { srvItems = (await (await fetch('/api/bg_list')).json()).items || []; } catch(e) {}
           selG.innerHTML = '';
           const addOpt = (v, l, sel) => { const o = document.createElement('option'); o.value = v; o.textContent = l; if (sel) o.selected = true; selG.appendChild(o); };
-          const curVal = c.activeBg ? ('img:' + c.activeBg) : (c.grad || '');
+          const curVal = c.bgUrl ? ('url:' + c.bgUrl) : (c.grad || '');
           addOpt('', '🚫 Kein Hintergrund (Theme-Farbe)', curVal === '');
-          const up = c.uploadedBgs || {};
-          Object.keys(up).forEach(k => addOpt('img:' + k, '🖼️ ' + up[k].name, curVal === ('img:' + k)));
+          srvItems.forEach(it => addOpt('url:' + it.url, '🖼️ ' + it.name, curVal === ('url:' + it.url)));
           [['grad1','Verlauf: Abenddämmerung'],['grad2','Verlauf: Nordlicht'],['grad3','Verlauf: Tiefsee'],['grad4','Verlauf: Kosmos-Nebel'],['grad5','Verlauf: Waldlichtung'],['grad6','Verlauf: Pfirsich-Sonne'],['grad7','Verlauf: Gletscher-Eis'],['grad8','Verlauf: Vulkan-Glut'],['grad9','Verlauf: Kirschblüten-Traum'],['grad10','Verlauf: Wüstendüne'],['grad11','Verlauf: Matrix-Nacht']].forEach(([v, l]) => {
             addOpt(v, l, curVal === v);
           });
-          bDelBg.style.display = c.activeBg ? 'inline-flex' : 'none';
+          bDelBg.style.display = c.bgUrl ? 'inline-flex' : 'none';
         };
         rebuildBgOpts();
 
@@ -502,25 +500,28 @@ helpBtn.onclick = () => { hM.m.style.display='flex'; if(window._getLang && windo
         fIn.onchange = e => {
           const f = e.target.files && e.target.files[0]; if (!f) return;
           const r = new FileReader();
-          r.onload = () => {
-            const c = window._getBgCfg();
-            c.uploadedBgs = c.uploadedBgs || {};
-            const id = 'bg_' + Date.now();
-            c.uploadedBgs[id] = { name: f.name, data: r.result };
-            c.activeBg = id; c.grad = ''; delete c.img;
-            window._saveBgCfg(c); rebuildBgOpts();
+          r.onload = async () => {
+            const res = await (await fetch('/api/bg_upload', { method: 'POST', headers: {'Content-Type': 'application/json'}, body: JSON.stringify({ name: f.name, data: r.result }) })).json();
+            if (res.ok) {
+              const c = window._getBgCfg();
+              c.bgUrl = res.url; c.grad = '';
+              window._saveBgCfg(c); rebuildBgOpts();
+            }
           };
           r.readAsDataURL(f);
         };
         selG.onchange = () => {
           const c = window._getBgCfg(); const v = selG.value;
-          if (v.startsWith('img:')) { c.activeBg = v.slice(4); c.grad = ''; }
-          else { c.activeBg = ''; c.grad = v; }
-          delete c.img; window._saveBgCfg(c); rebuildBgOpts();
+          if (v.startsWith('url:')) { c.bgUrl = v.slice(4); c.grad = ''; }
+          else { c.bgUrl = ''; c.grad = v; }
+          window._saveBgCfg(c); rebuildBgOpts();
         };
-        bDelBg.onclick = () => {
+        bDelBg.onclick = async () => {
           const c = window._getBgCfg();
-          if (c.activeBg && c.uploadedBgs) { delete c.uploadedBgs[c.activeBg]; c.activeBg = ''; delete c.img; window._saveBgCfg(c); rebuildBgOpts(); }
+          if (c.bgUrl) {
+            await fetch('/api/bg_delete', { method: 'POST', headers: {'Content-Type': 'application/json'}, body: JSON.stringify({ url: c.bgUrl }) });
+            c.bgUrl = ''; window._saveBgCfg(c); rebuildBgOpts();
+          }
         };
         r1.append(bUp, fIn, selG, bDelBg); sec.appendChild(r1);
 
@@ -2185,7 +2186,7 @@ body.bg-flow{background-size:300% 300%!important;animation:bgFlowAnim 18s ease i
     startParticles(c.fx==='part');
     const ov=document.getElementById('bgOverlay');
     if(ov) ov.style.opacity=c.dim?(parseInt(c.dim,10)/100):0;
-    const activeImg = (c.activeBg && c.uploadedBgs && c.uploadedBgs[c.activeBg]) ? c.uploadedBgs[c.activeBg].data : (c.img || '');
+    const activeImg = c.bgUrl || '';
     if(activeImg){
       document.body.classList.add('has-bg');
       document.body.style.backgroundImage=`url("${activeImg}")`;

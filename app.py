@@ -361,6 +361,36 @@ def query_history(rk, det=False):
 
 class Handler(http.server.BaseHTTPRequestHandler):
     def do_POST(self):
+        if self.path == "/api/bg_upload":
+            import base64
+            try:
+                ln = int(self.headers.get("Content-Length", 0))
+                body = json.loads(self.rfile.read(ln).decode("utf-8"))
+                os.makedirs("/data/backgrounds", exist_ok=True)
+                raw_name = os.path.basename(body.get("name", "bg.jpg"))
+                safe_name = f"{int(time.time())}_" + ("".join(c if c.isalnum() or c in ".-_" else "_" for c in raw_name) or "bg.jpg")
+                b64 = body.get("data", "").split(",", 1)[-1]
+                with open(f"/data/backgrounds/{safe_name}", "wb") as bf:
+                    bf.write(base64.b64decode(b64))
+                res = {"ok": True, "url": f"/backgrounds/{safe_name}", "name": raw_name}
+            except Exception as ex:
+                res = {"ok": False, "error": str(ex)}
+            self.send_response(200); self.send_header("Content-Type", "application/json"); self.end_headers()
+            self.wfile.write(json.dumps(res).encode("utf-8"))
+            return
+        if self.path == "/api/bg_delete":
+            try:
+                ln = int(self.headers.get("Content-Length", 0))
+                body = json.loads(self.rfile.read(ln).decode("utf-8"))
+                fn = os.path.basename(body.get("url", ""))
+                fp = f"/data/backgrounds/{fn}"
+                if fn and os.path.exists(fp): os.remove(fp)
+                res = {"ok": True}
+            except Exception as ex:
+                res = {"ok": False, "error": str(ex)}
+            self.send_response(200); self.send_header("Content-Type", "application/json"); self.end_headers()
+            self.wfile.write(json.dumps(res).encode("utf-8"))
+            return
         if self.path == "/api/profile":
             try:
                 ln = int(self.headers.get("Content-Length", 0))
@@ -560,6 +590,21 @@ class Handler(http.server.BaseHTTPRequestHandler):
             self.wfile.write(json.dumps({"ok": True, "active": load_station_cfg()}).encode("utf-8"))
             return
         p = urllib.parse.urlparse(self.path)
+        if p.path == "/api/bg_list":
+            os.makedirs("/data/backgrounds", exist_ok=True)
+            files = sorted(os.listdir("/data/backgrounds"))
+            items = [{"url": f"/backgrounds/{fn}", "name": fn.split("_", 1)[-1] if "_" in fn else fn} for fn in files]
+            self.send_response(200); self.send_header("Content-Type", "application/json"); self.end_headers()
+            self.wfile.write(json.dumps({"items": items}).encode("utf-8"))
+            return
+        if p.path.startswith("/backgrounds/"):
+            fn = os.path.basename(p.path)
+            fp = f"/data/backgrounds/{fn}"
+            if os.path.isfile(fp):
+                ct = "image/png" if fn.lower().endswith(".png") else ("image/webp" if fn.lower().endswith(".webp") else "image/jpeg")
+                self.send_response(200); self.send_header("Content-Type", ct); self.end_headers()
+                self.wfile.write(open(fp, "rb").read())
+                return
         if p.path == "/chart.js":
             self.send_response(200)
             self.send_header("Content-Type", "application/javascript")
