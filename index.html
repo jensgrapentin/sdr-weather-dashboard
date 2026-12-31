@@ -30,7 +30,7 @@ function toggleWFullScreen(){
       const t = (el.textContent || '').toLowerCase();
       const h = (el.getAttribute('href') || '').toLowerCase();
       const o = (el.getAttribute('onclick') || '').toLowerCase();
-      if (t.includes('csv') || t.includes('export') || h.includes('csv') || o.includes('csv') || t.trim() === '❓') {
+      if (!t.includes('aktual') && !t.includes('refresh') && (t.includes('csv') || t.includes('export') || h.includes('csv') || o.includes('csv') || t.trim() === '❓')) {
         el.style.setProperty('display', 'none', 'important');
       }
     });
@@ -54,11 +54,43 @@ function toggleWFullScreen(){
     hTab.dataset.helpTab = '1';
     hTab.textContent = 'ℹ️ Hilfe & Info';
     hTab.onclick = () => {
-      const modal = backupTab.closest('div[style*="z-index"]');
-      if (modal) modal.style.display = 'none';
-      const hb = document.getElementById('wHelpBtn') || Array.from(document.querySelectorAll('button')).find(b => (b.textContent || '').trim() === '❓');
-      if (hb) hb.click();
+      const card = tabBar.parentElement;
+      Array.from(tabBar.querySelectorAll('button')).forEach(b => {
+        b.style.background = ''; b.style.color = ''; b.classList.remove('active','act');
+      });
+      hTab.style.background = 'var(--acc, #2563eb)';
+      hTab.style.color = '#fff';
+      Array.from(card.children).forEach(ch => {
+        if (ch !== card.firstElementChild && ch !== tabBar && !ch.dataset.helpPane) ch.style.display = 'none';
+      });
+      let hp = card.querySelector('[data-help-pane]');
+      if (!hp) {
+        hp = document.createElement('div');
+        hp.dataset.helpPane = '1';
+        hp.style.cssText = 'padding:12px 4px;line-height:1.6;font-size:.92rem';
+        hp.innerHTML = `
+          <h4 style="margin-top:0">📖 Einheiten, Abkürzungen &amp; Funktionen</h4>
+          <p><b>rF (Relative Luftfeuchtigkeit):</b> Sättigung der Luft mit Wasserdampf in %. Ab ~85 % steigt das Regen-/Nebelrisiko.</p>
+          <p><b>Taupunkt:</b> Temperatur, ab der Tau/Nebel entsteht. Abstand unter 1 °C zur Lufttemperatur = hohe Nebelneigung.</p>
+          <p><b>Gefühlte Temperatur:</b> Berücksichtigt Windkühle (Windchill) und Schwüle (Hitzeindex).</p>
+          <p><b>Wind-Einheiten:</b> 1 m/s = 3,6 km/h = 1,94 kn (Knoten). Bft = Beaufort-Windstärke (0 bis 12).</p>
+          <p><b>Niederschlag (mm / l/m²):</b> 1 Millimeter Regenhöhe entspricht exakt 1 Liter Wasser pro Quadratmeter.</p>
+          <p><b>Mobiler Modus &amp; Vollbild:</b> Oben in der Leiste zwischen <i>Auto / Mobil / Desktop</i> wechseln oder mit <b>⛶</b> Vollbild aktivieren.</p>
+          <hr style="border:none;border-top:1px solid var(--brd);margin:14px 0">
+          <div style="display:flex;justify-content:space-between;color:var(--mut);font-size:.82rem">
+            <span>🌦️ TrueNAS SDR Weather Dashboard • Version 1.0.0</span>
+            <span>© 2026 Jens Grapentin • MIT License</span>
+          </div>`;
+        card.appendChild(hp);
+      }
+      hp.style.display = 'block';
     };
+    Array.from(tabBar.querySelectorAll('button')).forEach(b => {
+      if (b !== hTab) b.addEventListener('click', () => {
+        const hp = tabBar.parentElement.querySelector('[data-help-pane]');
+        if (hp) hp.style.display = 'none';
+      });
+    });
     tabBar.appendChild(hTab);
   };
   const mo = new MutationObserver(attachHelpTab);
@@ -209,6 +241,9 @@ div[style*="z-index:1005"] > div, div[style*="z-index: 1005"] > div, .modal-card
 
 
 .actions a[href*="csv"], .actions a[href*="export"], #wHelpBtn { display: none !important; }
+
+
+label, .lbl { display: block; margin-bottom: 5px; }
 
 </style><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 </head><body><div class="container">
@@ -400,7 +435,7 @@ function toggleWFullScreen(){
       const t = (el.textContent || '').toLowerCase();
       const h = (el.getAttribute('href') || '').toLowerCase();
       const o = (el.getAttribute('onclick') || '').toLowerCase();
-      if (t.includes('csv') || t.includes('export') || h.includes('csv') || o.includes('csv') || t.trim() === '❓') {
+      if (!t.includes('aktual') && !t.includes('refresh') && (t.includes('csv') || t.includes('export') || h.includes('csv') || o.includes('csv') || t.trim() === '❓')) {
         el.style.setProperty('display', 'none', 'important');
       }
     });
@@ -628,7 +663,7 @@ function toggleWFullScreen(){
       const t = (el.textContent || '').toLowerCase();
       const h = (el.getAttribute('href') || '').toLowerCase();
       const o = (el.getAttribute('onclick') || '').toLowerCase();
-      if (t.includes('csv') || t.includes('export') || h.includes('csv') || o.includes('csv') || t.trim() === '❓') {
+      if (!t.includes('aktual') && !t.includes('refresh') && (t.includes('csv') || t.includes('export') || h.includes('csv') || o.includes('csv') || t.trim() === '❓')) {
         el.style.setProperty('display', 'none', 'important');
       }
     });
@@ -1310,7 +1345,7 @@ function toggleWFullScreen(){
       const t = (el.textContent || '').toLowerCase();
       const h = (el.getAttribute('href') || '').toLowerCase();
       const o = (el.getAttribute('onclick') || '').toLowerCase();
-      if (t.includes('csv') || t.includes('export') || h.includes('csv') || o.includes('csv') || t.trim() === '❓') {
+      if (!t.includes('aktual') && !t.includes('refresh') && (t.includes('csv') || t.includes('export') || h.includes('csv') || o.includes('csv') || t.trim() === '❓')) {
         el.style.setProperty('display', 'none', 'important');
       }
     });
@@ -1468,7 +1503,7 @@ function toggleWFullScreen(){
       const t = (el.textContent || '').toLowerCase();
       const h = (el.getAttribute('href') || '').toLowerCase();
       const o = (el.getAttribute('onclick') || '').toLowerCase();
-      if (t.includes('csv') || t.includes('export') || h.includes('csv') || o.includes('csv') || t.trim() === '❓') {
+      if (!t.includes('aktual') && !t.includes('refresh') && (t.includes('csv') || t.includes('export') || h.includes('csv') || o.includes('csv') || t.trim() === '❓')) {
         el.style.setProperty('display', 'none', 'important');
       }
     });
@@ -1660,7 +1695,7 @@ function toggleWFullScreen(){
       const t = (el.textContent || '').toLowerCase();
       const h = (el.getAttribute('href') || '').toLowerCase();
       const o = (el.getAttribute('onclick') || '').toLowerCase();
-      if (t.includes('csv') || t.includes('export') || h.includes('csv') || o.includes('csv') || t.trim() === '❓') {
+      if (!t.includes('aktual') && !t.includes('refresh') && (t.includes('csv') || t.includes('export') || h.includes('csv') || o.includes('csv') || t.trim() === '❓')) {
         el.style.setProperty('display', 'none', 'important');
       }
     });
@@ -1766,7 +1801,7 @@ function toggleWFullScreen(){
       const t = (el.textContent || '').toLowerCase();
       const h = (el.getAttribute('href') || '').toLowerCase();
       const o = (el.getAttribute('onclick') || '').toLowerCase();
-      if (t.includes('csv') || t.includes('export') || h.includes('csv') || o.includes('csv') || t.trim() === '❓') {
+      if (!t.includes('aktual') && !t.includes('refresh') && (t.includes('csv') || t.includes('export') || h.includes('csv') || o.includes('csv') || t.trim() === '❓')) {
         el.style.setProperty('display', 'none', 'important');
       }
     });
@@ -1947,7 +1982,7 @@ function toggleWFullScreen(){
       const t = (el.textContent || '').toLowerCase();
       const h = (el.getAttribute('href') || '').toLowerCase();
       const o = (el.getAttribute('onclick') || '').toLowerCase();
-      if (t.includes('csv') || t.includes('export') || h.includes('csv') || o.includes('csv') || t.trim() === '❓') {
+      if (!t.includes('aktual') && !t.includes('refresh') && (t.includes('csv') || t.includes('export') || h.includes('csv') || o.includes('csv') || t.trim() === '❓')) {
         el.style.setProperty('display', 'none', 'important');
       }
     });
@@ -2048,7 +2083,7 @@ function toggleWFullScreen(){
       const t = (el.textContent || '').toLowerCase();
       const h = (el.getAttribute('href') || '').toLowerCase();
       const o = (el.getAttribute('onclick') || '').toLowerCase();
-      if (t.includes('csv') || t.includes('export') || h.includes('csv') || o.includes('csv') || t.trim() === '❓') {
+      if (!t.includes('aktual') && !t.includes('refresh') && (t.includes('csv') || t.includes('export') || h.includes('csv') || o.includes('csv') || t.trim() === '❓')) {
         el.style.setProperty('display', 'none', 'important');
       }
     });
@@ -2248,7 +2283,7 @@ function toggleWFullScreen(){
       const t = (el.textContent || '').toLowerCase();
       const h = (el.getAttribute('href') || '').toLowerCase();
       const o = (el.getAttribute('onclick') || '').toLowerCase();
-      if (t.includes('csv') || t.includes('export') || h.includes('csv') || o.includes('csv') || t.trim() === '❓') {
+      if (!t.includes('aktual') && !t.includes('refresh') && (t.includes('csv') || t.includes('export') || h.includes('csv') || o.includes('csv') || t.trim() === '❓')) {
         el.style.setProperty('display', 'none', 'important');
       }
     });
@@ -2788,7 +2823,7 @@ function toggleWFullScreen(){
       const t = (el.textContent || '').toLowerCase();
       const h = (el.getAttribute('href') || '').toLowerCase();
       const o = (el.getAttribute('onclick') || '').toLowerCase();
-      if (t.includes('csv') || t.includes('export') || h.includes('csv') || o.includes('csv') || t.trim() === '❓') {
+      if (!t.includes('aktual') && !t.includes('refresh') && (t.includes('csv') || t.includes('export') || h.includes('csv') || o.includes('csv') || t.trim() === '❓')) {
         el.style.setProperty('display', 'none', 'important');
       }
     });
@@ -2936,7 +2971,7 @@ function toggleWFullScreen(){
       const t = (el.textContent || '').toLowerCase();
       const h = (el.getAttribute('href') || '').toLowerCase();
       const o = (el.getAttribute('onclick') || '').toLowerCase();
-      if (t.includes('csv') || t.includes('export') || h.includes('csv') || o.includes('csv') || t.trim() === '❓') {
+      if (!t.includes('aktual') && !t.includes('refresh') && (t.includes('csv') || t.includes('export') || h.includes('csv') || o.includes('csv') || t.trim() === '❓')) {
         el.style.setProperty('display', 'none', 'important');
       }
     });
@@ -3265,7 +3300,7 @@ function toggleWFullScreen(){
       const t = (el.textContent || '').toLowerCase();
       const h = (el.getAttribute('href') || '').toLowerCase();
       const o = (el.getAttribute('onclick') || '').toLowerCase();
-      if (t.includes('csv') || t.includes('export') || h.includes('csv') || o.includes('csv') || t.trim() === '❓') {
+      if (!t.includes('aktual') && !t.includes('refresh') && (t.includes('csv') || t.includes('export') || h.includes('csv') || o.includes('csv') || t.trim() === '❓')) {
         el.style.setProperty('display', 'none', 'important');
       }
     });
@@ -3338,7 +3373,7 @@ function toggleWFullScreen(){
       const t = (el.textContent || '').toLowerCase();
       const h = (el.getAttribute('href') || '').toLowerCase();
       const o = (el.getAttribute('onclick') || '').toLowerCase();
-      if (t.includes('csv') || t.includes('export') || h.includes('csv') || o.includes('csv') || t.trim() === '❓') {
+      if (!t.includes('aktual') && !t.includes('refresh') && (t.includes('csv') || t.includes('export') || h.includes('csv') || o.includes('csv') || t.trim() === '❓')) {
         el.style.setProperty('display', 'none', 'important');
       }
     });
@@ -3430,7 +3465,7 @@ function toggleWFullScreen(){
       const t = (el.textContent || '').toLowerCase();
       const h = (el.getAttribute('href') || '').toLowerCase();
       const o = (el.getAttribute('onclick') || '').toLowerCase();
-      if (t.includes('csv') || t.includes('export') || h.includes('csv') || o.includes('csv') || t.trim() === '❓') {
+      if (!t.includes('aktual') && !t.includes('refresh') && (t.includes('csv') || t.includes('export') || h.includes('csv') || o.includes('csv') || t.trim() === '❓')) {
         el.style.setProperty('display', 'none', 'important');
       }
     });
@@ -3548,6 +3583,9 @@ div[style*="z-index:1005"] > div, div[style*="z-index: 1005"] > div, .modal-card
 
 
 .actions a[href*="csv"], .actions a[href*="export"], #wHelpBtn { display: none !important; }
+
+
+label, .lbl { display: block; margin-bottom: 5px; }
 
 </style>
 <div id="bgOverlay"></div><canvas id="bgPartCanvas"></canvas>
@@ -3746,7 +3784,7 @@ function toggleWFullScreen(){
       const t = (el.textContent || '').toLowerCase();
       const h = (el.getAttribute('href') || '').toLowerCase();
       const o = (el.getAttribute('onclick') || '').toLowerCase();
-      if (t.includes('csv') || t.includes('export') || h.includes('csv') || o.includes('csv') || t.trim() === '❓') {
+      if (!t.includes('aktual') && !t.includes('refresh') && (t.includes('csv') || t.includes('export') || h.includes('csv') || o.includes('csv') || t.trim() === '❓')) {
         el.style.setProperty('display', 'none', 'important');
       }
     });
@@ -3862,7 +3900,7 @@ function toggleWFullScreen(){
       const t = (el.textContent || '').toLowerCase();
       const h = (el.getAttribute('href') || '').toLowerCase();
       const o = (el.getAttribute('onclick') || '').toLowerCase();
-      if (t.includes('csv') || t.includes('export') || h.includes('csv') || o.includes('csv') || t.trim() === '❓') {
+      if (!t.includes('aktual') && !t.includes('refresh') && (t.includes('csv') || t.includes('export') || h.includes('csv') || o.includes('csv') || t.trim() === '❓')) {
         el.style.setProperty('display', 'none', 'important');
       }
     });
@@ -3990,7 +4028,7 @@ function toggleWFullScreen(){
       const t = (el.textContent || '').toLowerCase();
       const h = (el.getAttribute('href') || '').toLowerCase();
       const o = (el.getAttribute('onclick') || '').toLowerCase();
-      if (t.includes('csv') || t.includes('export') || h.includes('csv') || o.includes('csv') || t.trim() === '❓') {
+      if (!t.includes('aktual') && !t.includes('refresh') && (t.includes('csv') || t.includes('export') || h.includes('csv') || o.includes('csv') || t.trim() === '❓')) {
         el.style.setProperty('display', 'none', 'important');
       }
     });
