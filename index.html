@@ -63,6 +63,23 @@ function toggleWFullScreen(){
   setTimeout(cleanTopbar, 900);
 })();
 
+
+(function(){
+  const hideTopItems = () => {
+    document.querySelectorAll('.actions button, .actions a').forEach(el => {
+      const t = (el.textContent || '').toLowerCase();
+      const h = (el.getAttribute('href') || '').toLowerCase();
+      const o = (el.getAttribute('onclick') || '').toLowerCase();
+      if (t.includes('csv') || t.includes('export') || h.includes('csv') || o.includes('csv') || t.trim() === '❓') {
+        el.style.setProperty('display', 'none', 'important');
+      }
+    });
+  };
+  const mo = new MutationObserver(hideTopItems);
+  mo.observe(document.body, { childList: true, subtree: true });
+  hideTopItems();
+})();
+
 </script><style>
 :root{--bg:#0f172a;--card:#1e293b;--text:#f8fafc;--muted:#94a3b8;--border:#334155;--accent:#38bdf8;--btn:#1e293b;--btn-act:#0284c7;--tcol:#f97316;--dcol:#a855f7;--hcol:#38bdf8;--wcol:#34d399;--gcol:#f43f5e;--rcol:#3b82f6}
 [data-theme="light"]{--bg:#f1f5f9;--card:#fff;--text:#0f172a;--muted:#64748b;--border:#cbd5e1;--accent:#0284c7;--btn:#fff;--btn-act:#0284c7;--tcol:#ea580c;--dcol:#7e22ce;--hcol:#0284c7;--wcol:#059669;--gcol:#e11d48;--rcol:#2563eb}
@@ -203,6 +220,9 @@ div[style*="z-index:1005"] > div, div[style*="z-index: 1005"] > div, .modal-card
   overflow: auto !important;
   box-sizing: border-box !important;
 }
+
+
+.actions a[href*="csv"], .actions a[href*="export"], #wHelpBtn { display: none !important; }
 
 </style><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 </head><body><div class="container">
@@ -427,6 +447,23 @@ function toggleWFullScreen(){
   setTimeout(cleanTopbar, 900);
 })();
 
+
+(function(){
+  const hideTopItems = () => {
+    document.querySelectorAll('.actions button, .actions a').forEach(el => {
+      const t = (el.textContent || '').toLowerCase();
+      const h = (el.getAttribute('href') || '').toLowerCase();
+      const o = (el.getAttribute('onclick') || '').toLowerCase();
+      if (t.includes('csv') || t.includes('export') || h.includes('csv') || o.includes('csv') || t.trim() === '❓') {
+        el.style.setProperty('display', 'none', 'important');
+      }
+    });
+  };
+  const mo = new MutationObserver(hideTopItems);
+  mo.observe(document.body, { childList: true, subtree: true });
+  hideTopItems();
+})();
+
 </script><script>
 (function(){
   const act = document.querySelector('.actions');
@@ -441,7 +478,7 @@ function toggleWFullScreen(){
     return e;
   };
 
-  const helpBtn = mkEl('button', '', '❓'); helpBtn.className = 'btn';
+  const helpBtn = mkEl('button', 'display:none', '❓'); helpBtn.className = 'btn'; helpBtn.id = 'wHelpBtn';
   const setBtn = mkEl('button', '', '⚙️ Einstellungen'); setBtn.className = 'btn'; setBtn.id = 'settingsBtn';
   act.insertBefore(setBtn, act.firstChild);
   act.insertBefore(helpBtn, act.firstChild);
@@ -650,6 +687,23 @@ function toggleWFullScreen(){
   };
   setTimeout(cleanTopbar, 250);
   setTimeout(cleanTopbar, 900);
+})();
+
+
+(function(){
+  const hideTopItems = () => {
+    document.querySelectorAll('.actions button, .actions a').forEach(el => {
+      const t = (el.textContent || '').toLowerCase();
+      const h = (el.getAttribute('href') || '').toLowerCase();
+      const o = (el.getAttribute('onclick') || '').toLowerCase();
+      if (t.includes('csv') || t.includes('export') || h.includes('csv') || o.includes('csv') || t.trim() === '❓') {
+        el.style.setProperty('display', 'none', 'important');
+      }
+    });
+  };
+  const mo = new MutationObserver(hideTopItems);
+  mo.observe(document.body, { childList: true, subtree: true });
+  hideTopItems();
 })();
 
 </script><script>
@@ -1331,6 +1385,23 @@ function toggleWFullScreen(){
   setTimeout(cleanTopbar, 900);
 })();
 
+
+(function(){
+  const hideTopItems = () => {
+    document.querySelectorAll('.actions button, .actions a').forEach(el => {
+      const t = (el.textContent || '').toLowerCase();
+      const h = (el.getAttribute('href') || '').toLowerCase();
+      const o = (el.getAttribute('onclick') || '').toLowerCase();
+      if (t.includes('csv') || t.includes('export') || h.includes('csv') || o.includes('csv') || t.trim() === '❓') {
+        el.style.setProperty('display', 'none', 'important');
+      }
+    });
+  };
+  const mo = new MutationObserver(hideTopItems);
+  mo.observe(document.body, { childList: true, subtree: true });
+  hideTopItems();
+})();
+
 </script><script>
 (function(){
   const U = window._wetterUI; if(!U) return;
@@ -1484,6 +1555,23 @@ function toggleWFullScreen(){
   };
   setTimeout(cleanTopbar, 250);
   setTimeout(cleanTopbar, 900);
+})();
+
+
+(function(){
+  const hideTopItems = () => {
+    document.querySelectorAll('.actions button, .actions a').forEach(el => {
+      const t = (el.textContent || '').toLowerCase();
+      const h = (el.getAttribute('href') || '').toLowerCase();
+      const o = (el.getAttribute('onclick') || '').toLowerCase();
+      if (t.includes('csv') || t.includes('export') || h.includes('csv') || o.includes('csv') || t.trim() === '❓') {
+        el.style.setProperty('display', 'none', 'important');
+      }
+    });
+  };
+  const mo = new MutationObserver(hideTopItems);
+  mo.observe(document.body, { childList: true, subtree: true });
+  hideTopItems();
 })();
 
 </script><script>
@@ -1675,6 +1763,23 @@ function toggleWFullScreen(){
   setTimeout(cleanTopbar, 900);
 })();
 
+
+(function(){
+  const hideTopItems = () => {
+    document.querySelectorAll('.actions button, .actions a').forEach(el => {
+      const t = (el.textContent || '').toLowerCase();
+      const h = (el.getAttribute('href') || '').toLowerCase();
+      const o = (el.getAttribute('onclick') || '').toLowerCase();
+      if (t.includes('csv') || t.includes('export') || h.includes('csv') || o.includes('csv') || t.trim() === '❓') {
+        el.style.setProperty('display', 'none', 'important');
+      }
+    });
+  };
+  const mo = new MutationObserver(hideTopItems);
+  mo.observe(document.body, { childList: true, subtree: true });
+  hideTopItems();
+})();
+
 </script><script>
 (function(){
   const rBox = document.querySelector('[data-id="c_rose"]');
@@ -1776,6 +1881,23 @@ function toggleWFullScreen(){
   };
   setTimeout(cleanTopbar, 250);
   setTimeout(cleanTopbar, 900);
+})();
+
+
+(function(){
+  const hideTopItems = () => {
+    document.querySelectorAll('.actions button, .actions a').forEach(el => {
+      const t = (el.textContent || '').toLowerCase();
+      const h = (el.getAttribute('href') || '').toLowerCase();
+      const o = (el.getAttribute('onclick') || '').toLowerCase();
+      if (t.includes('csv') || t.includes('export') || h.includes('csv') || o.includes('csv') || t.trim() === '❓') {
+        el.style.setProperty('display', 'none', 'important');
+      }
+    });
+  };
+  const mo = new MutationObserver(hideTopItems);
+  mo.observe(document.body, { childList: true, subtree: true });
+  hideTopItems();
 })();
 
 </script><script>
@@ -1956,6 +2078,23 @@ function toggleWFullScreen(){
   setTimeout(cleanTopbar, 900);
 })();
 
+
+(function(){
+  const hideTopItems = () => {
+    document.querySelectorAll('.actions button, .actions a').forEach(el => {
+      const t = (el.textContent || '').toLowerCase();
+      const h = (el.getAttribute('href') || '').toLowerCase();
+      const o = (el.getAttribute('onclick') || '').toLowerCase();
+      if (t.includes('csv') || t.includes('export') || h.includes('csv') || o.includes('csv') || t.trim() === '❓') {
+        el.style.setProperty('display', 'none', 'important');
+      }
+    });
+  };
+  const mo = new MutationObserver(hideTopItems);
+  mo.observe(document.body, { childList: true, subtree: true });
+  hideTopItems();
+})();
+
 </script><script>
 (function(){
   const U = window._wetterUI; if(!U) return;
@@ -2052,6 +2191,23 @@ function toggleWFullScreen(){
   };
   setTimeout(cleanTopbar, 250);
   setTimeout(cleanTopbar, 900);
+})();
+
+
+(function(){
+  const hideTopItems = () => {
+    document.querySelectorAll('.actions button, .actions a').forEach(el => {
+      const t = (el.textContent || '').toLowerCase();
+      const h = (el.getAttribute('href') || '').toLowerCase();
+      const o = (el.getAttribute('onclick') || '').toLowerCase();
+      if (t.includes('csv') || t.includes('export') || h.includes('csv') || o.includes('csv') || t.trim() === '❓') {
+        el.style.setProperty('display', 'none', 'important');
+      }
+    });
+  };
+  const mo = new MutationObserver(hideTopItems);
+  mo.observe(document.body, { childList: true, subtree: true });
+  hideTopItems();
 })();
 
 </script><script>
@@ -2249,6 +2405,23 @@ function toggleWFullScreen(){
   };
   setTimeout(cleanTopbar, 250);
   setTimeout(cleanTopbar, 900);
+})();
+
+
+(function(){
+  const hideTopItems = () => {
+    document.querySelectorAll('.actions button, .actions a').forEach(el => {
+      const t = (el.textContent || '').toLowerCase();
+      const h = (el.getAttribute('href') || '').toLowerCase();
+      const o = (el.getAttribute('onclick') || '').toLowerCase();
+      if (t.includes('csv') || t.includes('export') || h.includes('csv') || o.includes('csv') || t.trim() === '❓') {
+        el.style.setProperty('display', 'none', 'important');
+      }
+    });
+  };
+  const mo = new MutationObserver(hideTopItems);
+  mo.observe(document.body, { childList: true, subtree: true });
+  hideTopItems();
 })();
 
 </script><script>
@@ -2788,6 +2961,23 @@ function toggleWFullScreen(){
   setTimeout(cleanTopbar, 900);
 })();
 
+
+(function(){
+  const hideTopItems = () => {
+    document.querySelectorAll('.actions button, .actions a').forEach(el => {
+      const t = (el.textContent || '').toLowerCase();
+      const h = (el.getAttribute('href') || '').toLowerCase();
+      const o = (el.getAttribute('onclick') || '').toLowerCase();
+      if (t.includes('csv') || t.includes('export') || h.includes('csv') || o.includes('csv') || t.trim() === '❓') {
+        el.style.setProperty('display', 'none', 'important');
+      }
+    });
+  };
+  const mo = new MutationObserver(hideTopItems);
+  mo.observe(document.body, { childList: true, subtree: true });
+  hideTopItems();
+})();
+
 </script><script>
 (function(){
   const mapEN = [
@@ -2931,6 +3121,23 @@ function toggleWFullScreen(){
   };
   setTimeout(cleanTopbar, 250);
   setTimeout(cleanTopbar, 900);
+})();
+
+
+(function(){
+  const hideTopItems = () => {
+    document.querySelectorAll('.actions button, .actions a').forEach(el => {
+      const t = (el.textContent || '').toLowerCase();
+      const h = (el.getAttribute('href') || '').toLowerCase();
+      const o = (el.getAttribute('onclick') || '').toLowerCase();
+      if (t.includes('csv') || t.includes('export') || h.includes('csv') || o.includes('csv') || t.trim() === '❓') {
+        el.style.setProperty('display', 'none', 'important');
+      }
+    });
+  };
+  const mo = new MutationObserver(hideTopItems);
+  mo.observe(document.body, { childList: true, subtree: true });
+  hideTopItems();
 })();
 
 </script>
@@ -3259,6 +3466,23 @@ function toggleWFullScreen(){
   setTimeout(cleanTopbar, 900);
 })();
 
+
+(function(){
+  const hideTopItems = () => {
+    document.querySelectorAll('.actions button, .actions a').forEach(el => {
+      const t = (el.textContent || '').toLowerCase();
+      const h = (el.getAttribute('href') || '').toLowerCase();
+      const o = (el.getAttribute('onclick') || '').toLowerCase();
+      if (t.includes('csv') || t.includes('export') || h.includes('csv') || o.includes('csv') || t.trim() === '❓') {
+        el.style.setProperty('display', 'none', 'important');
+      }
+    });
+  };
+  const mo = new MutationObserver(hideTopItems);
+  mo.observe(document.body, { childList: true, subtree: true });
+  hideTopItems();
+})();
+
 </script>
 <script>
 document.addEventListener('click', () => {
@@ -3327,6 +3551,23 @@ function toggleWFullScreen(){
   };
   setTimeout(cleanTopbar, 250);
   setTimeout(cleanTopbar, 900);
+})();
+
+
+(function(){
+  const hideTopItems = () => {
+    document.querySelectorAll('.actions button, .actions a').forEach(el => {
+      const t = (el.textContent || '').toLowerCase();
+      const h = (el.getAttribute('href') || '').toLowerCase();
+      const o = (el.getAttribute('onclick') || '').toLowerCase();
+      if (t.includes('csv') || t.includes('export') || h.includes('csv') || o.includes('csv') || t.trim() === '❓') {
+        el.style.setProperty('display', 'none', 'important');
+      }
+    });
+  };
+  const mo = new MutationObserver(hideTopItems);
+  mo.observe(document.body, { childList: true, subtree: true });
+  hideTopItems();
 })();
 
 </script>
@@ -3418,6 +3659,23 @@ function toggleWFullScreen(){
   setTimeout(cleanTopbar, 900);
 })();
 
+
+(function(){
+  const hideTopItems = () => {
+    document.querySelectorAll('.actions button, .actions a').forEach(el => {
+      const t = (el.textContent || '').toLowerCase();
+      const h = (el.getAttribute('href') || '').toLowerCase();
+      const o = (el.getAttribute('onclick') || '').toLowerCase();
+      if (t.includes('csv') || t.includes('export') || h.includes('csv') || o.includes('csv') || t.trim() === '❓') {
+        el.style.setProperty('display', 'none', 'important');
+      }
+    });
+  };
+  const mo = new MutationObserver(hideTopItems);
+  mo.observe(document.body, { childList: true, subtree: true });
+  hideTopItems();
+})();
+
 </script>
 <style>
 @keyframes bgFlowAnim{0%{background-position:0% 50%}50%{background-position:100% 50%}100%{background-position:0% 50%}}
@@ -3497,6 +3755,9 @@ div[style*="z-index:1005"] > div, div[style*="z-index: 1005"] > div, .modal-card
   overflow: auto !important;
   box-sizing: border-box !important;
 }
+
+
+.actions a[href*="csv"], .actions a[href*="export"], #wHelpBtn { display: none !important; }
 
 </style>
 <div id="bgOverlay"></div><canvas id="bgPartCanvas"></canvas>
@@ -3728,6 +3989,23 @@ function toggleWFullScreen(){
   setTimeout(cleanTopbar, 900);
 })();
 
+
+(function(){
+  const hideTopItems = () => {
+    document.querySelectorAll('.actions button, .actions a').forEach(el => {
+      const t = (el.textContent || '').toLowerCase();
+      const h = (el.getAttribute('href') || '').toLowerCase();
+      const o = (el.getAttribute('onclick') || '').toLowerCase();
+      if (t.includes('csv') || t.includes('export') || h.includes('csv') || o.includes('csv') || t.trim() === '❓') {
+        el.style.setProperty('display', 'none', 'important');
+      }
+    });
+  };
+  const mo = new MutationObserver(hideTopItems);
+  mo.observe(document.body, { childList: true, subtree: true });
+  hideTopItems();
+})();
+
 </script>
 <script>
 (function(){
@@ -3839,6 +4117,23 @@ function toggleWFullScreen(){
   };
   setTimeout(cleanTopbar, 250);
   setTimeout(cleanTopbar, 900);
+})();
+
+
+(function(){
+  const hideTopItems = () => {
+    document.querySelectorAll('.actions button, .actions a').forEach(el => {
+      const t = (el.textContent || '').toLowerCase();
+      const h = (el.getAttribute('href') || '').toLowerCase();
+      const o = (el.getAttribute('onclick') || '').toLowerCase();
+      if (t.includes('csv') || t.includes('export') || h.includes('csv') || o.includes('csv') || t.trim() === '❓') {
+        el.style.setProperty('display', 'none', 'important');
+      }
+    });
+  };
+  const mo = new MutationObserver(hideTopItems);
+  mo.observe(document.body, { childList: true, subtree: true });
+  hideTopItems();
 })();
 
 </script>
@@ -3964,6 +4259,23 @@ function toggleWFullScreen(){
   };
   setTimeout(cleanTopbar, 250);
   setTimeout(cleanTopbar, 900);
+})();
+
+
+(function(){
+  const hideTopItems = () => {
+    document.querySelectorAll('.actions button, .actions a').forEach(el => {
+      const t = (el.textContent || '').toLowerCase();
+      const h = (el.getAttribute('href') || '').toLowerCase();
+      const o = (el.getAttribute('onclick') || '').toLowerCase();
+      if (t.includes('csv') || t.includes('export') || h.includes('csv') || o.includes('csv') || t.trim() === '❓') {
+        el.style.setProperty('display', 'none', 'important');
+      }
+    });
+  };
+  const mo = new MutationObserver(hideTopItems);
+  mo.observe(document.body, { childList: true, subtree: true });
+  hideTopItems();
 })();
 
 </script>
