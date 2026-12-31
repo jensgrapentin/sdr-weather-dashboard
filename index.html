@@ -25,48 +25,6 @@ function toggleWFullScreen(){
 
 
 (function(){
-  const cleanTopbar = () => {
-    // CSV-Export-Button aus der Hauptleiste entfernen (bleibt in den Einstellungen)
-    document.querySelectorAll('.actions button, .actions a').forEach(el => {
-      if ((el.textContent || '').toLowerCase().includes('csv')) el.style.display = 'none';
-    });
-    // Hilfe-Button (❓) aus der Hauptleiste ausblenden und als Tab in Einstellungen einhängen
-    const helpBtn = Array.from(document.querySelectorAll('.actions button')).find(b => (b.textContent || '').trim() === '❓');
-    const setBtn = document.getElementById('settingsBtn');
-    if (helpBtn && setBtn && !window._helpMovedToSettings) {
-      helpBtn.style.display = 'none';
-      window._helpMovedToSettings = true;
-      setBtn.addEventListener('click', () => {
-        setTimeout(() => {
-          const modal = Array.from(document.querySelectorAll('div[style*="z-index:1005"], div[style*="z-index: 1005"]')).find(m => m.style.display !== 'none');
-          if (!modal) return;
-          const card = modal.firstElementChild;
-          if (card) {
-            if (card.offsetHeight > window.innerHeight * 0.88) card.style.height = '82vh';
-            if (card.offsetWidth > window.innerWidth * 0.94) card.style.width = '740px';
-          }
-          const backupTab = Array.from(modal.querySelectorAll('button')).find(b => (b.textContent || '').includes('Backup'));
-          const tabBar = backupTab ? backupTab.parentElement : null;
-          if (tabBar && !tabBar.querySelector('[data-help-tab]')) {
-            const hTab = document.createElement('button');
-            hTab.type = 'button';
-            hTab.className = backupTab.className;
-            hTab.style.cssText = backupTab.style.cssText;
-            hTab.dataset.helpTab = '1';
-            hTab.textContent = 'ℹ️ Hilfe & Info';
-            hTab.onclick = () => { modal.style.display = 'none'; helpBtn.click(); };
-            tabBar.appendChild(hTab);
-          }
-        }, 60);
-      });
-    }
-  };
-  setTimeout(cleanTopbar, 250);
-  setTimeout(cleanTopbar, 900);
-})();
-
-
-(function(){
   const hideTopItems = () => {
     document.querySelectorAll('.actions button, .actions a').forEach(el => {
       const t = (el.textContent || '').toLowerCase();
@@ -80,6 +38,32 @@ function toggleWFullScreen(){
   const mo = new MutationObserver(hideTopItems);
   mo.observe(document.body, { childList: true, subtree: true });
   hideTopItems();
+})();
+
+
+(function(){
+  const attachHelpTab = () => {
+    const backupTab = Array.from(document.querySelectorAll('button')).find(b => (b.textContent || '').trim().includes('Backup') && b.parentElement && b.parentElement.querySelectorAll('button').length >= 4);
+    if (!backupTab) return;
+    const tabBar = backupTab.parentElement;
+    if (tabBar.querySelector('[data-help-tab]')) return;
+    const hTab = document.createElement('button');
+    hTab.type = 'button';
+    hTab.className = backupTab.className;
+    hTab.style.cssText = backupTab.style.cssText;
+    hTab.dataset.helpTab = '1';
+    hTab.textContent = 'ℹ️ Hilfe & Info';
+    hTab.onclick = () => {
+      const modal = backupTab.closest('div[style*="z-index"]');
+      if (modal) modal.style.display = 'none';
+      const hb = document.getElementById('wHelpBtn') || Array.from(document.querySelectorAll('button')).find(b => (b.textContent || '').trim() === '❓');
+      if (hb) hb.click();
+    };
+    tabBar.appendChild(hTab);
+  };
+  const mo = new MutationObserver(attachHelpTab);
+  mo.observe(document.body, { childList: true, subtree: true });
+  attachHelpTab();
 })();
 
 </script><style>
@@ -411,46 +395,6 @@ function toggleWFullScreen(){
 
 
 (function(){
-  const cleanTopbar = () => {
-    // CSV-Export-Button aus der Hauptleiste entfernen (bleibt in den Einstellungen)
-    document.querySelectorAll('.actions button, .actions a').forEach(el => {
-      if ((el.textContent || '').toLowerCase().includes('csv')) el.style.display = 'none';
-    });
-    // Hilfe-Button (❓) aus der Hauptleiste ausblenden und als Tab in Einstellungen einhängen
-    const helpBtn = Array.from(document.querySelectorAll('.actions button')).find(b => (b.textContent || '').trim() === '❓');
-    const setBtn = document.getElementById('settingsBtn');
-    if (helpBtn && setBtn && !window._helpMovedToSettings) {
-      helpBtn.style.display = 'none';
-      window._helpMovedToSettings = true;
-      setBtn.addEventListener('click', () => {
-        setTimeout(() => {
-          const modal = Array.from(document.querySelectorAll('div[style*="z-index:1005"], div[style*="z-index: 1005"]')).find(m => m.style.display !== 'none');
-          if (!modal) return;
-          const card = modal.firstElementChild;
-          if (card) {
-            if (card.offsetHeight > window.innerHeight * 0.88) card.style.height = '82vh';
-            if (card.offsetWidth > window.innerWidth * 0.94) card.style.width = '740px';
-          }
-          const tabBar = modal.querySelector('.tabs') || Array.from(modal.querySelectorAll('div')).find(d => d.querySelectorAll('button').length >= 3 && d.offsetHeight < 70);
-          if (tabBar && !tabBar.querySelector('[data-help-tab]')) {
-            const hTab = document.createElement('button');
-            hTab.type = 'button';
-            hTab.className = tabBar.firstElementChild ? tabBar.firstElementChild.className : 'btn';
-            hTab.dataset.helpTab = '1';
-            hTab.textContent = 'ℹ️ Hilfe & Info';
-            hTab.onclick = () => { modal.style.display = 'none'; helpBtn.click(); };
-            tabBar.appendChild(hTab);
-          }
-        }, 60);
-      });
-    }
-  };
-  setTimeout(cleanTopbar, 250);
-  setTimeout(cleanTopbar, 900);
-})();
-
-
-(function(){
   const hideTopItems = () => {
     document.querySelectorAll('.actions button, .actions a').forEach(el => {
       const t = (el.textContent || '').toLowerCase();
@@ -464,6 +408,32 @@ function toggleWFullScreen(){
   const mo = new MutationObserver(hideTopItems);
   mo.observe(document.body, { childList: true, subtree: true });
   hideTopItems();
+})();
+
+
+(function(){
+  const attachHelpTab = () => {
+    const backupTab = Array.from(document.querySelectorAll('button')).find(b => (b.textContent || '').trim().includes('Backup') && b.parentElement && b.parentElement.querySelectorAll('button').length >= 4);
+    if (!backupTab) return;
+    const tabBar = backupTab.parentElement;
+    if (tabBar.querySelector('[data-help-tab]')) return;
+    const hTab = document.createElement('button');
+    hTab.type = 'button';
+    hTab.className = backupTab.className;
+    hTab.style.cssText = backupTab.style.cssText;
+    hTab.dataset.helpTab = '1';
+    hTab.textContent = 'ℹ️ Hilfe & Info';
+    hTab.onclick = () => {
+      const modal = backupTab.closest('div[style*="z-index"]');
+      if (modal) modal.style.display = 'none';
+      const hb = document.getElementById('wHelpBtn') || Array.from(document.querySelectorAll('button')).find(b => (b.textContent || '').trim() === '❓');
+      if (hb) hb.click();
+    };
+    tabBar.appendChild(hTab);
+  };
+  const mo = new MutationObserver(attachHelpTab);
+  mo.observe(document.body, { childList: true, subtree: true });
+  attachHelpTab();
 })();
 
 </script><script>
@@ -653,46 +623,6 @@ function toggleWFullScreen(){
 
 
 (function(){
-  const cleanTopbar = () => {
-    // CSV-Export-Button aus der Hauptleiste entfernen (bleibt in den Einstellungen)
-    document.querySelectorAll('.actions button, .actions a').forEach(el => {
-      if ((el.textContent || '').toLowerCase().includes('csv')) el.style.display = 'none';
-    });
-    // Hilfe-Button (❓) aus der Hauptleiste ausblenden und als Tab in Einstellungen einhängen
-    const helpBtn = Array.from(document.querySelectorAll('.actions button')).find(b => (b.textContent || '').trim() === '❓');
-    const setBtn = document.getElementById('settingsBtn');
-    if (helpBtn && setBtn && !window._helpMovedToSettings) {
-      helpBtn.style.display = 'none';
-      window._helpMovedToSettings = true;
-      setBtn.addEventListener('click', () => {
-        setTimeout(() => {
-          const modal = Array.from(document.querySelectorAll('div[style*="z-index:1005"], div[style*="z-index: 1005"]')).find(m => m.style.display !== 'none');
-          if (!modal) return;
-          const card = modal.firstElementChild;
-          if (card) {
-            if (card.offsetHeight > window.innerHeight * 0.88) card.style.height = '82vh';
-            if (card.offsetWidth > window.innerWidth * 0.94) card.style.width = '740px';
-          }
-          const tabBar = modal.querySelector('.tabs') || Array.from(modal.querySelectorAll('div')).find(d => d.querySelectorAll('button').length >= 3 && d.offsetHeight < 70);
-          if (tabBar && !tabBar.querySelector('[data-help-tab]')) {
-            const hTab = document.createElement('button');
-            hTab.type = 'button';
-            hTab.className = tabBar.firstElementChild ? tabBar.firstElementChild.className : 'btn';
-            hTab.dataset.helpTab = '1';
-            hTab.textContent = 'ℹ️ Hilfe & Info';
-            hTab.onclick = () => { modal.style.display = 'none'; helpBtn.click(); };
-            tabBar.appendChild(hTab);
-          }
-        }, 60);
-      });
-    }
-  };
-  setTimeout(cleanTopbar, 250);
-  setTimeout(cleanTopbar, 900);
-})();
-
-
-(function(){
   const hideTopItems = () => {
     document.querySelectorAll('.actions button, .actions a').forEach(el => {
       const t = (el.textContent || '').toLowerCase();
@@ -706,6 +636,32 @@ function toggleWFullScreen(){
   const mo = new MutationObserver(hideTopItems);
   mo.observe(document.body, { childList: true, subtree: true });
   hideTopItems();
+})();
+
+
+(function(){
+  const attachHelpTab = () => {
+    const backupTab = Array.from(document.querySelectorAll('button')).find(b => (b.textContent || '').trim().includes('Backup') && b.parentElement && b.parentElement.querySelectorAll('button').length >= 4);
+    if (!backupTab) return;
+    const tabBar = backupTab.parentElement;
+    if (tabBar.querySelector('[data-help-tab]')) return;
+    const hTab = document.createElement('button');
+    hTab.type = 'button';
+    hTab.className = backupTab.className;
+    hTab.style.cssText = backupTab.style.cssText;
+    hTab.dataset.helpTab = '1';
+    hTab.textContent = 'ℹ️ Hilfe & Info';
+    hTab.onclick = () => {
+      const modal = backupTab.closest('div[style*="z-index"]');
+      if (modal) modal.style.display = 'none';
+      const hb = document.getElementById('wHelpBtn') || Array.from(document.querySelectorAll('button')).find(b => (b.textContent || '').trim() === '❓');
+      if (hb) hb.click();
+    };
+    tabBar.appendChild(hTab);
+  };
+  const mo = new MutationObserver(attachHelpTab);
+  mo.observe(document.body, { childList: true, subtree: true });
+  attachHelpTab();
 })();
 
 </script><script>
@@ -1349,46 +1305,6 @@ function toggleWFullScreen(){
 
 
 (function(){
-  const cleanTopbar = () => {
-    // CSV-Export-Button aus der Hauptleiste entfernen (bleibt in den Einstellungen)
-    document.querySelectorAll('.actions button, .actions a').forEach(el => {
-      if ((el.textContent || '').toLowerCase().includes('csv')) el.style.display = 'none';
-    });
-    // Hilfe-Button (❓) aus der Hauptleiste ausblenden und als Tab in Einstellungen einhängen
-    const helpBtn = Array.from(document.querySelectorAll('.actions button')).find(b => (b.textContent || '').trim() === '❓');
-    const setBtn = document.getElementById('settingsBtn');
-    if (helpBtn && setBtn && !window._helpMovedToSettings) {
-      helpBtn.style.display = 'none';
-      window._helpMovedToSettings = true;
-      setBtn.addEventListener('click', () => {
-        setTimeout(() => {
-          const modal = Array.from(document.querySelectorAll('div[style*="z-index:1005"], div[style*="z-index: 1005"]')).find(m => m.style.display !== 'none');
-          if (!modal) return;
-          const card = modal.firstElementChild;
-          if (card) {
-            if (card.offsetHeight > window.innerHeight * 0.88) card.style.height = '82vh';
-            if (card.offsetWidth > window.innerWidth * 0.94) card.style.width = '740px';
-          }
-          const tabBar = modal.querySelector('.tabs') || Array.from(modal.querySelectorAll('div')).find(d => d.querySelectorAll('button').length >= 3 && d.offsetHeight < 70);
-          if (tabBar && !tabBar.querySelector('[data-help-tab]')) {
-            const hTab = document.createElement('button');
-            hTab.type = 'button';
-            hTab.className = tabBar.firstElementChild ? tabBar.firstElementChild.className : 'btn';
-            hTab.dataset.helpTab = '1';
-            hTab.textContent = 'ℹ️ Hilfe & Info';
-            hTab.onclick = () => { modal.style.display = 'none'; helpBtn.click(); };
-            tabBar.appendChild(hTab);
-          }
-        }, 60);
-      });
-    }
-  };
-  setTimeout(cleanTopbar, 250);
-  setTimeout(cleanTopbar, 900);
-})();
-
-
-(function(){
   const hideTopItems = () => {
     document.querySelectorAll('.actions button, .actions a').forEach(el => {
       const t = (el.textContent || '').toLowerCase();
@@ -1402,6 +1318,32 @@ function toggleWFullScreen(){
   const mo = new MutationObserver(hideTopItems);
   mo.observe(document.body, { childList: true, subtree: true });
   hideTopItems();
+})();
+
+
+(function(){
+  const attachHelpTab = () => {
+    const backupTab = Array.from(document.querySelectorAll('button')).find(b => (b.textContent || '').trim().includes('Backup') && b.parentElement && b.parentElement.querySelectorAll('button').length >= 4);
+    if (!backupTab) return;
+    const tabBar = backupTab.parentElement;
+    if (tabBar.querySelector('[data-help-tab]')) return;
+    const hTab = document.createElement('button');
+    hTab.type = 'button';
+    hTab.className = backupTab.className;
+    hTab.style.cssText = backupTab.style.cssText;
+    hTab.dataset.helpTab = '1';
+    hTab.textContent = 'ℹ️ Hilfe & Info';
+    hTab.onclick = () => {
+      const modal = backupTab.closest('div[style*="z-index"]');
+      if (modal) modal.style.display = 'none';
+      const hb = document.getElementById('wHelpBtn') || Array.from(document.querySelectorAll('button')).find(b => (b.textContent || '').trim() === '❓');
+      if (hb) hb.click();
+    };
+    tabBar.appendChild(hTab);
+  };
+  const mo = new MutationObserver(attachHelpTab);
+  mo.observe(document.body, { childList: true, subtree: true });
+  attachHelpTab();
 })();
 
 </script><script>
@@ -1521,46 +1463,6 @@ function toggleWFullScreen(){
 
 
 (function(){
-  const cleanTopbar = () => {
-    // CSV-Export-Button aus der Hauptleiste entfernen (bleibt in den Einstellungen)
-    document.querySelectorAll('.actions button, .actions a').forEach(el => {
-      if ((el.textContent || '').toLowerCase().includes('csv')) el.style.display = 'none';
-    });
-    // Hilfe-Button (❓) aus der Hauptleiste ausblenden und als Tab in Einstellungen einhängen
-    const helpBtn = Array.from(document.querySelectorAll('.actions button')).find(b => (b.textContent || '').trim() === '❓');
-    const setBtn = document.getElementById('settingsBtn');
-    if (helpBtn && setBtn && !window._helpMovedToSettings) {
-      helpBtn.style.display = 'none';
-      window._helpMovedToSettings = true;
-      setBtn.addEventListener('click', () => {
-        setTimeout(() => {
-          const modal = Array.from(document.querySelectorAll('div[style*="z-index:1005"], div[style*="z-index: 1005"]')).find(m => m.style.display !== 'none');
-          if (!modal) return;
-          const card = modal.firstElementChild;
-          if (card) {
-            if (card.offsetHeight > window.innerHeight * 0.88) card.style.height = '82vh';
-            if (card.offsetWidth > window.innerWidth * 0.94) card.style.width = '740px';
-          }
-          const tabBar = modal.querySelector('.tabs') || Array.from(modal.querySelectorAll('div')).find(d => d.querySelectorAll('button').length >= 3 && d.offsetHeight < 70);
-          if (tabBar && !tabBar.querySelector('[data-help-tab]')) {
-            const hTab = document.createElement('button');
-            hTab.type = 'button';
-            hTab.className = tabBar.firstElementChild ? tabBar.firstElementChild.className : 'btn';
-            hTab.dataset.helpTab = '1';
-            hTab.textContent = 'ℹ️ Hilfe & Info';
-            hTab.onclick = () => { modal.style.display = 'none'; helpBtn.click(); };
-            tabBar.appendChild(hTab);
-          }
-        }, 60);
-      });
-    }
-  };
-  setTimeout(cleanTopbar, 250);
-  setTimeout(cleanTopbar, 900);
-})();
-
-
-(function(){
   const hideTopItems = () => {
     document.querySelectorAll('.actions button, .actions a').forEach(el => {
       const t = (el.textContent || '').toLowerCase();
@@ -1574,6 +1476,32 @@ function toggleWFullScreen(){
   const mo = new MutationObserver(hideTopItems);
   mo.observe(document.body, { childList: true, subtree: true });
   hideTopItems();
+})();
+
+
+(function(){
+  const attachHelpTab = () => {
+    const backupTab = Array.from(document.querySelectorAll('button')).find(b => (b.textContent || '').trim().includes('Backup') && b.parentElement && b.parentElement.querySelectorAll('button').length >= 4);
+    if (!backupTab) return;
+    const tabBar = backupTab.parentElement;
+    if (tabBar.querySelector('[data-help-tab]')) return;
+    const hTab = document.createElement('button');
+    hTab.type = 'button';
+    hTab.className = backupTab.className;
+    hTab.style.cssText = backupTab.style.cssText;
+    hTab.dataset.helpTab = '1';
+    hTab.textContent = 'ℹ️ Hilfe & Info';
+    hTab.onclick = () => {
+      const modal = backupTab.closest('div[style*="z-index"]');
+      if (modal) modal.style.display = 'none';
+      const hb = document.getElementById('wHelpBtn') || Array.from(document.querySelectorAll('button')).find(b => (b.textContent || '').trim() === '❓');
+      if (hb) hb.click();
+    };
+    tabBar.appendChild(hTab);
+  };
+  const mo = new MutationObserver(attachHelpTab);
+  mo.observe(document.body, { childList: true, subtree: true });
+  attachHelpTab();
 })();
 
 </script><script>
@@ -1727,46 +1655,6 @@ function toggleWFullScreen(){
 
 
 (function(){
-  const cleanTopbar = () => {
-    // CSV-Export-Button aus der Hauptleiste entfernen (bleibt in den Einstellungen)
-    document.querySelectorAll('.actions button, .actions a').forEach(el => {
-      if ((el.textContent || '').toLowerCase().includes('csv')) el.style.display = 'none';
-    });
-    // Hilfe-Button (❓) aus der Hauptleiste ausblenden und als Tab in Einstellungen einhängen
-    const helpBtn = Array.from(document.querySelectorAll('.actions button')).find(b => (b.textContent || '').trim() === '❓');
-    const setBtn = document.getElementById('settingsBtn');
-    if (helpBtn && setBtn && !window._helpMovedToSettings) {
-      helpBtn.style.display = 'none';
-      window._helpMovedToSettings = true;
-      setBtn.addEventListener('click', () => {
-        setTimeout(() => {
-          const modal = Array.from(document.querySelectorAll('div[style*="z-index:1005"], div[style*="z-index: 1005"]')).find(m => m.style.display !== 'none');
-          if (!modal) return;
-          const card = modal.firstElementChild;
-          if (card) {
-            if (card.offsetHeight > window.innerHeight * 0.88) card.style.height = '82vh';
-            if (card.offsetWidth > window.innerWidth * 0.94) card.style.width = '740px';
-          }
-          const tabBar = modal.querySelector('.tabs') || Array.from(modal.querySelectorAll('div')).find(d => d.querySelectorAll('button').length >= 3 && d.offsetHeight < 70);
-          if (tabBar && !tabBar.querySelector('[data-help-tab]')) {
-            const hTab = document.createElement('button');
-            hTab.type = 'button';
-            hTab.className = tabBar.firstElementChild ? tabBar.firstElementChild.className : 'btn';
-            hTab.dataset.helpTab = '1';
-            hTab.textContent = 'ℹ️ Hilfe & Info';
-            hTab.onclick = () => { modal.style.display = 'none'; helpBtn.click(); };
-            tabBar.appendChild(hTab);
-          }
-        }, 60);
-      });
-    }
-  };
-  setTimeout(cleanTopbar, 250);
-  setTimeout(cleanTopbar, 900);
-})();
-
-
-(function(){
   const hideTopItems = () => {
     document.querySelectorAll('.actions button, .actions a').forEach(el => {
       const t = (el.textContent || '').toLowerCase();
@@ -1780,6 +1668,32 @@ function toggleWFullScreen(){
   const mo = new MutationObserver(hideTopItems);
   mo.observe(document.body, { childList: true, subtree: true });
   hideTopItems();
+})();
+
+
+(function(){
+  const attachHelpTab = () => {
+    const backupTab = Array.from(document.querySelectorAll('button')).find(b => (b.textContent || '').trim().includes('Backup') && b.parentElement && b.parentElement.querySelectorAll('button').length >= 4);
+    if (!backupTab) return;
+    const tabBar = backupTab.parentElement;
+    if (tabBar.querySelector('[data-help-tab]')) return;
+    const hTab = document.createElement('button');
+    hTab.type = 'button';
+    hTab.className = backupTab.className;
+    hTab.style.cssText = backupTab.style.cssText;
+    hTab.dataset.helpTab = '1';
+    hTab.textContent = 'ℹ️ Hilfe & Info';
+    hTab.onclick = () => {
+      const modal = backupTab.closest('div[style*="z-index"]');
+      if (modal) modal.style.display = 'none';
+      const hb = document.getElementById('wHelpBtn') || Array.from(document.querySelectorAll('button')).find(b => (b.textContent || '').trim() === '❓');
+      if (hb) hb.click();
+    };
+    tabBar.appendChild(hTab);
+  };
+  const mo = new MutationObserver(attachHelpTab);
+  mo.observe(document.body, { childList: true, subtree: true });
+  attachHelpTab();
 })();
 
 </script><script>
@@ -1847,46 +1761,6 @@ function toggleWFullScreen(){
 
 
 (function(){
-  const cleanTopbar = () => {
-    // CSV-Export-Button aus der Hauptleiste entfernen (bleibt in den Einstellungen)
-    document.querySelectorAll('.actions button, .actions a').forEach(el => {
-      if ((el.textContent || '').toLowerCase().includes('csv')) el.style.display = 'none';
-    });
-    // Hilfe-Button (❓) aus der Hauptleiste ausblenden und als Tab in Einstellungen einhängen
-    const helpBtn = Array.from(document.querySelectorAll('.actions button')).find(b => (b.textContent || '').trim() === '❓');
-    const setBtn = document.getElementById('settingsBtn');
-    if (helpBtn && setBtn && !window._helpMovedToSettings) {
-      helpBtn.style.display = 'none';
-      window._helpMovedToSettings = true;
-      setBtn.addEventListener('click', () => {
-        setTimeout(() => {
-          const modal = Array.from(document.querySelectorAll('div[style*="z-index:1005"], div[style*="z-index: 1005"]')).find(m => m.style.display !== 'none');
-          if (!modal) return;
-          const card = modal.firstElementChild;
-          if (card) {
-            if (card.offsetHeight > window.innerHeight * 0.88) card.style.height = '82vh';
-            if (card.offsetWidth > window.innerWidth * 0.94) card.style.width = '740px';
-          }
-          const tabBar = modal.querySelector('.tabs') || Array.from(modal.querySelectorAll('div')).find(d => d.querySelectorAll('button').length >= 3 && d.offsetHeight < 70);
-          if (tabBar && !tabBar.querySelector('[data-help-tab]')) {
-            const hTab = document.createElement('button');
-            hTab.type = 'button';
-            hTab.className = tabBar.firstElementChild ? tabBar.firstElementChild.className : 'btn';
-            hTab.dataset.helpTab = '1';
-            hTab.textContent = 'ℹ️ Hilfe & Info';
-            hTab.onclick = () => { modal.style.display = 'none'; helpBtn.click(); };
-            tabBar.appendChild(hTab);
-          }
-        }, 60);
-      });
-    }
-  };
-  setTimeout(cleanTopbar, 250);
-  setTimeout(cleanTopbar, 900);
-})();
-
-
-(function(){
   const hideTopItems = () => {
     document.querySelectorAll('.actions button, .actions a').forEach(el => {
       const t = (el.textContent || '').toLowerCase();
@@ -1900,6 +1774,32 @@ function toggleWFullScreen(){
   const mo = new MutationObserver(hideTopItems);
   mo.observe(document.body, { childList: true, subtree: true });
   hideTopItems();
+})();
+
+
+(function(){
+  const attachHelpTab = () => {
+    const backupTab = Array.from(document.querySelectorAll('button')).find(b => (b.textContent || '').trim().includes('Backup') && b.parentElement && b.parentElement.querySelectorAll('button').length >= 4);
+    if (!backupTab) return;
+    const tabBar = backupTab.parentElement;
+    if (tabBar.querySelector('[data-help-tab]')) return;
+    const hTab = document.createElement('button');
+    hTab.type = 'button';
+    hTab.className = backupTab.className;
+    hTab.style.cssText = backupTab.style.cssText;
+    hTab.dataset.helpTab = '1';
+    hTab.textContent = 'ℹ️ Hilfe & Info';
+    hTab.onclick = () => {
+      const modal = backupTab.closest('div[style*="z-index"]');
+      if (modal) modal.style.display = 'none';
+      const hb = document.getElementById('wHelpBtn') || Array.from(document.querySelectorAll('button')).find(b => (b.textContent || '').trim() === '❓');
+      if (hb) hb.click();
+    };
+    tabBar.appendChild(hTab);
+  };
+  const mo = new MutationObserver(attachHelpTab);
+  mo.observe(document.body, { childList: true, subtree: true });
+  attachHelpTab();
 })();
 
 </script><script>
@@ -2042,46 +1942,6 @@ function toggleWFullScreen(){
 
 
 (function(){
-  const cleanTopbar = () => {
-    // CSV-Export-Button aus der Hauptleiste entfernen (bleibt in den Einstellungen)
-    document.querySelectorAll('.actions button, .actions a').forEach(el => {
-      if ((el.textContent || '').toLowerCase().includes('csv')) el.style.display = 'none';
-    });
-    // Hilfe-Button (❓) aus der Hauptleiste ausblenden und als Tab in Einstellungen einhängen
-    const helpBtn = Array.from(document.querySelectorAll('.actions button')).find(b => (b.textContent || '').trim() === '❓');
-    const setBtn = document.getElementById('settingsBtn');
-    if (helpBtn && setBtn && !window._helpMovedToSettings) {
-      helpBtn.style.display = 'none';
-      window._helpMovedToSettings = true;
-      setBtn.addEventListener('click', () => {
-        setTimeout(() => {
-          const modal = Array.from(document.querySelectorAll('div[style*="z-index:1005"], div[style*="z-index: 1005"]')).find(m => m.style.display !== 'none');
-          if (!modal) return;
-          const card = modal.firstElementChild;
-          if (card) {
-            if (card.offsetHeight > window.innerHeight * 0.88) card.style.height = '82vh';
-            if (card.offsetWidth > window.innerWidth * 0.94) card.style.width = '740px';
-          }
-          const tabBar = modal.querySelector('.tabs') || Array.from(modal.querySelectorAll('div')).find(d => d.querySelectorAll('button').length >= 3 && d.offsetHeight < 70);
-          if (tabBar && !tabBar.querySelector('[data-help-tab]')) {
-            const hTab = document.createElement('button');
-            hTab.type = 'button';
-            hTab.className = tabBar.firstElementChild ? tabBar.firstElementChild.className : 'btn';
-            hTab.dataset.helpTab = '1';
-            hTab.textContent = 'ℹ️ Hilfe & Info';
-            hTab.onclick = () => { modal.style.display = 'none'; helpBtn.click(); };
-            tabBar.appendChild(hTab);
-          }
-        }, 60);
-      });
-    }
-  };
-  setTimeout(cleanTopbar, 250);
-  setTimeout(cleanTopbar, 900);
-})();
-
-
-(function(){
   const hideTopItems = () => {
     document.querySelectorAll('.actions button, .actions a').forEach(el => {
       const t = (el.textContent || '').toLowerCase();
@@ -2095,6 +1955,32 @@ function toggleWFullScreen(){
   const mo = new MutationObserver(hideTopItems);
   mo.observe(document.body, { childList: true, subtree: true });
   hideTopItems();
+})();
+
+
+(function(){
+  const attachHelpTab = () => {
+    const backupTab = Array.from(document.querySelectorAll('button')).find(b => (b.textContent || '').trim().includes('Backup') && b.parentElement && b.parentElement.querySelectorAll('button').length >= 4);
+    if (!backupTab) return;
+    const tabBar = backupTab.parentElement;
+    if (tabBar.querySelector('[data-help-tab]')) return;
+    const hTab = document.createElement('button');
+    hTab.type = 'button';
+    hTab.className = backupTab.className;
+    hTab.style.cssText = backupTab.style.cssText;
+    hTab.dataset.helpTab = '1';
+    hTab.textContent = 'ℹ️ Hilfe & Info';
+    hTab.onclick = () => {
+      const modal = backupTab.closest('div[style*="z-index"]');
+      if (modal) modal.style.display = 'none';
+      const hb = document.getElementById('wHelpBtn') || Array.from(document.querySelectorAll('button')).find(b => (b.textContent || '').trim() === '❓');
+      if (hb) hb.click();
+    };
+    tabBar.appendChild(hTab);
+  };
+  const mo = new MutationObserver(attachHelpTab);
+  mo.observe(document.body, { childList: true, subtree: true });
+  attachHelpTab();
 })();
 
 </script><script>
@@ -2157,46 +2043,6 @@ function toggleWFullScreen(){
 
 
 (function(){
-  const cleanTopbar = () => {
-    // CSV-Export-Button aus der Hauptleiste entfernen (bleibt in den Einstellungen)
-    document.querySelectorAll('.actions button, .actions a').forEach(el => {
-      if ((el.textContent || '').toLowerCase().includes('csv')) el.style.display = 'none';
-    });
-    // Hilfe-Button (❓) aus der Hauptleiste ausblenden und als Tab in Einstellungen einhängen
-    const helpBtn = Array.from(document.querySelectorAll('.actions button')).find(b => (b.textContent || '').trim() === '❓');
-    const setBtn = document.getElementById('settingsBtn');
-    if (helpBtn && setBtn && !window._helpMovedToSettings) {
-      helpBtn.style.display = 'none';
-      window._helpMovedToSettings = true;
-      setBtn.addEventListener('click', () => {
-        setTimeout(() => {
-          const modal = Array.from(document.querySelectorAll('div[style*="z-index:1005"], div[style*="z-index: 1005"]')).find(m => m.style.display !== 'none');
-          if (!modal) return;
-          const card = modal.firstElementChild;
-          if (card) {
-            if (card.offsetHeight > window.innerHeight * 0.88) card.style.height = '82vh';
-            if (card.offsetWidth > window.innerWidth * 0.94) card.style.width = '740px';
-          }
-          const tabBar = modal.querySelector('.tabs') || Array.from(modal.querySelectorAll('div')).find(d => d.querySelectorAll('button').length >= 3 && d.offsetHeight < 70);
-          if (tabBar && !tabBar.querySelector('[data-help-tab]')) {
-            const hTab = document.createElement('button');
-            hTab.type = 'button';
-            hTab.className = tabBar.firstElementChild ? tabBar.firstElementChild.className : 'btn';
-            hTab.dataset.helpTab = '1';
-            hTab.textContent = 'ℹ️ Hilfe & Info';
-            hTab.onclick = () => { modal.style.display = 'none'; helpBtn.click(); };
-            tabBar.appendChild(hTab);
-          }
-        }, 60);
-      });
-    }
-  };
-  setTimeout(cleanTopbar, 250);
-  setTimeout(cleanTopbar, 900);
-})();
-
-
-(function(){
   const hideTopItems = () => {
     document.querySelectorAll('.actions button, .actions a').forEach(el => {
       const t = (el.textContent || '').toLowerCase();
@@ -2210,6 +2056,32 @@ function toggleWFullScreen(){
   const mo = new MutationObserver(hideTopItems);
   mo.observe(document.body, { childList: true, subtree: true });
   hideTopItems();
+})();
+
+
+(function(){
+  const attachHelpTab = () => {
+    const backupTab = Array.from(document.querySelectorAll('button')).find(b => (b.textContent || '').trim().includes('Backup') && b.parentElement && b.parentElement.querySelectorAll('button').length >= 4);
+    if (!backupTab) return;
+    const tabBar = backupTab.parentElement;
+    if (tabBar.querySelector('[data-help-tab]')) return;
+    const hTab = document.createElement('button');
+    hTab.type = 'button';
+    hTab.className = backupTab.className;
+    hTab.style.cssText = backupTab.style.cssText;
+    hTab.dataset.helpTab = '1';
+    hTab.textContent = 'ℹ️ Hilfe & Info';
+    hTab.onclick = () => {
+      const modal = backupTab.closest('div[style*="z-index"]');
+      if (modal) modal.style.display = 'none';
+      const hb = document.getElementById('wHelpBtn') || Array.from(document.querySelectorAll('button')).find(b => (b.textContent || '').trim() === '❓');
+      if (hb) hb.click();
+    };
+    tabBar.appendChild(hTab);
+  };
+  const mo = new MutationObserver(attachHelpTab);
+  mo.observe(document.body, { childList: true, subtree: true });
+  attachHelpTab();
 })();
 
 </script><script>
@@ -2371,46 +2243,6 @@ function toggleWFullScreen(){
 
 
 (function(){
-  const cleanTopbar = () => {
-    // CSV-Export-Button aus der Hauptleiste entfernen (bleibt in den Einstellungen)
-    document.querySelectorAll('.actions button, .actions a').forEach(el => {
-      if ((el.textContent || '').toLowerCase().includes('csv')) el.style.display = 'none';
-    });
-    // Hilfe-Button (❓) aus der Hauptleiste ausblenden und als Tab in Einstellungen einhängen
-    const helpBtn = Array.from(document.querySelectorAll('.actions button')).find(b => (b.textContent || '').trim() === '❓');
-    const setBtn = document.getElementById('settingsBtn');
-    if (helpBtn && setBtn && !window._helpMovedToSettings) {
-      helpBtn.style.display = 'none';
-      window._helpMovedToSettings = true;
-      setBtn.addEventListener('click', () => {
-        setTimeout(() => {
-          const modal = Array.from(document.querySelectorAll('div[style*="z-index:1005"], div[style*="z-index: 1005"]')).find(m => m.style.display !== 'none');
-          if (!modal) return;
-          const card = modal.firstElementChild;
-          if (card) {
-            if (card.offsetHeight > window.innerHeight * 0.88) card.style.height = '82vh';
-            if (card.offsetWidth > window.innerWidth * 0.94) card.style.width = '740px';
-          }
-          const tabBar = modal.querySelector('.tabs') || Array.from(modal.querySelectorAll('div')).find(d => d.querySelectorAll('button').length >= 3 && d.offsetHeight < 70);
-          if (tabBar && !tabBar.querySelector('[data-help-tab]')) {
-            const hTab = document.createElement('button');
-            hTab.type = 'button';
-            hTab.className = tabBar.firstElementChild ? tabBar.firstElementChild.className : 'btn';
-            hTab.dataset.helpTab = '1';
-            hTab.textContent = 'ℹ️ Hilfe & Info';
-            hTab.onclick = () => { modal.style.display = 'none'; helpBtn.click(); };
-            tabBar.appendChild(hTab);
-          }
-        }, 60);
-      });
-    }
-  };
-  setTimeout(cleanTopbar, 250);
-  setTimeout(cleanTopbar, 900);
-})();
-
-
-(function(){
   const hideTopItems = () => {
     document.querySelectorAll('.actions button, .actions a').forEach(el => {
       const t = (el.textContent || '').toLowerCase();
@@ -2424,6 +2256,32 @@ function toggleWFullScreen(){
   const mo = new MutationObserver(hideTopItems);
   mo.observe(document.body, { childList: true, subtree: true });
   hideTopItems();
+})();
+
+
+(function(){
+  const attachHelpTab = () => {
+    const backupTab = Array.from(document.querySelectorAll('button')).find(b => (b.textContent || '').trim().includes('Backup') && b.parentElement && b.parentElement.querySelectorAll('button').length >= 4);
+    if (!backupTab) return;
+    const tabBar = backupTab.parentElement;
+    if (tabBar.querySelector('[data-help-tab]')) return;
+    const hTab = document.createElement('button');
+    hTab.type = 'button';
+    hTab.className = backupTab.className;
+    hTab.style.cssText = backupTab.style.cssText;
+    hTab.dataset.helpTab = '1';
+    hTab.textContent = 'ℹ️ Hilfe & Info';
+    hTab.onclick = () => {
+      const modal = backupTab.closest('div[style*="z-index"]');
+      if (modal) modal.style.display = 'none';
+      const hb = document.getElementById('wHelpBtn') || Array.from(document.querySelectorAll('button')).find(b => (b.textContent || '').trim() === '❓');
+      if (hb) hb.click();
+    };
+    tabBar.appendChild(hTab);
+  };
+  const mo = new MutationObserver(attachHelpTab);
+  mo.observe(document.body, { childList: true, subtree: true });
+  attachHelpTab();
 })();
 
 </script><script>
@@ -2925,46 +2783,6 @@ function toggleWFullScreen(){
 
 
 (function(){
-  const cleanTopbar = () => {
-    // CSV-Export-Button aus der Hauptleiste entfernen (bleibt in den Einstellungen)
-    document.querySelectorAll('.actions button, .actions a').forEach(el => {
-      if ((el.textContent || '').toLowerCase().includes('csv')) el.style.display = 'none';
-    });
-    // Hilfe-Button (❓) aus der Hauptleiste ausblenden und als Tab in Einstellungen einhängen
-    const helpBtn = Array.from(document.querySelectorAll('.actions button')).find(b => (b.textContent || '').trim() === '❓');
-    const setBtn = document.getElementById('settingsBtn');
-    if (helpBtn && setBtn && !window._helpMovedToSettings) {
-      helpBtn.style.display = 'none';
-      window._helpMovedToSettings = true;
-      setBtn.addEventListener('click', () => {
-        setTimeout(() => {
-          const modal = Array.from(document.querySelectorAll('div[style*="z-index:1005"], div[style*="z-index: 1005"]')).find(m => m.style.display !== 'none');
-          if (!modal) return;
-          const card = modal.firstElementChild;
-          if (card) {
-            if (card.offsetHeight > window.innerHeight * 0.88) card.style.height = '82vh';
-            if (card.offsetWidth > window.innerWidth * 0.94) card.style.width = '740px';
-          }
-          const tabBar = modal.querySelector('.tabs') || Array.from(modal.querySelectorAll('div')).find(d => d.querySelectorAll('button').length >= 3 && d.offsetHeight < 70);
-          if (tabBar && !tabBar.querySelector('[data-help-tab]')) {
-            const hTab = document.createElement('button');
-            hTab.type = 'button';
-            hTab.className = tabBar.firstElementChild ? tabBar.firstElementChild.className : 'btn';
-            hTab.dataset.helpTab = '1';
-            hTab.textContent = 'ℹ️ Hilfe & Info';
-            hTab.onclick = () => { modal.style.display = 'none'; helpBtn.click(); };
-            tabBar.appendChild(hTab);
-          }
-        }, 60);
-      });
-    }
-  };
-  setTimeout(cleanTopbar, 250);
-  setTimeout(cleanTopbar, 900);
-})();
-
-
-(function(){
   const hideTopItems = () => {
     document.querySelectorAll('.actions button, .actions a').forEach(el => {
       const t = (el.textContent || '').toLowerCase();
@@ -2978,6 +2796,32 @@ function toggleWFullScreen(){
   const mo = new MutationObserver(hideTopItems);
   mo.observe(document.body, { childList: true, subtree: true });
   hideTopItems();
+})();
+
+
+(function(){
+  const attachHelpTab = () => {
+    const backupTab = Array.from(document.querySelectorAll('button')).find(b => (b.textContent || '').trim().includes('Backup') && b.parentElement && b.parentElement.querySelectorAll('button').length >= 4);
+    if (!backupTab) return;
+    const tabBar = backupTab.parentElement;
+    if (tabBar.querySelector('[data-help-tab]')) return;
+    const hTab = document.createElement('button');
+    hTab.type = 'button';
+    hTab.className = backupTab.className;
+    hTab.style.cssText = backupTab.style.cssText;
+    hTab.dataset.helpTab = '1';
+    hTab.textContent = 'ℹ️ Hilfe & Info';
+    hTab.onclick = () => {
+      const modal = backupTab.closest('div[style*="z-index"]');
+      if (modal) modal.style.display = 'none';
+      const hb = document.getElementById('wHelpBtn') || Array.from(document.querySelectorAll('button')).find(b => (b.textContent || '').trim() === '❓');
+      if (hb) hb.click();
+    };
+    tabBar.appendChild(hTab);
+  };
+  const mo = new MutationObserver(attachHelpTab);
+  mo.observe(document.body, { childList: true, subtree: true });
+  attachHelpTab();
 })();
 
 </script><script>
@@ -3087,46 +2931,6 @@ function toggleWFullScreen(){
 
 
 (function(){
-  const cleanTopbar = () => {
-    // CSV-Export-Button aus der Hauptleiste entfernen (bleibt in den Einstellungen)
-    document.querySelectorAll('.actions button, .actions a').forEach(el => {
-      if ((el.textContent || '').toLowerCase().includes('csv')) el.style.display = 'none';
-    });
-    // Hilfe-Button (❓) aus der Hauptleiste ausblenden und als Tab in Einstellungen einhängen
-    const helpBtn = Array.from(document.querySelectorAll('.actions button')).find(b => (b.textContent || '').trim() === '❓');
-    const setBtn = document.getElementById('settingsBtn');
-    if (helpBtn && setBtn && !window._helpMovedToSettings) {
-      helpBtn.style.display = 'none';
-      window._helpMovedToSettings = true;
-      setBtn.addEventListener('click', () => {
-        setTimeout(() => {
-          const modal = Array.from(document.querySelectorAll('div[style*="z-index:1005"], div[style*="z-index: 1005"]')).find(m => m.style.display !== 'none');
-          if (!modal) return;
-          const card = modal.firstElementChild;
-          if (card) {
-            if (card.offsetHeight > window.innerHeight * 0.88) card.style.height = '82vh';
-            if (card.offsetWidth > window.innerWidth * 0.94) card.style.width = '740px';
-          }
-          const tabBar = modal.querySelector('.tabs') || Array.from(modal.querySelectorAll('div')).find(d => d.querySelectorAll('button').length >= 3 && d.offsetHeight < 70);
-          if (tabBar && !tabBar.querySelector('[data-help-tab]')) {
-            const hTab = document.createElement('button');
-            hTab.type = 'button';
-            hTab.className = tabBar.firstElementChild ? tabBar.firstElementChild.className : 'btn';
-            hTab.dataset.helpTab = '1';
-            hTab.textContent = 'ℹ️ Hilfe & Info';
-            hTab.onclick = () => { modal.style.display = 'none'; helpBtn.click(); };
-            tabBar.appendChild(hTab);
-          }
-        }, 60);
-      });
-    }
-  };
-  setTimeout(cleanTopbar, 250);
-  setTimeout(cleanTopbar, 900);
-})();
-
-
-(function(){
   const hideTopItems = () => {
     document.querySelectorAll('.actions button, .actions a').forEach(el => {
       const t = (el.textContent || '').toLowerCase();
@@ -3140,6 +2944,32 @@ function toggleWFullScreen(){
   const mo = new MutationObserver(hideTopItems);
   mo.observe(document.body, { childList: true, subtree: true });
   hideTopItems();
+})();
+
+
+(function(){
+  const attachHelpTab = () => {
+    const backupTab = Array.from(document.querySelectorAll('button')).find(b => (b.textContent || '').trim().includes('Backup') && b.parentElement && b.parentElement.querySelectorAll('button').length >= 4);
+    if (!backupTab) return;
+    const tabBar = backupTab.parentElement;
+    if (tabBar.querySelector('[data-help-tab]')) return;
+    const hTab = document.createElement('button');
+    hTab.type = 'button';
+    hTab.className = backupTab.className;
+    hTab.style.cssText = backupTab.style.cssText;
+    hTab.dataset.helpTab = '1';
+    hTab.textContent = 'ℹ️ Hilfe & Info';
+    hTab.onclick = () => {
+      const modal = backupTab.closest('div[style*="z-index"]');
+      if (modal) modal.style.display = 'none';
+      const hb = document.getElementById('wHelpBtn') || Array.from(document.querySelectorAll('button')).find(b => (b.textContent || '').trim() === '❓');
+      if (hb) hb.click();
+    };
+    tabBar.appendChild(hTab);
+  };
+  const mo = new MutationObserver(attachHelpTab);
+  mo.observe(document.body, { childList: true, subtree: true });
+  attachHelpTab();
 })();
 
 </script>
@@ -3430,46 +3260,6 @@ function toggleWFullScreen(){
 
 
 (function(){
-  const cleanTopbar = () => {
-    // CSV-Export-Button aus der Hauptleiste entfernen (bleibt in den Einstellungen)
-    document.querySelectorAll('.actions button, .actions a').forEach(el => {
-      if ((el.textContent || '').toLowerCase().includes('csv')) el.style.display = 'none';
-    });
-    // Hilfe-Button (❓) aus der Hauptleiste ausblenden und als Tab in Einstellungen einhängen
-    const helpBtn = Array.from(document.querySelectorAll('.actions button')).find(b => (b.textContent || '').trim() === '❓');
-    const setBtn = document.getElementById('settingsBtn');
-    if (helpBtn && setBtn && !window._helpMovedToSettings) {
-      helpBtn.style.display = 'none';
-      window._helpMovedToSettings = true;
-      setBtn.addEventListener('click', () => {
-        setTimeout(() => {
-          const modal = Array.from(document.querySelectorAll('div[style*="z-index:1005"], div[style*="z-index: 1005"]')).find(m => m.style.display !== 'none');
-          if (!modal) return;
-          const card = modal.firstElementChild;
-          if (card) {
-            if (card.offsetHeight > window.innerHeight * 0.88) card.style.height = '82vh';
-            if (card.offsetWidth > window.innerWidth * 0.94) card.style.width = '740px';
-          }
-          const tabBar = modal.querySelector('.tabs') || Array.from(modal.querySelectorAll('div')).find(d => d.querySelectorAll('button').length >= 3 && d.offsetHeight < 70);
-          if (tabBar && !tabBar.querySelector('[data-help-tab]')) {
-            const hTab = document.createElement('button');
-            hTab.type = 'button';
-            hTab.className = tabBar.firstElementChild ? tabBar.firstElementChild.className : 'btn';
-            hTab.dataset.helpTab = '1';
-            hTab.textContent = 'ℹ️ Hilfe & Info';
-            hTab.onclick = () => { modal.style.display = 'none'; helpBtn.click(); };
-            tabBar.appendChild(hTab);
-          }
-        }, 60);
-      });
-    }
-  };
-  setTimeout(cleanTopbar, 250);
-  setTimeout(cleanTopbar, 900);
-})();
-
-
-(function(){
   const hideTopItems = () => {
     document.querySelectorAll('.actions button, .actions a').forEach(el => {
       const t = (el.textContent || '').toLowerCase();
@@ -3483,6 +3273,32 @@ function toggleWFullScreen(){
   const mo = new MutationObserver(hideTopItems);
   mo.observe(document.body, { childList: true, subtree: true });
   hideTopItems();
+})();
+
+
+(function(){
+  const attachHelpTab = () => {
+    const backupTab = Array.from(document.querySelectorAll('button')).find(b => (b.textContent || '').trim().includes('Backup') && b.parentElement && b.parentElement.querySelectorAll('button').length >= 4);
+    if (!backupTab) return;
+    const tabBar = backupTab.parentElement;
+    if (tabBar.querySelector('[data-help-tab]')) return;
+    const hTab = document.createElement('button');
+    hTab.type = 'button';
+    hTab.className = backupTab.className;
+    hTab.style.cssText = backupTab.style.cssText;
+    hTab.dataset.helpTab = '1';
+    hTab.textContent = 'ℹ️ Hilfe & Info';
+    hTab.onclick = () => {
+      const modal = backupTab.closest('div[style*="z-index"]');
+      if (modal) modal.style.display = 'none';
+      const hb = document.getElementById('wHelpBtn') || Array.from(document.querySelectorAll('button')).find(b => (b.textContent || '').trim() === '❓');
+      if (hb) hb.click();
+    };
+    tabBar.appendChild(hTab);
+  };
+  const mo = new MutationObserver(attachHelpTab);
+  mo.observe(document.body, { childList: true, subtree: true });
+  attachHelpTab();
 })();
 
 </script>
@@ -3517,46 +3333,6 @@ function toggleWFullScreen(){
 
 
 (function(){
-  const cleanTopbar = () => {
-    // CSV-Export-Button aus der Hauptleiste entfernen (bleibt in den Einstellungen)
-    document.querySelectorAll('.actions button, .actions a').forEach(el => {
-      if ((el.textContent || '').toLowerCase().includes('csv')) el.style.display = 'none';
-    });
-    // Hilfe-Button (❓) aus der Hauptleiste ausblenden und als Tab in Einstellungen einhängen
-    const helpBtn = Array.from(document.querySelectorAll('.actions button')).find(b => (b.textContent || '').trim() === '❓');
-    const setBtn = document.getElementById('settingsBtn');
-    if (helpBtn && setBtn && !window._helpMovedToSettings) {
-      helpBtn.style.display = 'none';
-      window._helpMovedToSettings = true;
-      setBtn.addEventListener('click', () => {
-        setTimeout(() => {
-          const modal = Array.from(document.querySelectorAll('div[style*="z-index:1005"], div[style*="z-index: 1005"]')).find(m => m.style.display !== 'none');
-          if (!modal) return;
-          const card = modal.firstElementChild;
-          if (card) {
-            if (card.offsetHeight > window.innerHeight * 0.88) card.style.height = '82vh';
-            if (card.offsetWidth > window.innerWidth * 0.94) card.style.width = '740px';
-          }
-          const tabBar = modal.querySelector('.tabs') || Array.from(modal.querySelectorAll('div')).find(d => d.querySelectorAll('button').length >= 3 && d.offsetHeight < 70);
-          if (tabBar && !tabBar.querySelector('[data-help-tab]')) {
-            const hTab = document.createElement('button');
-            hTab.type = 'button';
-            hTab.className = tabBar.firstElementChild ? tabBar.firstElementChild.className : 'btn';
-            hTab.dataset.helpTab = '1';
-            hTab.textContent = 'ℹ️ Hilfe & Info';
-            hTab.onclick = () => { modal.style.display = 'none'; helpBtn.click(); };
-            tabBar.appendChild(hTab);
-          }
-        }, 60);
-      });
-    }
-  };
-  setTimeout(cleanTopbar, 250);
-  setTimeout(cleanTopbar, 900);
-})();
-
-
-(function(){
   const hideTopItems = () => {
     document.querySelectorAll('.actions button, .actions a').forEach(el => {
       const t = (el.textContent || '').toLowerCase();
@@ -3570,6 +3346,32 @@ function toggleWFullScreen(){
   const mo = new MutationObserver(hideTopItems);
   mo.observe(document.body, { childList: true, subtree: true });
   hideTopItems();
+})();
+
+
+(function(){
+  const attachHelpTab = () => {
+    const backupTab = Array.from(document.querySelectorAll('button')).find(b => (b.textContent || '').trim().includes('Backup') && b.parentElement && b.parentElement.querySelectorAll('button').length >= 4);
+    if (!backupTab) return;
+    const tabBar = backupTab.parentElement;
+    if (tabBar.querySelector('[data-help-tab]')) return;
+    const hTab = document.createElement('button');
+    hTab.type = 'button';
+    hTab.className = backupTab.className;
+    hTab.style.cssText = backupTab.style.cssText;
+    hTab.dataset.helpTab = '1';
+    hTab.textContent = 'ℹ️ Hilfe & Info';
+    hTab.onclick = () => {
+      const modal = backupTab.closest('div[style*="z-index"]');
+      if (modal) modal.style.display = 'none';
+      const hb = document.getElementById('wHelpBtn') || Array.from(document.querySelectorAll('button')).find(b => (b.textContent || '').trim() === '❓');
+      if (hb) hb.click();
+    };
+    tabBar.appendChild(hTab);
+  };
+  const mo = new MutationObserver(attachHelpTab);
+  mo.observe(document.body, { childList: true, subtree: true });
+  attachHelpTab();
 })();
 
 </script>
@@ -3623,46 +3425,6 @@ function toggleWFullScreen(){
 
 
 (function(){
-  const cleanTopbar = () => {
-    // CSV-Export-Button aus der Hauptleiste entfernen (bleibt in den Einstellungen)
-    document.querySelectorAll('.actions button, .actions a').forEach(el => {
-      if ((el.textContent || '').toLowerCase().includes('csv')) el.style.display = 'none';
-    });
-    // Hilfe-Button (❓) aus der Hauptleiste ausblenden und als Tab in Einstellungen einhängen
-    const helpBtn = Array.from(document.querySelectorAll('.actions button')).find(b => (b.textContent || '').trim() === '❓');
-    const setBtn = document.getElementById('settingsBtn');
-    if (helpBtn && setBtn && !window._helpMovedToSettings) {
-      helpBtn.style.display = 'none';
-      window._helpMovedToSettings = true;
-      setBtn.addEventListener('click', () => {
-        setTimeout(() => {
-          const modal = Array.from(document.querySelectorAll('div[style*="z-index:1005"], div[style*="z-index: 1005"]')).find(m => m.style.display !== 'none');
-          if (!modal) return;
-          const card = modal.firstElementChild;
-          if (card) {
-            if (card.offsetHeight > window.innerHeight * 0.88) card.style.height = '82vh';
-            if (card.offsetWidth > window.innerWidth * 0.94) card.style.width = '740px';
-          }
-          const tabBar = modal.querySelector('.tabs') || Array.from(modal.querySelectorAll('div')).find(d => d.querySelectorAll('button').length >= 3 && d.offsetHeight < 70);
-          if (tabBar && !tabBar.querySelector('[data-help-tab]')) {
-            const hTab = document.createElement('button');
-            hTab.type = 'button';
-            hTab.className = tabBar.firstElementChild ? tabBar.firstElementChild.className : 'btn';
-            hTab.dataset.helpTab = '1';
-            hTab.textContent = 'ℹ️ Hilfe & Info';
-            hTab.onclick = () => { modal.style.display = 'none'; helpBtn.click(); };
-            tabBar.appendChild(hTab);
-          }
-        }, 60);
-      });
-    }
-  };
-  setTimeout(cleanTopbar, 250);
-  setTimeout(cleanTopbar, 900);
-})();
-
-
-(function(){
   const hideTopItems = () => {
     document.querySelectorAll('.actions button, .actions a').forEach(el => {
       const t = (el.textContent || '').toLowerCase();
@@ -3676,6 +3438,32 @@ function toggleWFullScreen(){
   const mo = new MutationObserver(hideTopItems);
   mo.observe(document.body, { childList: true, subtree: true });
   hideTopItems();
+})();
+
+
+(function(){
+  const attachHelpTab = () => {
+    const backupTab = Array.from(document.querySelectorAll('button')).find(b => (b.textContent || '').trim().includes('Backup') && b.parentElement && b.parentElement.querySelectorAll('button').length >= 4);
+    if (!backupTab) return;
+    const tabBar = backupTab.parentElement;
+    if (tabBar.querySelector('[data-help-tab]')) return;
+    const hTab = document.createElement('button');
+    hTab.type = 'button';
+    hTab.className = backupTab.className;
+    hTab.style.cssText = backupTab.style.cssText;
+    hTab.dataset.helpTab = '1';
+    hTab.textContent = 'ℹ️ Hilfe & Info';
+    hTab.onclick = () => {
+      const modal = backupTab.closest('div[style*="z-index"]');
+      if (modal) modal.style.display = 'none';
+      const hb = document.getElementById('wHelpBtn') || Array.from(document.querySelectorAll('button')).find(b => (b.textContent || '').trim() === '❓');
+      if (hb) hb.click();
+    };
+    tabBar.appendChild(hTab);
+  };
+  const mo = new MutationObserver(attachHelpTab);
+  mo.observe(document.body, { childList: true, subtree: true });
+  attachHelpTab();
 })();
 
 </script>
@@ -3953,46 +3741,6 @@ function toggleWFullScreen(){
 
 
 (function(){
-  const cleanTopbar = () => {
-    // CSV-Export-Button aus der Hauptleiste entfernen (bleibt in den Einstellungen)
-    document.querySelectorAll('.actions button, .actions a').forEach(el => {
-      if ((el.textContent || '').toLowerCase().includes('csv')) el.style.display = 'none';
-    });
-    // Hilfe-Button (❓) aus der Hauptleiste ausblenden und als Tab in Einstellungen einhängen
-    const helpBtn = Array.from(document.querySelectorAll('.actions button')).find(b => (b.textContent || '').trim() === '❓');
-    const setBtn = document.getElementById('settingsBtn');
-    if (helpBtn && setBtn && !window._helpMovedToSettings) {
-      helpBtn.style.display = 'none';
-      window._helpMovedToSettings = true;
-      setBtn.addEventListener('click', () => {
-        setTimeout(() => {
-          const modal = Array.from(document.querySelectorAll('div[style*="z-index:1005"], div[style*="z-index: 1005"]')).find(m => m.style.display !== 'none');
-          if (!modal) return;
-          const card = modal.firstElementChild;
-          if (card) {
-            if (card.offsetHeight > window.innerHeight * 0.88) card.style.height = '82vh';
-            if (card.offsetWidth > window.innerWidth * 0.94) card.style.width = '740px';
-          }
-          const tabBar = modal.querySelector('.tabs') || Array.from(modal.querySelectorAll('div')).find(d => d.querySelectorAll('button').length >= 3 && d.offsetHeight < 70);
-          if (tabBar && !tabBar.querySelector('[data-help-tab]')) {
-            const hTab = document.createElement('button');
-            hTab.type = 'button';
-            hTab.className = tabBar.firstElementChild ? tabBar.firstElementChild.className : 'btn';
-            hTab.dataset.helpTab = '1';
-            hTab.textContent = 'ℹ️ Hilfe & Info';
-            hTab.onclick = () => { modal.style.display = 'none'; helpBtn.click(); };
-            tabBar.appendChild(hTab);
-          }
-        }, 60);
-      });
-    }
-  };
-  setTimeout(cleanTopbar, 250);
-  setTimeout(cleanTopbar, 900);
-})();
-
-
-(function(){
   const hideTopItems = () => {
     document.querySelectorAll('.actions button, .actions a').forEach(el => {
       const t = (el.textContent || '').toLowerCase();
@@ -4006,6 +3754,32 @@ function toggleWFullScreen(){
   const mo = new MutationObserver(hideTopItems);
   mo.observe(document.body, { childList: true, subtree: true });
   hideTopItems();
+})();
+
+
+(function(){
+  const attachHelpTab = () => {
+    const backupTab = Array.from(document.querySelectorAll('button')).find(b => (b.textContent || '').trim().includes('Backup') && b.parentElement && b.parentElement.querySelectorAll('button').length >= 4);
+    if (!backupTab) return;
+    const tabBar = backupTab.parentElement;
+    if (tabBar.querySelector('[data-help-tab]')) return;
+    const hTab = document.createElement('button');
+    hTab.type = 'button';
+    hTab.className = backupTab.className;
+    hTab.style.cssText = backupTab.style.cssText;
+    hTab.dataset.helpTab = '1';
+    hTab.textContent = 'ℹ️ Hilfe & Info';
+    hTab.onclick = () => {
+      const modal = backupTab.closest('div[style*="z-index"]');
+      if (modal) modal.style.display = 'none';
+      const hb = document.getElementById('wHelpBtn') || Array.from(document.querySelectorAll('button')).find(b => (b.textContent || '').trim() === '❓');
+      if (hb) hb.click();
+    };
+    tabBar.appendChild(hTab);
+  };
+  const mo = new MutationObserver(attachHelpTab);
+  mo.observe(document.body, { childList: true, subtree: true });
+  attachHelpTab();
 })();
 
 </script>
@@ -4083,46 +3857,6 @@ function toggleWFullScreen(){
 
 
 (function(){
-  const cleanTopbar = () => {
-    // CSV-Export-Button aus der Hauptleiste entfernen (bleibt in den Einstellungen)
-    document.querySelectorAll('.actions button, .actions a').forEach(el => {
-      if ((el.textContent || '').toLowerCase().includes('csv')) el.style.display = 'none';
-    });
-    // Hilfe-Button (❓) aus der Hauptleiste ausblenden und als Tab in Einstellungen einhängen
-    const helpBtn = Array.from(document.querySelectorAll('.actions button')).find(b => (b.textContent || '').trim() === '❓');
-    const setBtn = document.getElementById('settingsBtn');
-    if (helpBtn && setBtn && !window._helpMovedToSettings) {
-      helpBtn.style.display = 'none';
-      window._helpMovedToSettings = true;
-      setBtn.addEventListener('click', () => {
-        setTimeout(() => {
-          const modal = Array.from(document.querySelectorAll('div[style*="z-index:1005"], div[style*="z-index: 1005"]')).find(m => m.style.display !== 'none');
-          if (!modal) return;
-          const card = modal.firstElementChild;
-          if (card) {
-            if (card.offsetHeight > window.innerHeight * 0.88) card.style.height = '82vh';
-            if (card.offsetWidth > window.innerWidth * 0.94) card.style.width = '740px';
-          }
-          const tabBar = modal.querySelector('.tabs') || Array.from(modal.querySelectorAll('div')).find(d => d.querySelectorAll('button').length >= 3 && d.offsetHeight < 70);
-          if (tabBar && !tabBar.querySelector('[data-help-tab]')) {
-            const hTab = document.createElement('button');
-            hTab.type = 'button';
-            hTab.className = tabBar.firstElementChild ? tabBar.firstElementChild.className : 'btn';
-            hTab.dataset.helpTab = '1';
-            hTab.textContent = 'ℹ️ Hilfe & Info';
-            hTab.onclick = () => { modal.style.display = 'none'; helpBtn.click(); };
-            tabBar.appendChild(hTab);
-          }
-        }, 60);
-      });
-    }
-  };
-  setTimeout(cleanTopbar, 250);
-  setTimeout(cleanTopbar, 900);
-})();
-
-
-(function(){
   const hideTopItems = () => {
     document.querySelectorAll('.actions button, .actions a').forEach(el => {
       const t = (el.textContent || '').toLowerCase();
@@ -4136,6 +3870,32 @@ function toggleWFullScreen(){
   const mo = new MutationObserver(hideTopItems);
   mo.observe(document.body, { childList: true, subtree: true });
   hideTopItems();
+})();
+
+
+(function(){
+  const attachHelpTab = () => {
+    const backupTab = Array.from(document.querySelectorAll('button')).find(b => (b.textContent || '').trim().includes('Backup') && b.parentElement && b.parentElement.querySelectorAll('button').length >= 4);
+    if (!backupTab) return;
+    const tabBar = backupTab.parentElement;
+    if (tabBar.querySelector('[data-help-tab]')) return;
+    const hTab = document.createElement('button');
+    hTab.type = 'button';
+    hTab.className = backupTab.className;
+    hTab.style.cssText = backupTab.style.cssText;
+    hTab.dataset.helpTab = '1';
+    hTab.textContent = 'ℹ️ Hilfe & Info';
+    hTab.onclick = () => {
+      const modal = backupTab.closest('div[style*="z-index"]');
+      if (modal) modal.style.display = 'none';
+      const hb = document.getElementById('wHelpBtn') || Array.from(document.querySelectorAll('button')).find(b => (b.textContent || '').trim() === '❓');
+      if (hb) hb.click();
+    };
+    tabBar.appendChild(hTab);
+  };
+  const mo = new MutationObserver(attachHelpTab);
+  mo.observe(document.body, { childList: true, subtree: true });
+  attachHelpTab();
 })();
 
 </script>
@@ -4225,46 +3985,6 @@ function toggleWFullScreen(){
 
 
 (function(){
-  const cleanTopbar = () => {
-    // CSV-Export-Button aus der Hauptleiste entfernen (bleibt in den Einstellungen)
-    document.querySelectorAll('.actions button, .actions a').forEach(el => {
-      if ((el.textContent || '').toLowerCase().includes('csv')) el.style.display = 'none';
-    });
-    // Hilfe-Button (❓) aus der Hauptleiste ausblenden und als Tab in Einstellungen einhängen
-    const helpBtn = Array.from(document.querySelectorAll('.actions button')).find(b => (b.textContent || '').trim() === '❓');
-    const setBtn = document.getElementById('settingsBtn');
-    if (helpBtn && setBtn && !window._helpMovedToSettings) {
-      helpBtn.style.display = 'none';
-      window._helpMovedToSettings = true;
-      setBtn.addEventListener('click', () => {
-        setTimeout(() => {
-          const modal = Array.from(document.querySelectorAll('div[style*="z-index:1005"], div[style*="z-index: 1005"]')).find(m => m.style.display !== 'none');
-          if (!modal) return;
-          const card = modal.firstElementChild;
-          if (card) {
-            if (card.offsetHeight > window.innerHeight * 0.88) card.style.height = '82vh';
-            if (card.offsetWidth > window.innerWidth * 0.94) card.style.width = '740px';
-          }
-          const tabBar = modal.querySelector('.tabs') || Array.from(modal.querySelectorAll('div')).find(d => d.querySelectorAll('button').length >= 3 && d.offsetHeight < 70);
-          if (tabBar && !tabBar.querySelector('[data-help-tab]')) {
-            const hTab = document.createElement('button');
-            hTab.type = 'button';
-            hTab.className = tabBar.firstElementChild ? tabBar.firstElementChild.className : 'btn';
-            hTab.dataset.helpTab = '1';
-            hTab.textContent = 'ℹ️ Hilfe & Info';
-            hTab.onclick = () => { modal.style.display = 'none'; helpBtn.click(); };
-            tabBar.appendChild(hTab);
-          }
-        }, 60);
-      });
-    }
-  };
-  setTimeout(cleanTopbar, 250);
-  setTimeout(cleanTopbar, 900);
-})();
-
-
-(function(){
   const hideTopItems = () => {
     document.querySelectorAll('.actions button, .actions a').forEach(el => {
       const t = (el.textContent || '').toLowerCase();
@@ -4278,6 +3998,32 @@ function toggleWFullScreen(){
   const mo = new MutationObserver(hideTopItems);
   mo.observe(document.body, { childList: true, subtree: true });
   hideTopItems();
+})();
+
+
+(function(){
+  const attachHelpTab = () => {
+    const backupTab = Array.from(document.querySelectorAll('button')).find(b => (b.textContent || '').trim().includes('Backup') && b.parentElement && b.parentElement.querySelectorAll('button').length >= 4);
+    if (!backupTab) return;
+    const tabBar = backupTab.parentElement;
+    if (tabBar.querySelector('[data-help-tab]')) return;
+    const hTab = document.createElement('button');
+    hTab.type = 'button';
+    hTab.className = backupTab.className;
+    hTab.style.cssText = backupTab.style.cssText;
+    hTab.dataset.helpTab = '1';
+    hTab.textContent = 'ℹ️ Hilfe & Info';
+    hTab.onclick = () => {
+      const modal = backupTab.closest('div[style*="z-index"]');
+      if (modal) modal.style.display = 'none';
+      const hb = document.getElementById('wHelpBtn') || Array.from(document.querySelectorAll('button')).find(b => (b.textContent || '').trim() === '❓');
+      if (hb) hb.click();
+    };
+    tabBar.appendChild(hTab);
+  };
+  const mo = new MutationObserver(attachHelpTab);
+  mo.observe(document.body, { childList: true, subtree: true });
+  attachHelpTab();
 })();
 
 </script>
