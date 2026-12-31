@@ -1,4 +1,14 @@
-<!DOCTYPE html><html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Wetterstation Bargischow</title><script src="/chart.js"></script><style>
+<!DOCTYPE html><html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Wetterstation Bargischow</title><script src="/chart.js">
+function applyWViewMode(m){
+  document.body.classList.remove("force-mobile","force-desktop");
+  if(m==="mobile")document.body.classList.add("force-mobile");
+  if(m==="desktop")document.body.classList.add("force-desktop");
+  const s=document.getElementById("wViewModeSel");
+  if(s){s.value=m;if(s._cselSync)s._cselSync();}
+}
+applyWViewMode(localStorage.getItem("wd_vmode")||"auto");
+
+</script><style>
 :root{--bg:#0f172a;--card:#1e293b;--text:#f8fafc;--muted:#94a3b8;--border:#334155;--accent:#38bdf8;--btn:#1e293b;--btn-act:#0284c7;--tcol:#f97316;--dcol:#a855f7;--hcol:#38bdf8;--wcol:#34d399;--gcol:#f43f5e;--rcol:#3b82f6}
 [data-theme="light"]{--bg:#f1f5f9;--card:#fff;--text:#0f172a;--muted:#64748b;--border:#cbd5e1;--accent:#0284c7;--btn:#fff;--btn-act:#0284c7;--tcol:#ea580c;--dcol:#7e22ce;--hcol:#0284c7;--wcol:#059669;--gcol:#e11d48;--rcol:#2563eb}
 [data-theme="nord"]{--bg:#0b191e;--card:#11262e;--text:#ecfeff;--muted:#67e8f9;--border:#164e63;--accent:#22d3ee;--btn:#11262e;--btn-act:#0891b2;--tcol:#fbbf24;--dcol:#c084fc;--hcol:#22d3ee;--wcol:#34d399;--gcol:#fb7185;--rcol:#38bdf8}
@@ -78,8 +88,45 @@ input[type="range"]{-webkit-appearance:none;appearance:none;height:6px;padding:0
 input[type="range"]::-webkit-slider-thumb{-webkit-appearance:none;appearance:none;width:16px;height:16px;border-radius:50%;background:var(--accent);cursor:pointer;border:2px solid var(--card);box-shadow:0 1px 4px rgba(0,0,0,.4)}
 input[type="range"]::-moz-range-thumb{width:16px;height:16px;border-radius:50%;background:var(--accent);cursor:pointer;border:2px solid var(--card);box-shadow:0 1px 4px rgba(0,0,0,.4)}
 .topbar .csel-wrap,.actions .csel-wrap{display:none!important}
+
+/* Echter Mobiler Modus (automatisch <= 900px oder manuell per body.force-mobile) */
+@media (max-width: 900px) {
+  body:not(.force-desktop) .topbar { flex-wrap: wrap; gap: 8px; padding: 10px 12px; }
+  body:not(.force-desktop) .actions { flex-wrap: wrap; gap: 6px; width: 100%; justify-content: flex-end; }
+  body:not(.force-desktop) .cards, body:not(.force-desktop) .kpi-grid, body:not(.force-desktop) .grid { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; gap: 10px !important; }
+  body:not(.force-desktop) .charts, body:not(.force-desktop) .chart-grid { grid-template-columns: 1fr !important; }
+  body:not(.force-desktop) .modal-card, body:not(.force-desktop) .mod-card { width: 96vw !important; max-width: 96vw !important; max-height: 90vh !important; padding: 14px !important; }
+  body:not(.force-desktop) .tabs { overflow-x: auto; flex-wrap: nowrap; -webkit-overflow-scrolling: touch; }
+  body:not(.force-desktop) .tabs button { flex: 0 0 auto; white-space: nowrap; }
+  body:not(.force-desktop) .g2, body:not(.force-desktop) .row2 { grid-template-columns: 1fr !important; }
+  body:not(.force-desktop) button, body:not(.force-desktop) .csel-btn { min-height: 40px; }
+}
+body.force-mobile .topbar { flex-wrap: wrap; gap: 8px; padding: 10px 12px; }
+body.force-mobile .actions { flex-wrap: wrap; gap: 6px; width: 100%; justify-content: flex-end; }
+body.force-mobile .cards, body.force-mobile .kpi-grid, body.force-mobile .grid { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; gap: 10px !important; }
+body.force-mobile .charts, body.force-mobile .chart-grid { grid-template-columns: 1fr !important; }
+body.force-mobile .modal-card, body.force-mobile .mod-card { width: 96vw !important; max-width: 96vw !important; max-height: 90vh !important; padding: 14px !important; }
+body.force-mobile .tabs { overflow-x: auto; flex-wrap: nowrap; }
+body.force-mobile .tabs button { flex: 0 0 auto; white-space: nowrap; }
+body.force-mobile .g2, body.force-mobile .row2 { grid-template-columns: 1fr !important; }
+
+.topbar .topbar-view-wrap,.actions .topbar-view-wrap{display:inline-block!important}
+
+@media (max-width: 900px) {
+  body:not(.force-desktop) header, body:not(.force-desktop) .hdr { flex-wrap: wrap !important; gap: 8px !important; }
+  body:not(.force-desktop) .grid, body:not(.force-desktop) .cards, body:not(.force-desktop) .sensors { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; gap: 10px !important; }
+  body:not(.force-desktop) .charts, body:not(.force-desktop) .cgrid { grid-template-columns: 1fr !important; }
+}
+body.force-mobile header, body.force-mobile .hdr { flex-wrap: wrap !important; gap: 8px !important; }
+body.force-mobile .grid, body.force-mobile .cards, body.force-mobile .sensors { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; gap: 10px !important; }
+body.force-mobile .charts, body.force-mobile .cgrid { grid-template-columns: 1fr !important; }
+
+.topbar-view-wrap, .topbar-view-wrap .csel, .topbar-view-wrap select { display: inline-flex !important; visibility: visible !important; opacity: 1 !important; }
+.topbar-view-wrap .csel-wrap, .actions .topbar-view-wrap .csel-wrap { display: inline-flex !important; }
 </style></head><body><div class="container">
-<div class="topbar"><div><h1>Wetterstation Bargischow</h1><div class="sub" id="sub">Bresser 6-in-1 • Lade...</div></div><div class="actions"><select class="btn" id="themeSel" onchange="setTheme(this.value)"><option value="auto">🌓 Auto (System)</option>
+<div class="topbar"><div><h1>Wetterstation Bargischow</h1><div class="sub" id="sub">Bresser 6-in-1 • Lade...</div></div><div class="actions">
+<span class="topbar-view-wrap"><select id="wViewModeSel" aria-label="Ansicht" onchange="localStorage.setItem('wd_vmode',this.value);applyWViewMode(this.value)"><option value="auto">🔄 Auto</option><option value="mobile">📱 Mobil</option><option value="desktop">🖥️ Desktop</option></select></span>
+<select class="btn" id="themeSel" onchange="setTheme(this.value)"><option value="auto">🌓 Auto (System)</option>
 <option value="light">☀️ Tageslicht (Hell)</option>
 <option value="dark">🌙 Mitternacht (Dunkel)</option>
 <option value="nord">🌌 Nordlicht (Aurora)</option>
@@ -232,6 +279,16 @@ enableDnD('cardGrid','order_cards'); enableDnD('chartGrid','order_charts');
 setTheme(localStorage.getItem('wetter_theme')||'auto');
 setInterval(()=>setTheme(localStorage.getItem('wetter_theme')||'auto'),60000);
 fD(); setInterval(()=>window.fD(),30000);window.fD();
+
+function applyWViewMode(m){
+  document.body.classList.remove("force-mobile","force-desktop");
+  if(m==="mobile")document.body.classList.add("force-mobile");
+  if(m==="desktop")document.body.classList.add("force-desktop");
+  const s=document.getElementById("wViewModeSel");
+  if(s){s.value=m;if(s._cselSync)s._cselSync();}
+}
+applyWViewMode(localStorage.getItem("wd_vmode")||"auto");
+
 </script><script>
 (function(){
   const act = document.querySelector('.actions');
@@ -250,6 +307,7 @@ fD(); setInterval(()=>window.fD(),30000);window.fD();
   const setBtn = mkEl('button', '', '⚙️ Einstellungen'); setBtn.className = 'btn'; setBtn.id = 'settingsBtn';
   act.insertBefore(setBtn, act.firstChild);
   act.insertBefore(helpBtn, act.firstChild);
+
 
   const mkModal = (maxW) => {
     const m = mkEl('div', 'display:none;position:fixed;inset:0;background:rgba(0,0,0,.82);z-index:1005;padding:16px;align-items:center;justify-content:center');
@@ -391,6 +449,16 @@ helpBtn.onclick = () => { hM.m.style.display='flex'; if(window._getLang && windo
   };
   window._wetterUI = {mkEl, mkModal, setBtn, hM, getUnit:()=>unitMode, setUnit:u=>{unitMode=u;localStorage.setItem('wetter_unit',u);window.fD();}};
 })();
+
+function applyWViewMode(m){
+  document.body.classList.remove("force-mobile","force-desktop");
+  if(m==="mobile")document.body.classList.add("force-mobile");
+  if(m==="desktop")document.body.classList.add("force-desktop");
+  const s=document.getElementById("wViewModeSel");
+  if(s){s.value=m;if(s._cselSync)s._cselSync();}
+}
+applyWViewMode(localStorage.getItem("wd_vmode")||"auto");
+
 </script><script>
 (function(){
   const U = window._wetterUI; if(!U) return;
@@ -1005,6 +1073,16 @@ helpBtn.onclick = () => { hM.m.style.display='flex'; if(window._getLang && windo
   document.addEventListener('keydown', e => { if(e.key==='Escape'){ sM.m.style.display='none'; U.hM.m.style.display='none'; } });
   if(typeof window.fD === 'function') window.fD();
 })();
+
+function applyWViewMode(m){
+  document.body.classList.remove("force-mobile","force-desktop");
+  if(m==="mobile")document.body.classList.add("force-mobile");
+  if(m==="desktop")document.body.classList.add("force-desktop");
+  const s=document.getElementById("wViewModeSel");
+  if(s){s.value=m;if(s._cselSync)s._cselSync();}
+}
+applyWViewMode(localStorage.getItem("wd_vmode")||"auto");
+
 </script><script>
 (function(){
   const U = window._wetterUI; if(!U) return;
@@ -1095,6 +1173,16 @@ helpBtn.onclick = () => { hM.m.style.display='flex'; if(window._getLang && windo
   };
   window._applyProWidgets();
 })();
+
+function applyWViewMode(m){
+  document.body.classList.remove("force-mobile","force-desktop");
+  if(m==="mobile")document.body.classList.add("force-mobile");
+  if(m==="desktop")document.body.classList.add("force-desktop");
+  const s=document.getElementById("wViewModeSel");
+  if(s){s.value=m;if(s._cselSync)s._cselSync();}
+}
+applyWViewMode(localStorage.getItem("wd_vmode")||"auto");
+
 </script><script>
 (function(){
   const U = window._wetterUI; if(!U) return;
@@ -1219,6 +1307,16 @@ helpBtn.onclick = () => { hM.m.style.display='flex'; if(window._getLang && windo
   };
   if(typeof window.fD === 'function') window.fD();
 })();
+
+function applyWViewMode(m){
+  document.body.classList.remove("force-mobile","force-desktop");
+  if(m==="mobile")document.body.classList.add("force-mobile");
+  if(m==="desktop")document.body.classList.add("force-desktop");
+  const s=document.getElementById("wViewModeSel");
+  if(s){s.value=m;if(s._cselSync)s._cselSync();}
+}
+applyWViewMode(localStorage.getItem("wd_vmode")||"auto");
+
 </script><script>
 (function(){
   const rBox = document.querySelector('[data-id="c_rose"]');
@@ -1257,6 +1355,16 @@ helpBtn.onclick = () => { hM.m.style.display='flex'; if(window._getLang && windo
     });
   };
 })();
+
+function applyWViewMode(m){
+  document.body.classList.remove("force-mobile","force-desktop");
+  if(m==="mobile")document.body.classList.add("force-mobile");
+  if(m==="desktop")document.body.classList.add("force-desktop");
+  const s=document.getElementById("wViewModeSel");
+  if(s){s.value=m;if(s._cselSync)s._cselSync();}
+}
+applyWViewMode(localStorage.getItem("wd_vmode")||"auto");
+
 </script><script>
 (function(){
   const U = window._wetterUI; if(!U) return;
@@ -1370,6 +1478,16 @@ helpBtn.onclick = () => { hM.m.style.display='flex'; if(window._getLang && windo
 
   if(typeof window.fD === 'function') window.fD();
 })();
+
+function applyWViewMode(m){
+  document.body.classList.remove("force-mobile","force-desktop");
+  if(m==="mobile")document.body.classList.add("force-mobile");
+  if(m==="desktop")document.body.classList.add("force-desktop");
+  const s=document.getElementById("wViewModeSel");
+  if(s){s.value=m;if(s._cselSync)s._cselSync();}
+}
+applyWViewMode(localStorage.getItem("wd_vmode")||"auto");
+
 </script><script>
 (function(){
   const U = window._wetterUI; if(!U) return;
@@ -1403,6 +1521,16 @@ helpBtn.onclick = () => { hM.m.style.display='flex'; if(window._getLang && windo
   };
   window._applyStationProfile = applyStationProfile;
 })();
+
+function applyWViewMode(m){
+  document.body.classList.remove("force-mobile","force-desktop");
+  if(m==="mobile")document.body.classList.add("force-mobile");
+  if(m==="desktop")document.body.classList.add("force-desktop");
+  const s=document.getElementById("wViewModeSel");
+  if(s){s.value=m;if(s._cselSync)s._cselSync();}
+}
+applyWViewMode(localStorage.getItem("wd_vmode")||"auto");
+
 </script><script>
 (function(){
   const U = window._wetterUI;
@@ -1535,6 +1663,16 @@ helpBtn.onclick = () => { hM.m.style.display='flex'; if(window._getLang && windo
     }
   };
 })();
+
+function applyWViewMode(m){
+  document.body.classList.remove("force-mobile","force-desktop");
+  if(m==="mobile")document.body.classList.add("force-mobile");
+  if(m==="desktop")document.body.classList.add("force-desktop");
+  const s=document.getElementById("wViewModeSel");
+  if(s){s.value=m;if(s._cselSync)s._cselSync();}
+}
+applyWViewMode(localStorage.getItem("wd_vmode")||"auto");
+
 </script><script>
 (function(){
   const U = window._wetterUI; if(!U) return;
@@ -2007,6 +2145,16 @@ helpBtn.onclick = () => { hM.m.style.display='flex'; if(window._getLang && windo
   if(lang === 'en') setTimeout(translateDOM, 100);
   if(sessionStorage.getItem('reopen_settings') === '1'){ sessionStorage.removeItem('reopen_settings'); setTimeout(() => { if(U.setBtn) U.setBtn.click(); }, 80); }
 })();
+
+function applyWViewMode(m){
+  document.body.classList.remove("force-mobile","force-desktop");
+  if(m==="mobile")document.body.classList.add("force-mobile");
+  if(m==="desktop")document.body.classList.add("force-desktop");
+  const s=document.getElementById("wViewModeSel");
+  if(s){s.value=m;if(s._cselSync)s._cselSync();}
+}
+applyWViewMode(localStorage.getItem("wd_vmode")||"auto");
+
 </script><script>
 (function(){
   const mapEN = [
@@ -2087,6 +2235,16 @@ helpBtn.onclick = () => { hM.m.style.display='flex'; if(window._getLang && windo
   obs.observe(document.body, { childList: true, subtree: true });
   }
 })();
+
+function applyWViewMode(m){
+  document.body.classList.remove("force-mobile","force-desktop");
+  if(m==="mobile")document.body.classList.add("force-mobile");
+  if(m==="desktop")document.body.classList.add("force-desktop");
+  const s=document.getElementById("wViewModeSel");
+  if(s){s.value=m;if(s._cselSync)s._cselSync();}
+}
+applyWViewMode(localStorage.getItem("wd_vmode")||"auto");
+
 </script>
 <script>
 (function(){
@@ -2348,11 +2506,31 @@ helpBtn.onclick = () => { hM.m.style.display='flex'; if(window._getLang && windo
   
   window._runI18n();
 })();
+
+function applyWViewMode(m){
+  document.body.classList.remove("force-mobile","force-desktop");
+  if(m==="mobile")document.body.classList.add("force-mobile");
+  if(m==="desktop")document.body.classList.add("force-desktop");
+  const s=document.getElementById("wViewModeSel");
+  if(s){s.value=m;if(s._cselSync)s._cselSync();}
+}
+applyWViewMode(localStorage.getItem("wd_vmode")||"auto");
+
 </script>
 <script>
 document.addEventListener('click', () => {
   if(window._runI18n) setTimeout(window._runI18n, 50);
 });
+
+function applyWViewMode(m){
+  document.body.classList.remove("force-mobile","force-desktop");
+  if(m==="mobile")document.body.classList.add("force-mobile");
+  if(m==="desktop")document.body.classList.add("force-desktop");
+  const s=document.getElementById("wViewModeSel");
+  if(s){s.value=m;if(s._cselSync)s._cselSync();}
+}
+applyWViewMode(localStorage.getItem("wd_vmode")||"auto");
+
 </script>
 <script>
 (function(){
@@ -2377,6 +2555,16 @@ document.addEventListener('click', () => {
     setTimeout(()=>['modal','cfgModal','recModal','helpModal'].forEach(makeDraggableModal),800);
   });
 })();
+
+function applyWViewMode(m){
+  document.body.classList.remove("force-mobile","force-desktop");
+  if(m==="mobile")document.body.classList.add("force-mobile");
+  if(m==="desktop")document.body.classList.add("force-desktop");
+  const s=document.getElementById("wViewModeSel");
+  if(s){s.value=m;if(s._cselSync)s._cselSync();}
+}
+applyWViewMode(localStorage.getItem("wd_vmode")||"auto");
+
 </script>
 <style>
 @keyframes bgFlowAnim{0%{background-position:0% 50%}50%{background-position:100% 50%}100%{background-position:0% 50%}}
@@ -2396,6 +2584,41 @@ input[type="range"]{-webkit-appearance:none;appearance:none;height:6px;padding:0
 input[type="range"]::-webkit-slider-thumb{-webkit-appearance:none;appearance:none;width:16px;height:16px;border-radius:50%;background:var(--accent);cursor:pointer;border:2px solid var(--card);box-shadow:0 1px 4px rgba(0,0,0,.4)}
 input[type="range"]::-moz-range-thumb{width:16px;height:16px;border-radius:50%;background:var(--accent);cursor:pointer;border:2px solid var(--card);box-shadow:0 1px 4px rgba(0,0,0,.4)}
 .topbar .csel-wrap,.actions .csel-wrap{display:none!important}
+
+/* Echter Mobiler Modus (automatisch <= 900px oder manuell per body.force-mobile) */
+@media (max-width: 900px) {
+  body:not(.force-desktop) .topbar { flex-wrap: wrap; gap: 8px; padding: 10px 12px; }
+  body:not(.force-desktop) .actions { flex-wrap: wrap; gap: 6px; width: 100%; justify-content: flex-end; }
+  body:not(.force-desktop) .cards, body:not(.force-desktop) .kpi-grid, body:not(.force-desktop) .grid { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; gap: 10px !important; }
+  body:not(.force-desktop) .charts, body:not(.force-desktop) .chart-grid { grid-template-columns: 1fr !important; }
+  body:not(.force-desktop) .modal-card, body:not(.force-desktop) .mod-card { width: 96vw !important; max-width: 96vw !important; max-height: 90vh !important; padding: 14px !important; }
+  body:not(.force-desktop) .tabs { overflow-x: auto; flex-wrap: nowrap; -webkit-overflow-scrolling: touch; }
+  body:not(.force-desktop) .tabs button { flex: 0 0 auto; white-space: nowrap; }
+  body:not(.force-desktop) .g2, body:not(.force-desktop) .row2 { grid-template-columns: 1fr !important; }
+  body:not(.force-desktop) button, body:not(.force-desktop) .csel-btn { min-height: 40px; }
+}
+body.force-mobile .topbar { flex-wrap: wrap; gap: 8px; padding: 10px 12px; }
+body.force-mobile .actions { flex-wrap: wrap; gap: 6px; width: 100%; justify-content: flex-end; }
+body.force-mobile .cards, body.force-mobile .kpi-grid, body.force-mobile .grid { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; gap: 10px !important; }
+body.force-mobile .charts, body.force-mobile .chart-grid { grid-template-columns: 1fr !important; }
+body.force-mobile .modal-card, body.force-mobile .mod-card { width: 96vw !important; max-width: 96vw !important; max-height: 90vh !important; padding: 14px !important; }
+body.force-mobile .tabs { overflow-x: auto; flex-wrap: nowrap; }
+body.force-mobile .tabs button { flex: 0 0 auto; white-space: nowrap; }
+body.force-mobile .g2, body.force-mobile .row2 { grid-template-columns: 1fr !important; }
+
+.topbar .topbar-view-wrap,.actions .topbar-view-wrap{display:inline-block!important}
+
+@media (max-width: 900px) {
+  body:not(.force-desktop) header, body:not(.force-desktop) .hdr { flex-wrap: wrap !important; gap: 8px !important; }
+  body:not(.force-desktop) .grid, body:not(.force-desktop) .cards, body:not(.force-desktop) .sensors { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; gap: 10px !important; }
+  body:not(.force-desktop) .charts, body:not(.force-desktop) .cgrid { grid-template-columns: 1fr !important; }
+}
+body.force-mobile header, body.force-mobile .hdr { flex-wrap: wrap !important; gap: 8px !important; }
+body.force-mobile .grid, body.force-mobile .cards, body.force-mobile .sensors { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; gap: 10px !important; }
+body.force-mobile .charts, body.force-mobile .cgrid { grid-template-columns: 1fr !important; }
+
+.topbar-view-wrap, .topbar-view-wrap .csel, .topbar-view-wrap select { display: inline-flex !important; visibility: visible !important; opacity: 1 !important; }
+.topbar-view-wrap .csel-wrap, .actions .topbar-view-wrap .csel-wrap { display: inline-flex !important; }
 </style>
 <div id="bgOverlay"></div><canvas id="bgPartCanvas"></canvas>
 <script>
@@ -2561,6 +2784,16 @@ input[type="range"]::-moz-range-thumb{width:16px;height:16px;border-radius:50%;b
   obs.observe(document.body,{subtree:true,attributes:true,attributeFilter:['class']});
   window.addEventListener('DOMContentLoaded',()=>{if(window.setTheme)window.setTheme(localStorage.getItem('wetter_theme')||'auto');applyBg();if(window._refreshChartColors)setTimeout(window._refreshChartColors,150);});
 })();
+
+function applyWViewMode(m){
+  document.body.classList.remove("force-mobile","force-desktop");
+  if(m==="mobile")document.body.classList.add("force-mobile");
+  if(m==="desktop")document.body.classList.add("force-desktop");
+  const s=document.getElementById("wViewModeSel");
+  if(s){s.value=m;if(s._cselSync)s._cselSync();}
+}
+applyWViewMode(localStorage.getItem("wd_vmode")||"auto");
+
 </script>
 <script>
 (function(){
@@ -2609,6 +2842,16 @@ input[type="range"]::-moz-range-thumb{width:16px;height:16px;border-radius:50%;b
     document.querySelectorAll('.modal-card, #modal > div').forEach(hookBox);
   });
 })();
+
+function applyWViewMode(m){
+  document.body.classList.remove("force-mobile","force-desktop");
+  if(m==="mobile")document.body.classList.add("force-mobile");
+  if(m==="desktop")document.body.classList.add("force-desktop");
+  const s=document.getElementById("wViewModeSel");
+  if(s){s.value=m;if(s._cselSync)s._cselSync();}
+}
+applyWViewMode(localStorage.getItem("wd_vmode")||"auto");
+
 </script>
 <script>
 function enhanceWetterSelects(){
@@ -2669,6 +2912,16 @@ setInterval(()=>{enhanceWetterSelects();document.querySelectorAll('input[type="r
   const u=()=>{const min=+r.min||0,max=+r.max||100,v=+r.value||0,p=((v-min)*100)/(max-min);r.style.background=`linear-gradient(to right,var(--accent) ${p}%,var(--border) ${p}%)`;};
   u();r.addEventListener("input",u);
 });document.querySelectorAll("select[data-csel]").forEach(s=>{if(s._cselSync)s._cselSync();});},400);
+
+function applyWViewMode(m){
+  document.body.classList.remove("force-mobile","force-desktop");
+  if(m==="mobile")document.body.classList.add("force-mobile");
+  if(m==="desktop")document.body.classList.add("force-desktop");
+  const s=document.getElementById("wViewModeSel");
+  if(s){s.value=m;if(s._cselSync)s._cselSync();}
+}
+applyWViewMode(localStorage.getItem("wd_vmode")||"auto");
+
 </script>
 </body>
 
