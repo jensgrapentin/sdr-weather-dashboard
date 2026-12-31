@@ -45,11 +45,13 @@ function toggleWFullScreen(){
             if (card.offsetHeight > window.innerHeight * 0.88) card.style.height = '82vh';
             if (card.offsetWidth > window.innerWidth * 0.94) card.style.width = '740px';
           }
-          const tabBar = modal.querySelector('.tabs') || Array.from(modal.querySelectorAll('div')).find(d => d.querySelectorAll('button').length >= 3 && d.offsetHeight < 70);
+          const backupTab = Array.from(modal.querySelectorAll('button')).find(b => (b.textContent || '').includes('Backup'));
+          const tabBar = backupTab ? backupTab.parentElement : null;
           if (tabBar && !tabBar.querySelector('[data-help-tab]')) {
             const hTab = document.createElement('button');
             hTab.type = 'button';
-            hTab.className = tabBar.firstElementChild ? tabBar.firstElementChild.className : 'btn';
+            hTab.className = backupTab.className;
+            hTab.style.cssText = backupTab.style.cssText;
             hTab.dataset.helpTab = '1';
             hTab.textContent = 'ℹ️ Hilfe & Info';
             hTab.onclick = () => { modal.style.display = 'none'; helpBtn.click(); };
