@@ -1134,14 +1134,46 @@ function toggleWFullScreen(){
 
   function tabHlp(){
     tBody.innerHTML = '';
-    if (typeof hM !== 'undefined' && hM.c) {
-      Array.from(hM.c.children).forEach((ch, idx) => {
-        if (idx === 0) return; // Schließen-Kopfzeile von hM überspringen
-        const clone = ch.cloneNode(true);
-        clone.style.marginTop = '8px';
-        tBody.appendChild(clone);
-      });
-    }
+    const isEn = (window._getLang && window._getLang() === 'en');
+    const box = U.mkEl('div', 'display:grid;gap:10px;line-height:1.6;font-size:.92rem');
+    box.innerHTML = isEn ? `
+      <h4 style="margin:0">📖 Units, Abbreviations &amp; Beaufort Scale</h4>
+      <div><b>rF (Relative Humidity):</b> Air saturation with water vapor in %. Above ~85%, rain/fog risk rises.</div>
+      <div><b>Dew Point:</b> Temperature at which dew/fog forms. Gap under 1 °C to air temp = high fog probability.</div>
+      <div><b>Feels Like:</b> Accounts for wind chill and heat index.</div>
+      <div><b>Wind Units:</b> 1 m/s = 3.6 km/h = 1.94 kn (knots). Bft = Beaufort wind force (0 to 12).</div>
+      <div><b>Precipitation (mm / l/m²):</b> 1 mm rainfall equals 1 liter of water per square meter.</div>
+      <div><b>Mobile Mode &amp; Fullscreen:</b> Switch between <i>Auto / Mobile / Desktop</i> in the top bar or press <b>⛶</b> for fullscreen.</div>
+      <div style="margin-top:6px;padding:10px;border:1px solid var(--border);border-radius:10px;background:rgba(128,128,128,.06)">
+        <b>⛵ Beaufort Overview for Boating:</b><br>
+        0 Bft (&lt;1 kn): Calm, mirror-like sea • 1–2 Bft (1–6 kn): Light air/breeze, small wavelets<br>
+        3 Bft (7–10 kn): Gentle breeze, scattered whitecaps • 4 Bft (11–16 kn): Moderate breeze, ideal sailing<br>
+        5 Bft (17–21 kn): Fresh breeze, moderate waves • 6 Bft (22–27 kn): Strong breeze (small craft warning) • 7+ Bft (≥28 kn): High wind — seek harbor!
+      </div>
+      <div style="display:flex;justify-content:space-between;color:var(--mut);font-size:.82rem;border-top:1px solid var(--border);padding-top:10px;margin-top:4px">
+        <span>🌦️ TrueNAS SDR Weather Dashboard • Version 1.0.0</span>
+        <span>© 2026 Jens Grapentin • MIT License</span>
+      </div>
+    ` : `
+      <h4 style="margin:0">📖 Einheiten, Abkürzungen &amp; Beaufort-Skala</h4>
+      <div><b>rF (Relative Luftfeuchtigkeit):</b> Sättigung der Luft mit Wasserdampf in %. Ab ~85 % steigt das Regen-/Nebelrisiko.</div>
+      <div><b>Taupunkt:</b> Temperatur, ab der Tau/Nebel entsteht. Abstand unter 1 °C zur Lufttemperatur = hohe Nebelneigung.</div>
+      <div><b>Gefühlte Temperatur:</b> Berücksichtigt Windkühle (Windchill) und Schwüle (Hitzeindex).</div>
+      <div><b>Wind-Einheiten:</b> 1 m/s = 3,6 km/h = 1,94 kn (Knoten). Bft = Beaufort-Windstärke (0 bis 12).</div>
+      <div><b>Niederschlag (mm / l/m²):</b> 1 Millimeter Regenhöhe entspricht exakt 1 Liter Wasser pro Quadratmeter.</div>
+      <div><b>Mobiler Modus &amp; Vollbild:</b> Oben in der Leiste zwischen <i>Auto / Mobil / Desktop</i> wechseln oder mit <b>⛶</b> Vollbild aktivieren.</div>
+      <div style="margin-top:6px;padding:10px;border:1px solid var(--border);border-radius:10px;background:rgba(128,128,128,.06)">
+        <b>⛵ Beaufort-Übersicht fürs Boot:</b><br>
+        0 Bft (&lt;1 kn): Windstille, spiegelglatt • 1–2 Bft (1–6 kn): Leiser Zug / leichte Brise, kleine Wellen<br>
+        3 Bft (7–10 kn): Schwache Brise, erste Schaumköpfe • 4 Bft (11–16 kn): Mäßige Brise, ideales Segelwetter<br>
+        5 Bft (17–21 kn): Frische Brise, mäßige Wellen mit Gischt • 6 Bft (22–27 kn): Starker Wind (Kleinfahrzeuge) • 7+ Bft (≥28 kn): Steifer Wind bis Sturm – Hafen aufsuchen!
+      </div>
+      <div style="display:flex;justify-content:space-between;color:var(--mut);font-size:.82rem;border-top:1px solid var(--border);padding-top:10px;margin-top:4px">
+        <span>🌦️ TrueNAS SDR Weather Dashboard • Version 1.0.0</span>
+        <span>© 2026 Jens Grapentin • MIT License</span>
+      </div>
+    `;
+    tBody.appendChild(box);
   }
   const tabs = [['gen', '⚙️ Allgemein', tabGen], ['des', '🎨 Design', tabDes],['wid','🧩 Widgets',tabWid],['sta','📡 Station & Standort',tabSta],['raw','📟 Live-Rohdaten',tabRaw],['rec','🏆 Rekorde',tabRec],['alm','🔔 Alarme',tabAlm],['bak','💾 Backup',tabBak],['hlp','ℹ️ Hilfe & Info',tabHlp]];
   function openSet(id){
