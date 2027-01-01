@@ -883,11 +883,27 @@ function toggleWFullScreen(){
     const box = U.mkEl('div', 'padding:10px 12px;border-radius:10px;background:color-mix(in srgb, var(--accent) 14%, transparent);border:1px solid var(--accent);margin-bottom:12px;font-size:.9rem;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px');
     const aTxt = res.active && res.active.model ? 'Aktiver Filter: ' + res.active.model + (res.active.sensor_id ? ' (ID: '+res.active.sensor_id+')' : '') : 'Aktiver Filter: Alle empfangenen Stationen';
     box.appendChild(U.mkEl('strong', '', aTxt));
+    const actGrp = U.mkEl('div', 'display:flex;gap:8px;flex-wrap:wrap;align-items:center');
     if(res.active && res.active.model){
       const rf = U.mkEl('button', '', 'Filter aufheben'); rf.className='btn';
       rf.onclick = async () => { await fetch('/api/select_station?model=&id='); tabSta(); };
-      box.appendChild(rf);
+      actGrp.appendChild(rf);
     }
+    const rSdr = U.mkEl('button', '', '🔄 SDR-Empfang neu starten'); rSdr.className='btn'; rSdr.type='button';
+    rSdr.onclick = async () => {
+      const orig = rSdr.innerText;
+      rSdr.disabled = true; rSdr.innerText = '⏳ Starte SDR neu...';
+      try {
+        const r = await (await fetch('/api/restart_sdr', {method:'POST'})).json();
+        const names = (r.restarted && r.restarted.length) ? r.restarted.join(', ') : 'SDR-Dienst';
+        rSdr.innerText = '✅ Neu gestartet (' + names + ')';
+      } catch(e) {
+        rSdr.innerText = '⚠️ Fehler beim Neustart';
+      }
+      setTimeout(() => { rSdr.disabled = false; rSdr.innerText = orig; }, 4500);
+    };
+    actGrp.appendChild(rSdr);
+    box.appendChild(actGrp);
     tBody.appendChild(box);
     if(!res.stations || !res.stations.length){
       tBody.appendChild(U.mkEl('div', 'color:var(--muted);font-size:.9rem;margin-bottom:10px', 'Noch keine neuen Funkpakete seit Container-Start erfasst. Klicke unten auf „Jetzt scannen“.'));
@@ -2687,6 +2703,8 @@ function toggleWFullScreen(){
     ['Wähle aus, welche Kacheln und Diagramme auf deiner Startseite sichtbar sein sollen (Reihenfolge lässt sich per Ziehen an ⠿ ändern):', 'Choose which tiles and charts are visible on your home screen (drag ⠿ to reorder):'],
     ['Aktiver Filter: Alle empfangenen Stationen', 'Active filter: All received stations'],
     ['Aktiver Filter:', 'Active filter:'],
+    ['🔄 SDR-Empfang neu starten', '🔄 Restart SDR Reception'],
+    ['SDR-Empfang neu starten', 'Restart SDR Reception'],
     ['Filter aufheben', 'Clear filter'],
     ['Auswählen', 'Select'],
     ['Aktiv', 'Active'],

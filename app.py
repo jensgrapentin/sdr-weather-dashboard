@@ -361,6 +361,65 @@ def query_history(rk, det=False):
 
 class Handler(http.server.BaseHTTPRequestHandler):
     def do_POST(self):
+        if self.path == "/api/restart_sdr":
+            import socket, http.client, time, subprocess
+            class DockerSock(http.client.HTTPConnection):
+                def __init__(self): super().__init__("localhost")
+                def connect(self):
+                    self.sock = socket.socket(socket.AF_UNIX, socket.SOCK_STREAM)
+                    self.sock.settimeout(15)
+                    self.sock.connect("/var/run/docker.sock")
+            restarted = []
+            errors = []
+            try:
+                conn = DockerSock()
+                conn.request("GET", "/containers/json")
+                resp = conn.getresponse()
+                containers = json.loads(resp.read().decode("utf-8")) if resp.status == 200 else []
+                conn.close()
+                for c in containers:
+                    names = [n.lstrip("/") for n in c.get("Names", [])]
+                    cname = names[0] if names else c.get("Id", "")[:12]
+                    if any(k in cname.lower() for k in ("openwebrx", "rtl_433", "rtl433", "sdr")):
+                        if "wetter-dashboard" in cname.lower():
+                            continue
+                        try:
+                            if "openwebrx" in cname.lower():
+                                c1 = DockerSock()
+                                payload = json.dumps({"Cmd": ["pkill", "-9", "-f", "sdrplay_apiService"], "AttachStdout": False, "AttachStderr": False})
+                                c1.request("POST", f"/containers/{cname}/exec", body=payload, headers={"Content-Type": "application/json"})
+                                r1 = c1.getresponse()
+                                eid = json.loads(r1.read().decode("utf-8")).get("Id") if r1.status in (200, 201) else None
+                                c1.close()
+                                if eid:
+                                    c2 = DockerSock()
+                                    c2.request("POST", f"/exec/{eid}/start", body='{"Detach":true}', headers={"Content-Type": "application/json"})
+                                    c2.getresponse().read()
+                                    c2.close()
+                                    time.sleep(2)
+                            c3 = DockerSock()
+                            c3.request("POST", f"/containers/{cname}/restart?t=2")
+                            r3 = c3.getresponse()
+                            r3.read()
+                            c3.close()
+                            restarted.append(cname)
+                        except Exception as ex:
+                            errors.append(f"{cname}: {ex}")
+            except Exception as ex:
+                errors.append(str(ex))
+            try:
+                subprocess.run(["pkill", "-HUP", "rtl_433"], check=False)
+            except Exception:
+                pass
+            res = {"ok": True, "restarted": restarted, "errors": errors}
+            data = json.dumps(res).encode("utf-8")
+            self.send_response(200)
+            self.send_header("Content-Type", "application/json")
+            self.send_header("Content-Length", str(len(data)))
+            self.end_headers()
+            self.wfile.write(data)
+            return
+
         if self.path == "/api/bg_upload":
             import base64
             try:
