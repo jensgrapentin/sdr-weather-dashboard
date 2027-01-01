@@ -273,9 +273,10 @@ const cR=new Chart(document.getElementById('cRain'),{type:'bar',data:{labels:Arr
 
 function isDayAtStation(){
   const now=new Date(), start=new Date(now.getFullYear(),0,0), day=Math.floor((now-start)/86400000);
-  const lat=(window.ST_LAT||53.81)*Math.PI/180, decl=0.409*Math.sin(2*Math.PI*(day-81)/365);
+  const tz=now.getTimezoneOffset()/-60;
+  const lat=((typeof window.ST_LAT==="number"&&!isNaN(window.ST_LAT))?window.ST_LAT:50.0)*Math.PI/180, decl=0.409*Math.sin(2*Math.PI*(day-81)/365);
   const ha=Math.acos(Math.max(-1,Math.min(1,-Math.tan(lat)*Math.tan(decl))))*180/Math.PI;
-  const noon=12-((window.ST_LON||13.76)/15)+(now.getTimezoneOffset()/-60);
+  const noon=12-(((typeof window.ST_LON==="number"&&!isNaN(window.ST_LON))?window.ST_LON:(tz*15))/15)+tz;
   const h=now.getHours()+now.getMinutes()/60;
   return h>=(noon-ha/15) && h<=(noon+ha/15);
 }
