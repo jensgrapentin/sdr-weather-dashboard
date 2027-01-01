@@ -60,7 +60,7 @@ function toggleWFullScreen(){
       };
       if (closeBtn.parentElement === hdr) {
         const wrap = document.createElement('div');
-        wrap.style.cssText = 'display:flex;align-items:center;gap:6px;flex-shrink:0';
+        wrap.style.cssText = 'display:flex;align-items:center;gap:6px;flex-shrink:0;margin-left:auto'; closeBtn.style.marginLeft = '0';
         hdr.insertBefore(wrap, closeBtn);
         wrap.appendChild(mb);
         wrap.appendChild(closeBtn);
