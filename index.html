@@ -23,6 +23,47 @@ function toggleWFullScreen(){
   }
 }
 
+
+(function(){
+  const addMaxBtns = () => {
+    document.querySelectorAll('div[style*="z-index:1005"] > div, div[style*="z-index: 1005"] > div, .modal-card').forEach(box => {
+      const hdr = box.firstElementChild;
+      if (!hdr || hdr.querySelector('.max-mod-btn')) return;
+      const closeBtn = Array.from(hdr.querySelectorAll('button')).find(b => (b.textContent || '').includes('✕'));
+      if (!closeBtn) return;
+      const mb = document.createElement('button');
+      mb.type = 'button';
+      mb.className = 'btn max-mod-btn';
+      mb.title = 'Maximieren / Wiederherstellen';
+      mb.textContent = '🗖';
+      mb.style.cssText = 'padding:4px 9px;margin-right:6px';
+      mb.onclick = (e) => {
+        e.stopPropagation();
+        if (box.dataset.isMax === '1') {
+          box.style.width = box.dataset.prevW || '';
+          box.style.height = box.dataset.prevH || '';
+          box.style.transform = box.dataset.prevTr || '';
+          box.dataset.isMax = '0';
+          mb.textContent = '🗖';
+        } else {
+          box.dataset.prevW = box.style.width;
+          box.dataset.prevH = box.style.height;
+          box.dataset.prevTr = box.style.transform;
+          box.style.width = '96vw';
+          box.style.height = '92vh';
+          box.style.transform = 'none';
+          box.dataset.isMax = '1';
+          mb.textContent = '🗗';
+        }
+      };
+      closeBtn.parentElement.insertBefore(mb, closeBtn);
+    });
+  };
+  const mo = new MutationObserver(addMaxBtns);
+  mo.observe(document.body, { childList: true, subtree: true });
+  addMaxBtns();
+})();
+
 </script><style>
 :root{--bg:#0f172a;--card:#1e293b;--text:#f8fafc;--muted:#94a3b8;--border:#334155;--accent:#38bdf8;--btn:#1e293b;--btn-act:#0284c7;--tcol:#f97316;--dcol:#a855f7;--hcol:#38bdf8;--wcol:#34d399;--gcol:#f43f5e;--rcol:#3b82f6}
 [data-theme="light"]{--bg:#f1f5f9;--card:#fff;--text:#0f172a;--muted:#64748b;--border:#cbd5e1;--accent:#0284c7;--btn:#fff;--btn-act:#0284c7;--tcol:#ea580c;--dcol:#7e22ce;--hcol:#0284c7;--wcol:#059669;--gcol:#e11d48;--rcol:#2563eb}
@@ -349,6 +390,47 @@ function toggleWFullScreen(){
   }
 }
 
+
+(function(){
+  const addMaxBtns = () => {
+    document.querySelectorAll('div[style*="z-index:1005"] > div, div[style*="z-index: 1005"] > div, .modal-card').forEach(box => {
+      const hdr = box.firstElementChild;
+      if (!hdr || hdr.querySelector('.max-mod-btn')) return;
+      const closeBtn = Array.from(hdr.querySelectorAll('button')).find(b => (b.textContent || '').includes('✕'));
+      if (!closeBtn) return;
+      const mb = document.createElement('button');
+      mb.type = 'button';
+      mb.className = 'btn max-mod-btn';
+      mb.title = 'Maximieren / Wiederherstellen';
+      mb.textContent = '🗖';
+      mb.style.cssText = 'padding:4px 9px;margin-right:6px';
+      mb.onclick = (e) => {
+        e.stopPropagation();
+        if (box.dataset.isMax === '1') {
+          box.style.width = box.dataset.prevW || '';
+          box.style.height = box.dataset.prevH || '';
+          box.style.transform = box.dataset.prevTr || '';
+          box.dataset.isMax = '0';
+          mb.textContent = '🗖';
+        } else {
+          box.dataset.prevW = box.style.width;
+          box.dataset.prevH = box.style.height;
+          box.dataset.prevTr = box.style.transform;
+          box.style.width = '96vw';
+          box.style.height = '92vh';
+          box.style.transform = 'none';
+          box.dataset.isMax = '1';
+          mb.textContent = '🗗';
+        }
+      };
+      closeBtn.parentElement.insertBefore(mb, closeBtn);
+    });
+  };
+  const mo = new MutationObserver(addMaxBtns);
+  mo.observe(document.body, { childList: true, subtree: true });
+  addMaxBtns();
+})();
+
 </script><script>
 (function(){
   const act = document.querySelector('.actions');
@@ -533,6 +615,47 @@ function toggleWFullScreen(){
     doc.body.classList.remove("ios-fs");
   }
 }
+
+
+(function(){
+  const addMaxBtns = () => {
+    document.querySelectorAll('div[style*="z-index:1005"] > div, div[style*="z-index: 1005"] > div, .modal-card').forEach(box => {
+      const hdr = box.firstElementChild;
+      if (!hdr || hdr.querySelector('.max-mod-btn')) return;
+      const closeBtn = Array.from(hdr.querySelectorAll('button')).find(b => (b.textContent || '').includes('✕'));
+      if (!closeBtn) return;
+      const mb = document.createElement('button');
+      mb.type = 'button';
+      mb.className = 'btn max-mod-btn';
+      mb.title = 'Maximieren / Wiederherstellen';
+      mb.textContent = '🗖';
+      mb.style.cssText = 'padding:4px 9px;margin-right:6px';
+      mb.onclick = (e) => {
+        e.stopPropagation();
+        if (box.dataset.isMax === '1') {
+          box.style.width = box.dataset.prevW || '';
+          box.style.height = box.dataset.prevH || '';
+          box.style.transform = box.dataset.prevTr || '';
+          box.dataset.isMax = '0';
+          mb.textContent = '🗖';
+        } else {
+          box.dataset.prevW = box.style.width;
+          box.dataset.prevH = box.style.height;
+          box.dataset.prevTr = box.style.transform;
+          box.style.width = '96vw';
+          box.style.height = '92vh';
+          box.style.transform = 'none';
+          box.dataset.isMax = '1';
+          mb.textContent = '🗗';
+        }
+      };
+      closeBtn.parentElement.insertBefore(mb, closeBtn);
+    });
+  };
+  const mo = new MutationObserver(addMaxBtns);
+  mo.observe(document.body, { childList: true, subtree: true });
+  addMaxBtns();
+})();
 
 </script><script>
 (function(){
@@ -1232,6 +1355,47 @@ function toggleWFullScreen(){
   }
 }
 
+
+(function(){
+  const addMaxBtns = () => {
+    document.querySelectorAll('div[style*="z-index:1005"] > div, div[style*="z-index: 1005"] > div, .modal-card').forEach(box => {
+      const hdr = box.firstElementChild;
+      if (!hdr || hdr.querySelector('.max-mod-btn')) return;
+      const closeBtn = Array.from(hdr.querySelectorAll('button')).find(b => (b.textContent || '').includes('✕'));
+      if (!closeBtn) return;
+      const mb = document.createElement('button');
+      mb.type = 'button';
+      mb.className = 'btn max-mod-btn';
+      mb.title = 'Maximieren / Wiederherstellen';
+      mb.textContent = '🗖';
+      mb.style.cssText = 'padding:4px 9px;margin-right:6px';
+      mb.onclick = (e) => {
+        e.stopPropagation();
+        if (box.dataset.isMax === '1') {
+          box.style.width = box.dataset.prevW || '';
+          box.style.height = box.dataset.prevH || '';
+          box.style.transform = box.dataset.prevTr || '';
+          box.dataset.isMax = '0';
+          mb.textContent = '🗖';
+        } else {
+          box.dataset.prevW = box.style.width;
+          box.dataset.prevH = box.style.height;
+          box.dataset.prevTr = box.style.transform;
+          box.style.width = '96vw';
+          box.style.height = '92vh';
+          box.style.transform = 'none';
+          box.dataset.isMax = '1';
+          mb.textContent = '🗗';
+        }
+      };
+      closeBtn.parentElement.insertBefore(mb, closeBtn);
+    });
+  };
+  const mo = new MutationObserver(addMaxBtns);
+  mo.observe(document.body, { childList: true, subtree: true });
+  addMaxBtns();
+})();
+
 </script><script>
 (function(){
   const U = window._wetterUI; if(!U) return;
@@ -1346,6 +1510,47 @@ function toggleWFullScreen(){
     doc.body.classList.remove("ios-fs");
   }
 }
+
+
+(function(){
+  const addMaxBtns = () => {
+    document.querySelectorAll('div[style*="z-index:1005"] > div, div[style*="z-index: 1005"] > div, .modal-card').forEach(box => {
+      const hdr = box.firstElementChild;
+      if (!hdr || hdr.querySelector('.max-mod-btn')) return;
+      const closeBtn = Array.from(hdr.querySelectorAll('button')).find(b => (b.textContent || '').includes('✕'));
+      if (!closeBtn) return;
+      const mb = document.createElement('button');
+      mb.type = 'button';
+      mb.className = 'btn max-mod-btn';
+      mb.title = 'Maximieren / Wiederherstellen';
+      mb.textContent = '🗖';
+      mb.style.cssText = 'padding:4px 9px;margin-right:6px';
+      mb.onclick = (e) => {
+        e.stopPropagation();
+        if (box.dataset.isMax === '1') {
+          box.style.width = box.dataset.prevW || '';
+          box.style.height = box.dataset.prevH || '';
+          box.style.transform = box.dataset.prevTr || '';
+          box.dataset.isMax = '0';
+          mb.textContent = '🗖';
+        } else {
+          box.dataset.prevW = box.style.width;
+          box.dataset.prevH = box.style.height;
+          box.dataset.prevTr = box.style.transform;
+          box.style.width = '96vw';
+          box.style.height = '92vh';
+          box.style.transform = 'none';
+          box.dataset.isMax = '1';
+          mb.textContent = '🗗';
+        }
+      };
+      closeBtn.parentElement.insertBefore(mb, closeBtn);
+    });
+  };
+  const mo = new MutationObserver(addMaxBtns);
+  mo.observe(document.body, { childList: true, subtree: true });
+  addMaxBtns();
+})();
 
 </script><script>
 (function(){
@@ -1496,6 +1701,47 @@ function toggleWFullScreen(){
   }
 }
 
+
+(function(){
+  const addMaxBtns = () => {
+    document.querySelectorAll('div[style*="z-index:1005"] > div, div[style*="z-index: 1005"] > div, .modal-card').forEach(box => {
+      const hdr = box.firstElementChild;
+      if (!hdr || hdr.querySelector('.max-mod-btn')) return;
+      const closeBtn = Array.from(hdr.querySelectorAll('button')).find(b => (b.textContent || '').includes('✕'));
+      if (!closeBtn) return;
+      const mb = document.createElement('button');
+      mb.type = 'button';
+      mb.className = 'btn max-mod-btn';
+      mb.title = 'Maximieren / Wiederherstellen';
+      mb.textContent = '🗖';
+      mb.style.cssText = 'padding:4px 9px;margin-right:6px';
+      mb.onclick = (e) => {
+        e.stopPropagation();
+        if (box.dataset.isMax === '1') {
+          box.style.width = box.dataset.prevW || '';
+          box.style.height = box.dataset.prevH || '';
+          box.style.transform = box.dataset.prevTr || '';
+          box.dataset.isMax = '0';
+          mb.textContent = '🗖';
+        } else {
+          box.dataset.prevW = box.style.width;
+          box.dataset.prevH = box.style.height;
+          box.dataset.prevTr = box.style.transform;
+          box.style.width = '96vw';
+          box.style.height = '92vh';
+          box.style.transform = 'none';
+          box.dataset.isMax = '1';
+          mb.textContent = '🗗';
+        }
+      };
+      closeBtn.parentElement.insertBefore(mb, closeBtn);
+    });
+  };
+  const mo = new MutationObserver(addMaxBtns);
+  mo.observe(document.body, { childList: true, subtree: true });
+  addMaxBtns();
+})();
+
 </script><script>
 (function(){
   const rBox = document.querySelector('[data-id="c_rose"]');
@@ -1558,6 +1804,47 @@ function toggleWFullScreen(){
     doc.body.classList.remove("ios-fs");
   }
 }
+
+
+(function(){
+  const addMaxBtns = () => {
+    document.querySelectorAll('div[style*="z-index:1005"] > div, div[style*="z-index: 1005"] > div, .modal-card').forEach(box => {
+      const hdr = box.firstElementChild;
+      if (!hdr || hdr.querySelector('.max-mod-btn')) return;
+      const closeBtn = Array.from(hdr.querySelectorAll('button')).find(b => (b.textContent || '').includes('✕'));
+      if (!closeBtn) return;
+      const mb = document.createElement('button');
+      mb.type = 'button';
+      mb.className = 'btn max-mod-btn';
+      mb.title = 'Maximieren / Wiederherstellen';
+      mb.textContent = '🗖';
+      mb.style.cssText = 'padding:4px 9px;margin-right:6px';
+      mb.onclick = (e) => {
+        e.stopPropagation();
+        if (box.dataset.isMax === '1') {
+          box.style.width = box.dataset.prevW || '';
+          box.style.height = box.dataset.prevH || '';
+          box.style.transform = box.dataset.prevTr || '';
+          box.dataset.isMax = '0';
+          mb.textContent = '🗖';
+        } else {
+          box.dataset.prevW = box.style.width;
+          box.dataset.prevH = box.style.height;
+          box.dataset.prevTr = box.style.transform;
+          box.style.width = '96vw';
+          box.style.height = '92vh';
+          box.style.transform = 'none';
+          box.dataset.isMax = '1';
+          mb.textContent = '🗗';
+        }
+      };
+      closeBtn.parentElement.insertBefore(mb, closeBtn);
+    });
+  };
+  const mo = new MutationObserver(addMaxBtns);
+  mo.observe(document.body, { childList: true, subtree: true });
+  addMaxBtns();
+})();
 
 </script><script>
 (function(){
@@ -1697,6 +1984,47 @@ function toggleWFullScreen(){
   }
 }
 
+
+(function(){
+  const addMaxBtns = () => {
+    document.querySelectorAll('div[style*="z-index:1005"] > div, div[style*="z-index: 1005"] > div, .modal-card').forEach(box => {
+      const hdr = box.firstElementChild;
+      if (!hdr || hdr.querySelector('.max-mod-btn')) return;
+      const closeBtn = Array.from(hdr.querySelectorAll('button')).find(b => (b.textContent || '').includes('✕'));
+      if (!closeBtn) return;
+      const mb = document.createElement('button');
+      mb.type = 'button';
+      mb.className = 'btn max-mod-btn';
+      mb.title = 'Maximieren / Wiederherstellen';
+      mb.textContent = '🗖';
+      mb.style.cssText = 'padding:4px 9px;margin-right:6px';
+      mb.onclick = (e) => {
+        e.stopPropagation();
+        if (box.dataset.isMax === '1') {
+          box.style.width = box.dataset.prevW || '';
+          box.style.height = box.dataset.prevH || '';
+          box.style.transform = box.dataset.prevTr || '';
+          box.dataset.isMax = '0';
+          mb.textContent = '🗖';
+        } else {
+          box.dataset.prevW = box.style.width;
+          box.dataset.prevH = box.style.height;
+          box.dataset.prevTr = box.style.transform;
+          box.style.width = '96vw';
+          box.style.height = '92vh';
+          box.style.transform = 'none';
+          box.dataset.isMax = '1';
+          mb.textContent = '🗗';
+        }
+      };
+      closeBtn.parentElement.insertBefore(mb, closeBtn);
+    });
+  };
+  const mo = new MutationObserver(addMaxBtns);
+  mo.observe(document.body, { childList: true, subtree: true });
+  addMaxBtns();
+})();
+
 </script><script>
 (function(){
   const U = window._wetterUI; if(!U) return;
@@ -1754,6 +2082,47 @@ function toggleWFullScreen(){
     doc.body.classList.remove("ios-fs");
   }
 }
+
+
+(function(){
+  const addMaxBtns = () => {
+    document.querySelectorAll('div[style*="z-index:1005"] > div, div[style*="z-index: 1005"] > div, .modal-card').forEach(box => {
+      const hdr = box.firstElementChild;
+      if (!hdr || hdr.querySelector('.max-mod-btn')) return;
+      const closeBtn = Array.from(hdr.querySelectorAll('button')).find(b => (b.textContent || '').includes('✕'));
+      if (!closeBtn) return;
+      const mb = document.createElement('button');
+      mb.type = 'button';
+      mb.className = 'btn max-mod-btn';
+      mb.title = 'Maximieren / Wiederherstellen';
+      mb.textContent = '🗖';
+      mb.style.cssText = 'padding:4px 9px;margin-right:6px';
+      mb.onclick = (e) => {
+        e.stopPropagation();
+        if (box.dataset.isMax === '1') {
+          box.style.width = box.dataset.prevW || '';
+          box.style.height = box.dataset.prevH || '';
+          box.style.transform = box.dataset.prevTr || '';
+          box.dataset.isMax = '0';
+          mb.textContent = '🗖';
+        } else {
+          box.dataset.prevW = box.style.width;
+          box.dataset.prevH = box.style.height;
+          box.dataset.prevTr = box.style.transform;
+          box.style.width = '96vw';
+          box.style.height = '92vh';
+          box.style.transform = 'none';
+          box.dataset.isMax = '1';
+          mb.textContent = '🗗';
+        }
+      };
+      closeBtn.parentElement.insertBefore(mb, closeBtn);
+    });
+  };
+  const mo = new MutationObserver(addMaxBtns);
+  mo.observe(document.body, { childList: true, subtree: true });
+  addMaxBtns();
+})();
 
 </script><script>
 (function(){
@@ -1911,6 +2280,47 @@ function toggleWFullScreen(){
     doc.body.classList.remove("ios-fs");
   }
 }
+
+
+(function(){
+  const addMaxBtns = () => {
+    document.querySelectorAll('div[style*="z-index:1005"] > div, div[style*="z-index: 1005"] > div, .modal-card').forEach(box => {
+      const hdr = box.firstElementChild;
+      if (!hdr || hdr.querySelector('.max-mod-btn')) return;
+      const closeBtn = Array.from(hdr.querySelectorAll('button')).find(b => (b.textContent || '').includes('✕'));
+      if (!closeBtn) return;
+      const mb = document.createElement('button');
+      mb.type = 'button';
+      mb.className = 'btn max-mod-btn';
+      mb.title = 'Maximieren / Wiederherstellen';
+      mb.textContent = '🗖';
+      mb.style.cssText = 'padding:4px 9px;margin-right:6px';
+      mb.onclick = (e) => {
+        e.stopPropagation();
+        if (box.dataset.isMax === '1') {
+          box.style.width = box.dataset.prevW || '';
+          box.style.height = box.dataset.prevH || '';
+          box.style.transform = box.dataset.prevTr || '';
+          box.dataset.isMax = '0';
+          mb.textContent = '🗖';
+        } else {
+          box.dataset.prevW = box.style.width;
+          box.dataset.prevH = box.style.height;
+          box.dataset.prevTr = box.style.transform;
+          box.style.width = '96vw';
+          box.style.height = '92vh';
+          box.style.transform = 'none';
+          box.dataset.isMax = '1';
+          mb.textContent = '🗗';
+        }
+      };
+      closeBtn.parentElement.insertBefore(mb, closeBtn);
+    });
+  };
+  const mo = new MutationObserver(addMaxBtns);
+  mo.observe(document.body, { childList: true, subtree: true });
+  addMaxBtns();
+})();
 
 </script><script>
 (function(){
@@ -2409,6 +2819,47 @@ function toggleWFullScreen(){
   }
 }
 
+
+(function(){
+  const addMaxBtns = () => {
+    document.querySelectorAll('div[style*="z-index:1005"] > div, div[style*="z-index: 1005"] > div, .modal-card').forEach(box => {
+      const hdr = box.firstElementChild;
+      if (!hdr || hdr.querySelector('.max-mod-btn')) return;
+      const closeBtn = Array.from(hdr.querySelectorAll('button')).find(b => (b.textContent || '').includes('✕'));
+      if (!closeBtn) return;
+      const mb = document.createElement('button');
+      mb.type = 'button';
+      mb.className = 'btn max-mod-btn';
+      mb.title = 'Maximieren / Wiederherstellen';
+      mb.textContent = '🗖';
+      mb.style.cssText = 'padding:4px 9px;margin-right:6px';
+      mb.onclick = (e) => {
+        e.stopPropagation();
+        if (box.dataset.isMax === '1') {
+          box.style.width = box.dataset.prevW || '';
+          box.style.height = box.dataset.prevH || '';
+          box.style.transform = box.dataset.prevTr || '';
+          box.dataset.isMax = '0';
+          mb.textContent = '🗖';
+        } else {
+          box.dataset.prevW = box.style.width;
+          box.dataset.prevH = box.style.height;
+          box.dataset.prevTr = box.style.transform;
+          box.style.width = '96vw';
+          box.style.height = '92vh';
+          box.style.transform = 'none';
+          box.dataset.isMax = '1';
+          mb.textContent = '🗗';
+        }
+      };
+      closeBtn.parentElement.insertBefore(mb, closeBtn);
+    });
+  };
+  const mo = new MutationObserver(addMaxBtns);
+  mo.observe(document.body, { childList: true, subtree: true });
+  addMaxBtns();
+})();
+
 </script><script>
 (function(){
   const mapEN = [
@@ -2513,6 +2964,47 @@ function toggleWFullScreen(){
     doc.body.classList.remove("ios-fs");
   }
 }
+
+
+(function(){
+  const addMaxBtns = () => {
+    document.querySelectorAll('div[style*="z-index:1005"] > div, div[style*="z-index: 1005"] > div, .modal-card').forEach(box => {
+      const hdr = box.firstElementChild;
+      if (!hdr || hdr.querySelector('.max-mod-btn')) return;
+      const closeBtn = Array.from(hdr.querySelectorAll('button')).find(b => (b.textContent || '').includes('✕'));
+      if (!closeBtn) return;
+      const mb = document.createElement('button');
+      mb.type = 'button';
+      mb.className = 'btn max-mod-btn';
+      mb.title = 'Maximieren / Wiederherstellen';
+      mb.textContent = '🗖';
+      mb.style.cssText = 'padding:4px 9px;margin-right:6px';
+      mb.onclick = (e) => {
+        e.stopPropagation();
+        if (box.dataset.isMax === '1') {
+          box.style.width = box.dataset.prevW || '';
+          box.style.height = box.dataset.prevH || '';
+          box.style.transform = box.dataset.prevTr || '';
+          box.dataset.isMax = '0';
+          mb.textContent = '🗖';
+        } else {
+          box.dataset.prevW = box.style.width;
+          box.dataset.prevH = box.style.height;
+          box.dataset.prevTr = box.style.transform;
+          box.style.width = '96vw';
+          box.style.height = '92vh';
+          box.style.transform = 'none';
+          box.dataset.isMax = '1';
+          mb.textContent = '🗗';
+        }
+      };
+      closeBtn.parentElement.insertBefore(mb, closeBtn);
+    });
+  };
+  const mo = new MutationObserver(addMaxBtns);
+  mo.observe(document.body, { childList: true, subtree: true });
+  addMaxBtns();
+})();
 
 </script>
 <script>
@@ -2802,6 +3294,47 @@ function toggleWFullScreen(){
   }
 }
 
+
+(function(){
+  const addMaxBtns = () => {
+    document.querySelectorAll('div[style*="z-index:1005"] > div, div[style*="z-index: 1005"] > div, .modal-card').forEach(box => {
+      const hdr = box.firstElementChild;
+      if (!hdr || hdr.querySelector('.max-mod-btn')) return;
+      const closeBtn = Array.from(hdr.querySelectorAll('button')).find(b => (b.textContent || '').includes('✕'));
+      if (!closeBtn) return;
+      const mb = document.createElement('button');
+      mb.type = 'button';
+      mb.className = 'btn max-mod-btn';
+      mb.title = 'Maximieren / Wiederherstellen';
+      mb.textContent = '🗖';
+      mb.style.cssText = 'padding:4px 9px;margin-right:6px';
+      mb.onclick = (e) => {
+        e.stopPropagation();
+        if (box.dataset.isMax === '1') {
+          box.style.width = box.dataset.prevW || '';
+          box.style.height = box.dataset.prevH || '';
+          box.style.transform = box.dataset.prevTr || '';
+          box.dataset.isMax = '0';
+          mb.textContent = '🗖';
+        } else {
+          box.dataset.prevW = box.style.width;
+          box.dataset.prevH = box.style.height;
+          box.dataset.prevTr = box.style.transform;
+          box.style.width = '96vw';
+          box.style.height = '92vh';
+          box.style.transform = 'none';
+          box.dataset.isMax = '1';
+          mb.textContent = '🗗';
+        }
+      };
+      closeBtn.parentElement.insertBefore(mb, closeBtn);
+    });
+  };
+  const mo = new MutationObserver(addMaxBtns);
+  mo.observe(document.body, { childList: true, subtree: true });
+  addMaxBtns();
+})();
+
 </script>
 <script>
 document.addEventListener('click', () => {
@@ -2831,6 +3364,47 @@ function toggleWFullScreen(){
     doc.body.classList.remove("ios-fs");
   }
 }
+
+
+(function(){
+  const addMaxBtns = () => {
+    document.querySelectorAll('div[style*="z-index:1005"] > div, div[style*="z-index: 1005"] > div, .modal-card').forEach(box => {
+      const hdr = box.firstElementChild;
+      if (!hdr || hdr.querySelector('.max-mod-btn')) return;
+      const closeBtn = Array.from(hdr.querySelectorAll('button')).find(b => (b.textContent || '').includes('✕'));
+      if (!closeBtn) return;
+      const mb = document.createElement('button');
+      mb.type = 'button';
+      mb.className = 'btn max-mod-btn';
+      mb.title = 'Maximieren / Wiederherstellen';
+      mb.textContent = '🗖';
+      mb.style.cssText = 'padding:4px 9px;margin-right:6px';
+      mb.onclick = (e) => {
+        e.stopPropagation();
+        if (box.dataset.isMax === '1') {
+          box.style.width = box.dataset.prevW || '';
+          box.style.height = box.dataset.prevH || '';
+          box.style.transform = box.dataset.prevTr || '';
+          box.dataset.isMax = '0';
+          mb.textContent = '🗖';
+        } else {
+          box.dataset.prevW = box.style.width;
+          box.dataset.prevH = box.style.height;
+          box.dataset.prevTr = box.style.transform;
+          box.style.width = '96vw';
+          box.style.height = '92vh';
+          box.style.transform = 'none';
+          box.dataset.isMax = '1';
+          mb.textContent = '🗗';
+        }
+      };
+      closeBtn.parentElement.insertBefore(mb, closeBtn);
+    });
+  };
+  const mo = new MutationObserver(addMaxBtns);
+  mo.observe(document.body, { childList: true, subtree: true });
+  addMaxBtns();
+})();
 
 </script>
 <script>
@@ -2880,6 +3454,47 @@ function toggleWFullScreen(){
     doc.body.classList.remove("ios-fs");
   }
 }
+
+
+(function(){
+  const addMaxBtns = () => {
+    document.querySelectorAll('div[style*="z-index:1005"] > div, div[style*="z-index: 1005"] > div, .modal-card').forEach(box => {
+      const hdr = box.firstElementChild;
+      if (!hdr || hdr.querySelector('.max-mod-btn')) return;
+      const closeBtn = Array.from(hdr.querySelectorAll('button')).find(b => (b.textContent || '').includes('✕'));
+      if (!closeBtn) return;
+      const mb = document.createElement('button');
+      mb.type = 'button';
+      mb.className = 'btn max-mod-btn';
+      mb.title = 'Maximieren / Wiederherstellen';
+      mb.textContent = '🗖';
+      mb.style.cssText = 'padding:4px 9px;margin-right:6px';
+      mb.onclick = (e) => {
+        e.stopPropagation();
+        if (box.dataset.isMax === '1') {
+          box.style.width = box.dataset.prevW || '';
+          box.style.height = box.dataset.prevH || '';
+          box.style.transform = box.dataset.prevTr || '';
+          box.dataset.isMax = '0';
+          mb.textContent = '🗖';
+        } else {
+          box.dataset.prevW = box.style.width;
+          box.dataset.prevH = box.style.height;
+          box.dataset.prevTr = box.style.transform;
+          box.style.width = '96vw';
+          box.style.height = '92vh';
+          box.style.transform = 'none';
+          box.dataset.isMax = '1';
+          mb.textContent = '🗗';
+        }
+      };
+      closeBtn.parentElement.insertBefore(mb, closeBtn);
+    });
+  };
+  const mo = new MutationObserver(addMaxBtns);
+  mo.observe(document.body, { childList: true, subtree: true });
+  addMaxBtns();
+})();
 
 </script>
 <style>
@@ -3153,6 +3768,47 @@ function toggleWFullScreen(){
   }
 }
 
+
+(function(){
+  const addMaxBtns = () => {
+    document.querySelectorAll('div[style*="z-index:1005"] > div, div[style*="z-index: 1005"] > div, .modal-card').forEach(box => {
+      const hdr = box.firstElementChild;
+      if (!hdr || hdr.querySelector('.max-mod-btn')) return;
+      const closeBtn = Array.from(hdr.querySelectorAll('button')).find(b => (b.textContent || '').includes('✕'));
+      if (!closeBtn) return;
+      const mb = document.createElement('button');
+      mb.type = 'button';
+      mb.className = 'btn max-mod-btn';
+      mb.title = 'Maximieren / Wiederherstellen';
+      mb.textContent = '🗖';
+      mb.style.cssText = 'padding:4px 9px;margin-right:6px';
+      mb.onclick = (e) => {
+        e.stopPropagation();
+        if (box.dataset.isMax === '1') {
+          box.style.width = box.dataset.prevW || '';
+          box.style.height = box.dataset.prevH || '';
+          box.style.transform = box.dataset.prevTr || '';
+          box.dataset.isMax = '0';
+          mb.textContent = '🗖';
+        } else {
+          box.dataset.prevW = box.style.width;
+          box.dataset.prevH = box.style.height;
+          box.dataset.prevTr = box.style.transform;
+          box.style.width = '96vw';
+          box.style.height = '92vh';
+          box.style.transform = 'none';
+          box.dataset.isMax = '1';
+          mb.textContent = '🗗';
+        }
+      };
+      closeBtn.parentElement.insertBefore(mb, closeBtn);
+    });
+  };
+  const mo = new MutationObserver(addMaxBtns);
+  mo.observe(document.body, { childList: true, subtree: true });
+  addMaxBtns();
+})();
+
 </script>
 <script>
 (function(){
@@ -3225,6 +3881,47 @@ function toggleWFullScreen(){
     doc.body.classList.remove("ios-fs");
   }
 }
+
+
+(function(){
+  const addMaxBtns = () => {
+    document.querySelectorAll('div[style*="z-index:1005"] > div, div[style*="z-index: 1005"] > div, .modal-card').forEach(box => {
+      const hdr = box.firstElementChild;
+      if (!hdr || hdr.querySelector('.max-mod-btn')) return;
+      const closeBtn = Array.from(hdr.querySelectorAll('button')).find(b => (b.textContent || '').includes('✕'));
+      if (!closeBtn) return;
+      const mb = document.createElement('button');
+      mb.type = 'button';
+      mb.className = 'btn max-mod-btn';
+      mb.title = 'Maximieren / Wiederherstellen';
+      mb.textContent = '🗖';
+      mb.style.cssText = 'padding:4px 9px;margin-right:6px';
+      mb.onclick = (e) => {
+        e.stopPropagation();
+        if (box.dataset.isMax === '1') {
+          box.style.width = box.dataset.prevW || '';
+          box.style.height = box.dataset.prevH || '';
+          box.style.transform = box.dataset.prevTr || '';
+          box.dataset.isMax = '0';
+          mb.textContent = '🗖';
+        } else {
+          box.dataset.prevW = box.style.width;
+          box.dataset.prevH = box.style.height;
+          box.dataset.prevTr = box.style.transform;
+          box.style.width = '96vw';
+          box.style.height = '92vh';
+          box.style.transform = 'none';
+          box.dataset.isMax = '1';
+          mb.textContent = '🗗';
+        }
+      };
+      closeBtn.parentElement.insertBefore(mb, closeBtn);
+    });
+  };
+  const mo = new MutationObserver(addMaxBtns);
+  mo.observe(document.body, { childList: true, subtree: true });
+  addMaxBtns();
+})();
 
 </script>
 <script>
@@ -3310,6 +4007,47 @@ function toggleWFullScreen(){
     doc.body.classList.remove("ios-fs");
   }
 }
+
+
+(function(){
+  const addMaxBtns = () => {
+    document.querySelectorAll('div[style*="z-index:1005"] > div, div[style*="z-index: 1005"] > div, .modal-card').forEach(box => {
+      const hdr = box.firstElementChild;
+      if (!hdr || hdr.querySelector('.max-mod-btn')) return;
+      const closeBtn = Array.from(hdr.querySelectorAll('button')).find(b => (b.textContent || '').includes('✕'));
+      if (!closeBtn) return;
+      const mb = document.createElement('button');
+      mb.type = 'button';
+      mb.className = 'btn max-mod-btn';
+      mb.title = 'Maximieren / Wiederherstellen';
+      mb.textContent = '🗖';
+      mb.style.cssText = 'padding:4px 9px;margin-right:6px';
+      mb.onclick = (e) => {
+        e.stopPropagation();
+        if (box.dataset.isMax === '1') {
+          box.style.width = box.dataset.prevW || '';
+          box.style.height = box.dataset.prevH || '';
+          box.style.transform = box.dataset.prevTr || '';
+          box.dataset.isMax = '0';
+          mb.textContent = '🗖';
+        } else {
+          box.dataset.prevW = box.style.width;
+          box.dataset.prevH = box.style.height;
+          box.dataset.prevTr = box.style.transform;
+          box.style.width = '96vw';
+          box.style.height = '92vh';
+          box.style.transform = 'none';
+          box.dataset.isMax = '1';
+          mb.textContent = '🗗';
+        }
+      };
+      closeBtn.parentElement.insertBefore(mb, closeBtn);
+    });
+  };
+  const mo = new MutationObserver(addMaxBtns);
+  mo.observe(document.body, { childList: true, subtree: true });
+  addMaxBtns();
+})();
 
 </script>
 </body>
